@@ -554,3 +554,17 @@ jobs:
           grep -Fq 'availabilityOperationalInvalid' src/app/admin/page.tsx
           grep -Fq 'availability_name_mismatch_guard' tests/sql/admin_availability_name_identity_contract.sql
           grep -Fq 'contract_passed' tests/sql/admin_availability_name_identity_contract.sql
+
+
+  admin-availability-name-mismatch-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify explicit accommodation name mismatch warning
+        shell: bash
+        run: |
+          set -euo pipefail
+          grep -Fq 'const availabilityNameMismatch=activeAvailability.some' src/app/admin/page.tsx
+          grep -Fq 'availabilityNameMismatch?"identidade nominal consistente entre acomodações e disponibilidade"' src/app/admin/page.tsx
+          grep -Fq 'const availabilityOperationalInvalid=availabilityCoverageInvalid||availabilityNameMismatch;' src/app/admin/page.tsx
