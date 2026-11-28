@@ -568,3 +568,18 @@ jobs:
           grep -Fq 'const availabilityNameMismatch=activeAvailability.some' src/app/admin/page.tsx
           grep -Fq 'availabilityNameMismatch?"identidade nominal consistente entre acomodações e disponibilidade"' src/app/admin/page.tsx
           grep -Fq 'const availabilityOperationalInvalid=availabilityCoverageInvalid||availabilityNameMismatch;' src/app/admin/page.tsx
+
+  admin-readiness-operational-identity-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify operational identity readiness guard
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/admin_readiness_operational_identity_contract.sql
+          grep -Fq 'const availabilityOperationalInvalid=availabilityCoverageInvalid||availabilityNameMismatch;' src/app/admin/page.tsx
+          grep -Fq 'const readinessInvalid=!readiness||readiness.accommodations===0||readiness.services===0||!availabilityReady||availabilityOperationalInvalid;' src/app/admin/page.tsx
+          grep -Fq 'readinessInvalid' src/app/admin/page.tsx
+          grep -Fq 'contract_passed' tests/sql/admin_readiness_operational_identity_contract.sql
