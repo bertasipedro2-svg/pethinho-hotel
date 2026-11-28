@@ -583,3 +583,19 @@ jobs:
           grep -Fq 'const readinessInvalid=!readiness||readiness.accommodations===0||readiness.services===0||!availabilityReady||availabilityOperationalInvalid;' src/app/admin/page.tsx
           grep -Fq 'readinessInvalid' src/app/admin/page.tsx
           grep -Fq 'contract_passed' tests/sql/admin_readiness_operational_identity_contract.sql
+
+
+  admin-booking-accommodation-name-catalog-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify booking accommodation catalog guard
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/admin_booking_accommodation_name_catalog_contract.sql
+          grep -Fq 'const accommodationNameMismatch=validAccommodationText&&activeAccommodationNames.size>0&&!expectedAccommodationName;' src/app/admin/page.tsx
+          grep -Fq '!validAccommodationText||accommodationNameMismatch||!validStartText' src/app/admin/page.tsx
+          grep -Fq 'acomodação não reconhecida' src/app/admin/page.tsx
+          grep -Fq 'contract_passed' tests/sql/admin_booking_accommodation_name_catalog_contract.sql
