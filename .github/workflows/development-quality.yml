@@ -694,3 +694,21 @@ jobs:
           grep -Fq 'setActiveAccommodationCapacities(new Map())' src/app/admin/page.tsx
           grep -Fq 'setLastUpdated(null)' src/app/admin/page.tsx
           grep -Fq 'setTruncated(false)' src/app/admin/page.tsx
+
+
+  application-quality:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Typecheck
+        run: npm run lint
+      - name: Production build
+        run: npm run build
