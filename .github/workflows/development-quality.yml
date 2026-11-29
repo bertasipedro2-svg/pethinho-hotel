@@ -514,6 +514,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Verify invalid booking status visibility
+        shell: bash
         run: |
           set -euo pipefail
           test -f tests/sql/admin_invalid_status_visibility_contract.sql
