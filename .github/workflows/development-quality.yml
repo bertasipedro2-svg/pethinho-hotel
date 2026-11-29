@@ -662,3 +662,18 @@ jobs:
           grep -Fq "anon_execute_revoked" tests/sql/request_booking_public_acl_contract.sql
           grep -Fq "authenticated_execute_revoked" tests/sql/request_booking_public_acl_contract.sql
           grep -Fq "contract_passed" tests/sql/request_booking_public_acl_contract.sql
+
+
+  public-business-tables-rls-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify public business tables keep RLS enabled
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/public_business_tables_rls_contract.sql
+          grep -Fq "required_schema_present" tests/sql/public_business_tables_rls_contract.sql
+          grep -Fq "rls_enabled" tests/sql/public_business_tables_rls_contract.sql
+          grep -Fq "public_business_tables_rls_contract_passed" tests/sql/public_business_tables_rls_contract.sql
