@@ -1,6 +1,6 @@
 -- Request-booking RPC security contract for the development database.
--- Read-only contract: validates that authenticated users may request only their own bookings,
--- while anonymous/public execution remains revoked and the function is hardened.
+-- Read-only contract: validates that authenticated/public execution remains revoked until homologation,
+-- while the function stays hardened and retains its internal ownership guard.
 with func as (
   select
     p.oid,
@@ -24,5 +24,5 @@ select
   bool_and(definition ilike '%owner_id = v_owner%') as request_booking_owner_guarded,
   bool_and(public_execute = false) as public_execute_revoked,
   bool_and(anon_execute = false) as anon_execute_revoked,
-  bool_and(authenticated_execute = true) as authenticated_execute_preserved
+  bool_and(authenticated_execute = false) as authenticated_execute_revoked
 from func;
