@@ -550,7 +550,7 @@ jobs:
           grep -Fq 'select("id,name",{count:"exact"}).eq("active",true)' src/app/admin/page.tsx
           grep -Fq 'activeAccommodationNames' src/app/admin/page.tsx
           grep -Fq 'const availabilityNameMismatch=activeAvailability.some' src/app/admin/page.tsx
-          grep -Fq 'const availabilityOperationalInvalid=availabilityCoverageInvalid||availabilityNameMismatch;' src/app/admin/page.tsx
+          grep -Fq 'const availabilityOperationalInvalid=availabilityCoverageInvalid||availabilityNameMismatch||availabilityCapacityMismatch;' src/app/admin/page.tsx
           grep -Fq 'availabilityOperationalInvalid' src/app/admin/page.tsx
           grep -Fq 'availability_name_mismatch_guard' tests/sql/admin_availability_name_identity_contract.sql
           grep -Fq 'contract_passed' tests/sql/admin_availability_name_identity_contract.sql
