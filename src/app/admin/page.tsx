@@ -3,7 +3,7 @@ import {useEffect,useMemo,useState} from "react";
 import {getSupabase} from "@/lib/supabase";
 
 type Booking={booking_id:string;starts_at:string;ends_at:string;status:string;pet_name:string;accommodation_name:string|null};
-type Availability={accommodation_id:string;accommodation_name:string;capacity:number;occupied_now:number;available_now:number;active:boolean};
+type Availability={accommodation_id:string;accommodation_name:string;capacity:number;occupied_now:number;available_now:number;active:boolean};\ntype AccommodationCapacity={id:string;capacity:number};
 const fmt=(date:string)=>new Date(date).toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"});
 const csvCell=(value:unknown)=>{const raw=String(value??"");const formulaCandidate=raw.trimStart();const safe=/^[=+\-@]/.test(formulaCandidate)?String.fromCharCode(39)+raw:raw;return `"${safe.replaceAll(`"`,`""`)}"`;};
 const downloadBookingsCsv=(items:Booking[])=>{const header=["booking_id","pet_name","accommodation_name","starts_at","ends_at","status"];const body=items.map(x=>[x.booking_id,x.pet_name,x.accommodation_name,x.starts_at,x.ends_at,x.status].map(csvCell).join(",")).join("\r
@@ -16,7 +16,7 @@ export default function Admin(){
  const[loading,setLoading]=useState(true),[msg,setMsg]=useState("Verificando permissões...");
  const[refresh,setRefresh]=useState(0),[truncated,setTruncated]=useState(false);
  const[readiness,setReadiness]=useState<{accommodations:number;services:number}|null>(null),[lastUpdated,setLastUpdated]=useState<string|null>(null);
- const[availability,setAvailability]=useState<Availability[]>([]),[activeAccommodationIds,setActiveAccommodationIds]=useState<Set<string>>(new Set()),[activeAccommodationNames,setActiveAccommodationNames]=useState<Map<string,string>>(new Map()),[statusFilter,setStatusFilter]=useState("all"),[windowFilter,setWindowFilter]=useState("all");
+ const[availability,setAvailability]=useState<Availability[]>([]),[activeAccommodationIds,setActiveAccommodationIds]=useState<Set<string>>(new Set()),[activeAccommodationNames,setActiveAccommodationNames]=useState<Map<string,string>>(new Map()),[activeAccommodationCapacities,setActiveAccommodationCapacities]=useState<Map<string,number>>(new Map()),[statusFilter,setStatusFilter]=useState("all"),[windowFilter,setWindowFilter]=useState("all");
  const[now,setNow]=useState(()=>Date.now());
  useEffect(()=>{const timer=window.setInterval(()=>setNow(Date.now()),60_000);return()=>window.clearInterval(timer)},[]);
  const lastUpdatedMs=lastUpdated?new Date(lastUpdated).getTime():NaN;
@@ -26,7 +26,7 @@ export default function Admin(){
   const db=getSupabase();
   const {data:{subscription}}=db.auth.onAuthStateChange(event=>{
    if(event==="SIGNED_IN"||event==="SIGNED_OUT"||event==="USER_UPDATED"){
-    setAllowed(false);setRows([]);setReadiness(null);setActiveAccommodationIds(new Set());setActiveAccommodationNames(new Map());setLastUpdated(null);setLoading(true);setRefresh(n=>n+1);
+    setAllowed(false);setRows([]);setReadiness(null);setActiveAccommodationIds(new Set());setActiveAccommodationNames(new Map());setActiveAccommodationCapacities(new Map());setLastUpdated(null);setLoading(true);setRefresh(n=>n+1);
    }
   });
   const revalidate=()=>{
@@ -39,7 +39,7 @@ export default function Admin(){
  useEffect(()=>{
   let active=true;
   async function load(){
-   if(active){setLoading(true);setAllowed(false);setRows([]);setReadiness(null);setActiveAccommodationIds(new Set());setLastUpdated(null);setTruncated(false);setMsg("Verificando permissões...");}
+   if(active){setLoading(true);setAllowed(false);setRows([]);setReadiness(null);setActiveAccommodationIds(new Set());setActiveAccommodationNames(new Map());setActiveAccommodationCapacities(new Map());setLastUpdated(null);setTruncated(false);setMsg("Verificando permissões...");}
    try{
     const db=getSupabase();
     const{data:{user},error:authError}=await db.auth.getUser();
@@ -49,7 +49,7 @@ export default function Admin(){
     if(roleError)throw roleError;
     if(!role||!["admin","staff"].includes(role.role)){if(active)setMsg("Acesso restrito à equipe autorizada.");return}
     const [accommodationsResult,servicesResult,availabilityResult]=await Promise.all([
-     db.from("accommodations").select("id,name",{count:"exact"}).eq("active",true),
+     db.from("accommodations").select("id,name,capacity",{count:"exact"}).eq("active",true),
      db.from("services").select("id",{count:"exact",head:true}).eq("active",true),
      db.from("accommodation_availability").select("accommodation_id,accommodation_name,capacity,occupied_now,available_now,active").order("accommodation_name",{ascending:true}),
     ]);
@@ -68,7 +68,7 @@ export default function Admin(){
     const {data:currentRole,error:currentRoleError}=await db.from("staff_roles").select("role").eq("user_id",currentUser.id).maybeSingle();
     if(currentRoleError)throw currentRoleError;
     if(!currentRole||!["admin","staff"].includes(currentRole.role))throw new Error("Acesso administrativo revogado.");
-    if(active){setAllowed(true);setRows(all);setTruncated(hasMore);setReadiness({accommodations:accommodationsResult.count??0,services:servicesResult.count??0});setActiveAccommodationIds(new Set((accommodationsResult.data||[]).map(x=>typeof x.id==="string"?x.id.trim():"")));setActiveAccommodationNames(new Map((accommodationsResult.data||[]).flatMap(x=>{const id=typeof x.id==="string"?x.id.trim():"";const name=typeof x.name==="string"?x.name.trim():"";return id&&name?[[id,name] as [string,string]]:[]})));setAvailability((availabilityResult.data||[]) as Availability[]);setLastUpdated(new Date().toISOString());setMsg("");}
+    if(active){setAllowed(true);setRows(all);setTruncated(hasMore);setReadiness({accommodations:accommodationsResult.count??0,services:servicesResult.count??0});setActiveAccommodationIds(new Set((accommodationsResult.data||[]).map(x=>typeof x.id==="string"?x.id.trim():"")));setActiveAccommodationNames(new Map((accommodationsResult.data||[]).flatMap(x=>{const id=typeof x.id==="string"?x.id.trim():"";const name=typeof x.name==="string"?x.name.trim():"";return id&&name?[[id,name] as [string,string]]:[]})));setActiveAccommodationCapacities(new Map((accommodationsResult.data||[]).flatMap(x=>{const id=typeof x.id==="string"?x.id.trim():"";const capacity=typeof x.capacity==="number"?x.capacity:NaN;return id&&Number.isFinite(capacity)?[[id,capacity] as [string,number]]:[]})));setAvailability((availabilityResult.data||[]) as Availability[]);setLastUpdated(new Date().toISOString());setMsg("");}
    }catch(e){if(active){setAllowed(false);setReadiness(null);setMsg(e instanceof Error?e.message:"Falha ao consultar reservas.");}}
    finally{if(active)setLoading(false)}
   }
@@ -82,7 +82,7 @@ export default function Admin(){
  const activeAvailabilityIds=new Set(activeAvailability.map(x=>typeof x.accommodation_id==="string"?x.accommodation_id.trim():""));
  const availabilityCoverageInvalid=!readiness||activeAvailability.length!==readiness.accommodations||activeAvailabilityIds.size!==activeAvailability.length||activeAvailabilityIds.has("")||activeAccommodationIds.size!==readiness.accommodations||[...activeAccommodationIds].some(id=>!activeAvailabilityIds.has(id))||[...activeAvailabilityIds].some(id=>!activeAccommodationIds.has(id));
  const availabilityNameMismatch=activeAvailability.some(x=>{const id=typeof x.accommodation_id==="string"?x.accommodation_id.trim():"";const name=typeof x.accommodation_name==="string"?x.accommodation_name.trim():"";return !!id&&!!name&&activeAccommodationNames.has(id)&&activeAccommodationNames.get(id)!==name;});
- const availabilityOperationalInvalid=availabilityCoverageInvalid||availabilityNameMismatch;
+ const availabilityCapacityMismatch=activeAvailability.some(x=>{const id=typeof x.accommodation_id==="string"?x.accommodation_id.trim():"";return !!id&&activeAccommodationCapacities.has(id)&&activeAccommodationCapacities.get(id)!==x.capacity;});\n const availabilityOperationalInvalid=availabilityCoverageInvalid||availabilityNameMismatch||availabilityCapacityMismatch;
  const readinessInvalid=!readiness||readiness.accommodations===0||readiness.services===0||!availabilityReady||availabilityOperationalInvalid;
  const stats=useMemo(()=>{
   const counts:Record<string,number>={}; for(const row of visibleRows){const normalizedStatus=typeof row.status==="string"?row.status.trim():""; counts[normalizedStatus]=(counts[normalizedStatus]||0)+1;}
@@ -96,7 +96,7 @@ export default function Admin(){
   {loading?<p role="status">Carregando dados e permissões...</p>:
   !allowed?<p role="alert">{msg}</p>:
   <>
-   {readiness&&<section className="card" aria-labelledby="readiness"><h2 id="readiness">Prontidão operacional</h2><p>Acomodações ativas: {readiness.accommodations}. Serviços ativos: {readiness.services}.</p>{(readiness.accommodations===0||readiness.services===0||availability.length===0||availabilityOperationalInvalid||!availabilityReady)&&<p role="alert">Homologação pendente: não há {readiness.accommodations===0?"acomodações ativas":availabilityNameMismatch?"identidade nominal consistente entre acomodações e disponibilidade":availabilityCoverageInvalid?"cobertura completa da disponibilidade":!availabilityReady?"disponibilidade ativa retornada":"capacidade validada"}{readiness.services===0?" e serviços ativos":""}. Não liberar reservas comerciais.</p>}<p>Estes indicadores não comprovam capacidade disponível nem autorização para operar; validar conflitos e permissões antes da liberação.</p></section>}
+   {readiness&&<section className="card" aria-labelledby="readiness"><h2 id="readiness">Prontidão operacional</h2><p>Acomodações ativas: {readiness.accommodations}. Serviços ativos: {readiness.services}.</p>{(readiness.accommodations===0||readiness.services===0||availability.length===0||availabilityOperationalInvalid||!availabilityReady)&&<p role="alert">Homologação pendente: não há {readiness.accommodations===0?"acomodações ativas":availabilityNameMismatch?"identidade nominal consistente entre acomodações e disponibilidade":availabilityCapacityMismatch?"capacidade do cadastro consistente com a disponibilidade":availabilityCoverageInvalid?"cobertura completa da disponibilidade":!availabilityReady?"disponibilidade ativa retornada":"capacidade validada"}{readiness.services===0?" e serviços ativos":""}. Não liberar reservas comerciais.</p>}<p>Estes indicadores não comprovam capacidade disponível nem autorização para operar; validar conflitos e permissões antes da liberação.</p></section>}
    <p role="status">Resumo de {visibleRows.length} reservas exibidas de {rows.length} acessíveis à equipe. Dados sujeitos às permissões do Supabase; não é um relatório financeiro.</p>{lastUpdated?<p role="status">Última atualização: {fmt(lastUpdated)}{staleData?" — dados possivelmente desatualizados; atualize antes de exportar.":""}</p>:freshnessInvalid?<p role="alert">A consulta ainda não possui um timestamp válido. Atualize os dados antes de exportar.</p>:null}
    {staleData&&<p role="alert">A exportação CSV foi bloqueada porque a consulta está inválida, futura ou tem mais de 5 minutos. Atualize os dados para gerar um relatório recente.</p>}
    {truncated&&<p role="alert">Limite de 10.000 reservas atingido. O exportador CSV foi desativado para evitar gerar um relatório incompleto; refine o filtro ou implemente paginação antes de exportar.</p>}
