@@ -755,3 +755,16 @@ jobs:
           test -f tests/sql/admin_load_error_fail_closed_contract.sql
           grep -Fq 'catch(e){if(active){setAllowed(false);setRows([]);setReadiness(null);setAvailability([]);setActiveAccommodationIds(new Set());setActiveAccommodationNames(new Map());setActiveAccommodationCapacities(new Map());setLastUpdated(null);setTruncated(false);' src/app/admin/page.tsx
 
+
+  admin-refresh-clock-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify refresh updates freshness clock
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/admin_refresh_clock_contract.sql
+          grep -Fq 'setNow(Date.now());setLoading(true);setRefresh(n=>n+1)' src/app/admin/page.tsx
+          grep -Fq 'admin_refresh_clock_contract_passed' tests/sql/admin_refresh_clock_contract.sql
