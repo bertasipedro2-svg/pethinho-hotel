@@ -1,6 +1,7 @@
 name: PETHINHO development quality
 
 on:
+  workflow_dispatch:
   push:
     branches: [development]
   pull_request:
