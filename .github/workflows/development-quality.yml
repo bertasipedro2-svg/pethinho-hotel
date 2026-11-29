@@ -631,3 +631,18 @@ jobs:
           grep -Fq 'request_booking_security_definer_hardening' tests/sql/request_booking_security_hardening_contract.sql
           grep -Fq 'SECURITY DEFINER' tests/sql/request_booking_security_hardening_contract.sql
           grep -Fq 'auth.uid()' tests/sql/request_booking_security_hardening_contract.sql
+
+
+  finance-settlement-trigger-acl-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify finance settlement trigger ACL
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/finance_settlement_trigger_acl_contract.sql
+          grep -Fq "finance_settlement_trigger_acl_hardened" tests/sql/finance_settlement_trigger_acl_contract.sql
+          grep -Fq "finance_settlement_trigger_invoker" tests/sql/finance_settlement_trigger_acl_contract.sql
+          grep -Fq "contract_passed" tests/sql/finance_settlement_trigger_acl_contract.sql
