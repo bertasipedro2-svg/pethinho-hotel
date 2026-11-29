@@ -599,4 +599,35 @@ jobs:
           grep -Fq '!validAccommodationText||accommodationNameMismatch||!validStartText' src/app/admin/page.tsx
           grep -Fq 'acomodação não reconhecida' src/app/admin/page.tsx
           grep -Fq 'contract_passed' tests/sql/admin_booking_accommodation_name_catalog_contract.sql
-\n\n  admin-availability-capacity-identity-contract:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Checkout\n        uses: actions/checkout@v4\n      - name: Verify availability capacity identity guard\n        shell: bash\n        run: |\n          set -euo pipefail\n          test -f tests/sql/admin_availability_capacity_identity_contract.sql\n          grep -Fq 'select("id,name,capacity",{count:"exact"}).eq("active",true)' src/app/admin/page.tsx\n          grep -Fq 'setActiveAccommodationCapacities' src/app/admin/page.tsx\n          grep -Fq 'const availabilityCapacityMismatch=activeAvailability.some' src/app/admin/page.tsx\n          grep -Fq 'availabilityNameMismatch||availabilityCapacityMismatch' src/app/admin/page.tsx\n          grep -Fq 'contract_passed' tests/sql/admin_availability_capacity_identity_contract.sql\n
+
+
+  admin-availability-capacity-identity-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify availability capacity identity guard
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/admin_availability_capacity_identity_contract.sql
+          grep -Fq 'select("id,name,capacity",{count:"exact"}).eq("active",true)' src/app/admin/page.tsx
+          grep -Fq 'setActiveAccommodationCapacities' src/app/admin/page.tsx
+          grep -Fq 'const availabilityCapacityMismatch=activeAvailability.some' src/app/admin/page.tsx
+          grep -Fq 'availabilityNameMismatch||availabilityCapacityMismatch' src/app/admin/page.tsx
+          grep -Fq 'contract_passed' tests/sql/admin_availability_capacity_identity_contract.sql
+
+
+  request-booking-security-hardening-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify request_booking hardening contract
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/request_booking_security_hardening_contract.sql
+          grep -Fq 'request_booking_security_definer_hardening' tests/sql/request_booking_security_hardening_contract.sql
+          grep -Fq 'SECURITY DEFINER' tests/sql/request_booking_security_hardening_contract.sql
+          grep -Fq 'auth.uid()' tests/sql/request_booking_security_hardening_contract.sql
