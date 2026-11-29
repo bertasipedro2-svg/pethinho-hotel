@@ -646,3 +646,18 @@ jobs:
           grep -Fq "finance_settlement_trigger_acl_hardened" tests/sql/finance_settlement_trigger_acl_contract.sql
           grep -Fq "finance_settlement_trigger_invoker" tests/sql/finance_settlement_trigger_acl_contract.sql
           grep -Fq "contract_passed" tests/sql/finance_settlement_trigger_acl_contract.sql
+
+
+  request-booking-public-acl-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify public booking ACL regression contract
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/request_booking_public_acl_contract.sql
+          grep -Fq "anon_execute_revoked" tests/sql/request_booking_public_acl_contract.sql
+          grep -Fq "authenticated_execute_revoked" tests/sql/request_booking_public_acl_contract.sql
+          grep -Fq "contract_passed" tests/sql/request_booking_public_acl_contract.sql
