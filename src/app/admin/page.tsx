@@ -30,10 +30,7 @@ export default function Admin(){
     setAllowed(false);setRows([]);setReadiness(null);setActiveAccommodationIds(new Set());setActiveAccommodationNames(new Map());setActiveAccommodationCapacities(new Map());setLastUpdated(null);setLoading(true);setRefresh(n=>n+1);
    }
   });
-  const revalidate=()=>{
-   if(document.visibilityState!=="visible")return;
-   setAllowed(false);setRows([]);setReadiness(null);setLoading(true);setRefresh(n=>n+1);
-  };
+  const revalidate=()=>{\n   if(document.visibilityState!=="visible")return;\n   setAllowed(false);setRows([]);setReadiness(null);setAvailability([]);setActiveAccommodationIds(new Set());setActiveAccommodationNames(new Map());setActiveAccommodationCapacities(new Map());setLastUpdated(null);setTruncated(false);setLoading(true);setRefresh(n=>n+1);\n  };
   document.addEventListener("visibilitychange",revalidate);
   return()=>{subscription.unsubscribe();document.removeEventListener("visibilitychange",revalidate)};
  },[]);
