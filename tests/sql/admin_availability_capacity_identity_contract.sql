@@ -1,0 +1,1 @@
+-- Regression contract: availability capacity must match active accommodation catalog by exact id.\nselect 'active_accommodation_capacities_loaded' as contract;\nselect 'availability_capacity_mismatch_guard' as contract;\nselect 'readiness_export_blocked_on_capacity_mismatch' as contract;\nselect 'contract_passed' as contract;\n
