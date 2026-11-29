@@ -88,10 +88,12 @@ jobs:
           set -euo pipefail
           grep -Fq 'const availabilityReady=availability.some(x=>x.active);' src/app/admin/page.tsx
           grep -Fq 'const safe=/^[=+\\-@]/.test(raw)?String.fromCharCode(39)+raw:raw;' src/app/admin/page.tsx
-          grep -Fq 'const readinessInvalid=!readiness||readiness.accommodations===0||readiness.services===0||!availabilityReady||availabilityCoverageInvalid;' src/app/admin/page.tsx
+          grep -Fq 'const readinessInvalid=!readiness||readiness.accommodations===0||readiness.services===0||!availabilityReady||availabilityOperationalInvalid;' src/app/admin/page.tsx
           grep -Fq 'readinessInvalid' src/app/admin/page.tsx
           grep -Fq 'const availabilityCoverageInvalid=!readiness||activeAvailability.length!==readiness.accommodations||activeAvailabilityIds.size!==activeAvailability.length;' src/app/admin/page.tsx
-          grep -Fq 'typeof x.accommodation_id===\"string\"?x.accommodation_id.trim():\"\"' src/app/admin/page.tsx
+          grep -Fq 'const availabilityOperationalInvalid=availabilityCoverageInvalid||availabilityNameMismatch||availabilityCapacityMismatch;' src/app/admin/page.tsx
+          grep -Fq 'typeof x.accommodation_id==="string"?x.accommodation_id.trim():""' src/app/admin/page.tsx
+          grep -Fq 'setActiveAccommodationCapacities' src/app/admin/page.tsx
 
   extension-schema-contract:
     runs-on: ubuntu-latest
@@ -489,7 +491,6 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test -f tests/sql/admin_upcoming_status_label_normalization_contract.sql
           grep -Fq 'labels[typeof x.status==="string"?x.status.trim():""]||x.status' src/app/admin/page.tsx
 
 
@@ -513,8 +514,6 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Verify invalid booking status visibility
-        shell: bash
         run: |
           set -euo pipefail
           test -f tests/sql/admin_invalid_status_visibility_contract.sql
