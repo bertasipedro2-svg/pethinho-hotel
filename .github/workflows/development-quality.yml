@@ -713,3 +713,17 @@ jobs:
         run: npm run lint
       - name: Production build
         run: npm run build
+
+  admin-export-invalid-status-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify invalid booking statuses block CSV export
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/admin_export_invalid_status_contract.sql
+          grep -Fq 'admin_export_blocks_invalid_statuses' tests/sql/admin_export_invalid_status_contract.sql
+          grep -Fq 'stats.invalidStatusCount>0' src/app/admin/page.tsx
+          grep -Fq 'Exportação desativada porque há status inválidos' src/app/admin/page.tsx
