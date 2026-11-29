@@ -679,6 +679,21 @@ jobs:
           grep -Fq "rls_enabled" tests/sql/public_business_tables_rls_contract.sql
           grep -Fq "public_business_tables_rls_contract_passed" tests/sql/public_business_tables_rls_contract.sql
 
+  admin-auth-state-reset-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify auth state reset clears operational data
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/admin_auth_state_reset_contract.sql
+          grep -Fq 'setAvailability([])' src/app/admin/page.tsx
+          grep -Fq 'setTruncated(false)' src/app/admin/page.tsx
+          grep -Fq 'event==="SIGNED_IN"||event==="SIGNED_OUT"||event==="USER_UPDATED"' src/app/admin/page.tsx
+          grep -Fq 'admin_auth_state_reset_contract_passed' tests/sql/admin_auth_state_reset_contract.sql
+
   admin-revalidation-state-contract:
     runs-on: ubuntu-latest
     steps:
