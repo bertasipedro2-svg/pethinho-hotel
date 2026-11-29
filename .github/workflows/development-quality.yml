@@ -677,3 +677,20 @@ jobs:
           grep -Fq "required_schema_present" tests/sql/public_business_tables_rls_contract.sql
           grep -Fq "rls_enabled" tests/sql/public_business_tables_rls_contract.sql
           grep -Fq "public_business_tables_rls_contract_passed" tests/sql/public_business_tables_rls_contract.sql
+
+  admin-revalidation-state-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify revalidation clears stale operational state
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/admin_revalidation_state_contract.sql
+          grep -Fq 'setAvailability([])' src/app/admin/page.tsx
+          grep -Fq 'setActiveAccommodationIds(new Set())' src/app/admin/page.tsx
+          grep -Fq 'setActiveAccommodationNames(new Map())' src/app/admin/page.tsx
+          grep -Fq 'setActiveAccommodationCapacities(new Map())' src/app/admin/page.tsx
+          grep -Fq 'setLastUpdated(null)' src/app/admin/page.tsx
+          grep -Fq 'setTruncated(false)' src/app/admin/page.tsx
