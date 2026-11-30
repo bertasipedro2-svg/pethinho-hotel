@@ -8,7 +8,7 @@ type Service={id:string;name:string};
 export default function MinhaConta(){
  const[user,setUser]=useState<User|null>(null);
  const[pets,setPets]=useState<Pet[]>([]);const[services,setServices]=useState<Service[]>([]);
- const[petName,setPetName]=useState("");const[breed,setBreed]=useState("");
+ const[petName,setPetName]=useState("");const[species,setSpecies]=useState("dog");const[breed,setBreed]=useState("");
  const[petId,setPetId]=useState("");const[serviceId,setServiceId]=useState("");
  const[start,setStart]=useState("");const[end,setEnd]=useState("");
  const[msg,setMsg]=useState("");const[loading,setLoading]=useState(true);const[busy,setBusy]=useState(false);
@@ -29,11 +29,11 @@ export default function MinhaConta(){
  useEffect(()=>{refresh().catch(e=>{setMsg(e instanceof Error?e.message:String(e));setLoading(false)})},[]);
  async function addPet(e:FormEvent){
   e.preventDefault();if(busy||!user)return;
-  const name=petName.trim();if(!name){setMsg("Informe o nome do pet.");return}
+  const name=petName.trim();if(!name){setMsg("Informe o nome do pet.");return}const validSpecies=new Set(["dog","cat","other"]);if(!validSpecies.has(species)){setMsg("Selecione uma espécie válida.");return}
   setBusy(true);setMsg("");
   try{
    const{error}=await getSupabase().from("pets").insert({owner_id:user.id,name,species,breed:breed.trim()||null});
-   if(error)throw error;setPetName("");setBreed("");await refresh();setMsg("Pet cadastrado.");
+   if(error)throw error;setPetName("");setSpecies("dog");setBreed("");await refresh();setMsg("Pet cadastrado.");
   }catch(e){setMsg(e instanceof Error?e.message:"Falha ao cadastrar pet.")}finally{setBusy(false)}
  }
  async function book(e:FormEvent){
@@ -55,8 +55,9 @@ export default function MinhaConta(){
  return <main><h1>Minha conta</h1><p>{user.email}</p>
  <button disabled={busy} onClick={async()=>{await getSupabase().auth.signOut();window.location.href="/entrar"}}>Sair</button>
  <section className="card"><h2>Meus pets</h2>{pets.length===0&&<p>Nenhum pet cadastrado.</p>}
- {pets.map(p=><p key={p.id}>🐾 {p.name} {p.breed?"— "+p.breed:""}</p>)}
+ {pets.map(p=><p key={p.id}>🐾 {p.name} — {p.species==="cat"?"Gato":p.species==="other"?"Outro":"Cão"} {p.breed?"— "+p.breed:""}</p>)}
  <form onSubmit={addPet}><label>Nome do pet<input required maxLength={100} value={petName} onChange={e=>setPetName(e.target.value)}/></label>
+ <label>Espécie<select required value={species} onChange={e=>setSpecies(e.target.value)}><option value="dog">Cão</option><option value="cat">Gato</option><option value="other">Outro</option></select></label>
  <label>Raça (opcional)<input maxLength={100} value={breed} onChange={e=>setBreed(e.target.value)}/></label>
  <button disabled={busy}>{busy?"Aguarde...":"Cadastrar pet"}</button></form></section>
  <section className="card"><h2>Solicitar agendamento</h2>
