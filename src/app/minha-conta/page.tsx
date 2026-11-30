@@ -27,7 +27,9 @@ function MinhaConta(){
   }else{setPets([]);setServices([])}
   setLoading(false);
  }
- useEffect(()=>{refresh().catch(e=>{setMsg(e instanceof Error?e.message:String(e));setLoading(false)})},[]);\n useEffect(()=>{const id=window.setInterval(()=>setNow(Date.now()),60_000);return()=>window.clearInterval(id)},[]);\n const minDateTime=new Date(now+60_000).toISOString().slice(0,16);
+ useEffect(()=>{refresh().catch(e=>{setMsg(e instanceof Error?e.message:String(e));setLoading(false)})},[]);
+ useEffect(()=>{const id=window.setInterval(()=>setNow(Date.now()),60_000);return()=>window.clearInterval(id)},[]);
+ const minDateTime=new Date(now+60_000).toISOString().slice(0,16);
  async function addPet(e:FormEvent){
   e.preventDefault();if(busy||!user)return;
   const name=petName.trim();if(!name){setMsg("Informe o nome do pet.");return}const validSpecies=new Set(["dog","cat","other"]);if(!validSpecies.has(species)){setMsg("Selecione uma espécie válida.");return}
