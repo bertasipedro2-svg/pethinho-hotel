@@ -1,5 +1,5 @@
 "use client";
-import {useEffect,useState} from "react";
+import {useEffect,useRef,useState} from "react";
 import type {FormEvent} from "react";
 import {getSupabase} from "@/lib/supabase";
 import type {User} from "@supabase/supabase-js";
@@ -12,12 +12,14 @@ function MinhaConta(){
  const[petName,setPetName]=useState("");const[species,setSpecies]=useState("dog");const[breed,setBreed]=useState("");
  const[petId,setPetId]=useState("");const[serviceId,setServiceId]=useState("");
  const[start,setStart]=useState("");const[end,setEnd]=useState("");
- const[msg,setMsg]=useState("");const[loading,setLoading]=useState(true);const[busy,setBusy]=useState(false);const[now,setNow]=useState(()=>Date.now());
+ const[msg,setMsg]=useState("");const[loading,setLoading]=useState(true);const[busy,setBusy]=useState(false);const[now,setNow]=useState(()=>Date.now());const refreshSeq=useRef(0);
  async function refresh(){
+  const seq=++refreshSeq.current;
   setLoading(true);setUser(null);setPets([]);setServices([]);
   setPetId("");setServiceId("");setStart("");setEnd("");
   const db=getSupabase();const {data:{user:u},error:authError}=await db.auth.getUser();
   if(authError)throw authError;
+  if(seq!==refreshSeq.current)return;
   setUser(u);
   if(u){
    const[p,s]=await Promise.all([
@@ -25,9 +27,10 @@ function MinhaConta(){
     db.from("services").select("id,name").eq("active",true)
    ]);
    if(p.error||s.error)throw p.error||s.error;
+   if(seq!==refreshSeq.current)return;
    setPets(p.data||[]);setServices(s.data||[]);
   }else{setPets([]);setServices([])}
-  setLoading(false);
+  if(seq===refreshSeq.current)setLoading(false);
  }
  useEffect(()=>{let active=true;const db=getSupabase();const {data:{subscription}}=db.auth.onAuthStateChange((event)=>{if(!active)return;if(event==="SIGNED_IN"||event==="SIGNED_OUT"||event==="USER_UPDATED"){void refresh().catch(e=>{if(active){setUser(null);setPets([]);setServices([]);setPetId("");setServiceId("");setStart("");setEnd("");setMsg(e instanceof Error?e.message:String(e));setLoading(false)}})}});void refresh().catch(e=>{if(active){setUser(null);setPets([]);setServices([]);setPetId("");setServiceId("");setStart("");setEnd("");setMsg(e instanceof Error?e.message:String(e));setLoading(false)}});return()=>{active=false;subscription.unsubscribe()};},[]);
  useEffect(()=>{const id=window.setInterval(()=>setNow(Date.now()),60_000);return()=>window.clearInterval(id)},[]);
