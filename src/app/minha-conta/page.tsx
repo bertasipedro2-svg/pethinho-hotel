@@ -12,7 +12,7 @@ function MinhaConta(){
  const[petName,setPetName]=useState("");const[species,setSpecies]=useState("dog");const[breed,setBreed]=useState("");
  const[petId,setPetId]=useState("");const[serviceId,setServiceId]=useState("");
  const[start,setStart]=useState("");const[end,setEnd]=useState("");
- const[msg,setMsg]=useState("");const[loading,setLoading]=useState(true);const[busy,setBusy]=useState(false);
+ const[msg,setMsg]=useState("");const[loading,setLoading]=useState(true);const[busy,setBusy]=useState(false);const[now,setNow]=useState(()=>Date.now());
  async function refresh(){
   const db=getSupabase();const {data:{user:u},error:authError}=await db.auth.getUser();
   if(authError)throw authError;
@@ -27,7 +27,7 @@ function MinhaConta(){
   }else{setPets([]);setServices([])}
   setLoading(false);
  }
- useEffect(()=>{refresh().catch(e=>{setMsg(e instanceof Error?e.message:String(e));setLoading(false)})},[]);
+ useEffect(()=>{refresh().catch(e=>{setMsg(e instanceof Error?e.message:String(e));setLoading(false)})},[]);\n useEffect(()=>{const id=window.setInterval(()=>setNow(Date.now()),60_000);return()=>window.clearInterval(id)},[]);\n const minDateTime=new Date(now+60_000).toISOString().slice(0,16);
  async function addPet(e:FormEvent){
   e.preventDefault();if(busy||!user)return;
   const name=petName.trim();if(!name){setMsg("Informe o nome do pet.");return}const validSpecies=new Set(["dog","cat","other"]);if(!validSpecies.has(species)){setMsg("Selecione uma espécie válida.");return}
@@ -42,7 +42,7 @@ function MinhaConta(){
   if(!pets.some(p=>p.id===petId)||!services.some(s=>s.id===serviceId)){setMsg("Selecione um pet e um serviço disponíveis.");return}
   const startsAt=new Date(start),endsAt=new Date(end);
   if(!Number.isFinite(startsAt.getTime())||!Number.isFinite(endsAt.getTime())){setMsg("Informe datas válidas.");return}
-  if(startsAt.getTime()<=Date.now()){setMsg("A entrada precisa ser no futuro.");return}
+  if(startsAt.getTime()<=now){setMsg("A entrada precisa ser no futuro.");return}
   if(endsAt.getTime()<=startsAt.getTime()){setMsg("A saída deve ser posterior à entrada.");return}
   setBusy(true);setMsg("");
   try{
@@ -65,8 +65,8 @@ function MinhaConta(){
  {services.length===0?<p>Os agendamentos ainda não foram liberados pelo hotel.</p>:
  <form onSubmit={book}><label>Pet<select required value={petId} onChange={e=>setPetId(e.target.value)}><option value="">Selecione</option>{pets.map(p=><option key={p.id} value={p.id}>{p.name}</option>)}</select></label>
  <label>Serviço<select required value={serviceId} onChange={e=>setServiceId(e.target.value)}><option value="">Selecione</option>{services.map(s=><option key={s.id} value={s.id}>{s.name}</option>)}</select></label>
- <label>Entrada<input type="datetime-local" required value={start} onChange={e=>setStart(e.target.value)}/></label>
- <label>Saída<input type="datetime-local" required value={end} onChange={e=>setEnd(e.target.value)}/></label>
+ <label>Entrada<input type="datetime-local" required min={minDateTime} value={start} onChange={e=>setStart(e.target.value)}/></label>
+ <label>Saída<input type="datetime-local" required min={start||minDateTime} value={end} onChange={e=>setEnd(e.target.value)}/></label>
  <button disabled={busy||pets.length===0}>{busy?"Enviando...":"Enviar solicitação"}</button></form>}</section>
  <p role="status" aria-live="polite">{msg}</p></main>
 }
