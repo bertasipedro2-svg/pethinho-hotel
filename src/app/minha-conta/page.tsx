@@ -32,7 +32,7 @@ export default function MinhaConta(){
   const name=petName.trim();if(!name){setMsg("Informe o nome do pet.");return}
   setBusy(true);setMsg("");
   try{
-   const{error}=await getSupabase().from("pets").insert({owner_id:user.id,name,species:"dog",breed:breed.trim()||null});
+   const{error}=await getSupabase().from("pets").insert({owner_id:user.id,name,species,breed:breed.trim()||null});
    if(error)throw error;setPetName("");setBreed("");await refresh();setMsg("Pet cadastrado.");
   }catch(e){setMsg(e instanceof Error?e.message:"Falha ao cadastrar pet.")}finally{setBusy(false)}
  }
