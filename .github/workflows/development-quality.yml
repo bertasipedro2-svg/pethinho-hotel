@@ -730,6 +730,23 @@ jobs:
           grep -Fq 'setTruncated(false)' src/app/admin/page.tsx
 
 
+
+  booking-future-date-input-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify future date input guard
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/booking_future_date_input_contract.sql
+          grep -Fq 'const[now,setNow]=useState(()=>Date.now());' src/app/minha-conta/page.tsx
+          grep -Fq 'setInterval(()=>setNow(Date.now()),60_000)' src/app/minha-conta/page.tsx
+          grep -Fq 'min={minDateTime}' src/app/minha-conta/page.tsx
+          grep -Fq 'min={start||minDateTime}' src/app/minha-conta/page.tsx
+          grep -Fq 'startsAt.getTime()<=now' src/app/minha-conta/page.tsx
+
   application-quality:
     runs-on: ubuntu-latest
     steps:
