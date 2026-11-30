@@ -946,3 +946,17 @@ jobs:
           grep -Fq 'const seq=++refreshSeq.current;' src/app/minha-conta/page.tsx
           grep -Fq 'if(seq!==refreshSeq.current)return;' src/app/minha-conta/page.tsx
           grep -Fq 'minha_conta_refresh_race_contract_passed' tests/sql/minha_conta_refresh_race_contract.sql
+
+  minha-conta-end-future-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify booking end date remains future and ordered
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/minha_conta_end_future_contract.sql
+          grep -Fq 'if(endsAt.getTime()<=now)' src/app/minha-conta/page.tsx
+          grep -Fq 'if(end&&new Date(end).getTime()<=new Date(next).getTime())setEnd("")' src/app/minha-conta/page.tsx
+          grep -Fq 'valid_interval_constraint_present' tests/sql/minha_conta_end_future_contract.sql
