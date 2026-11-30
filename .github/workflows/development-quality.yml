@@ -809,6 +809,20 @@ jobs:
           fi
 
 
+
+  pet-species-display-fail-closed-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify unknown species is not presented as dog
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/pet_species_display_fail_closed_contract.sql
+          grep -Fq 'const speciesLabels:Record<string,string>={dog:"Cão",cat:"Gato",other:"Outro"};' src/app/minha-conta/page.tsx
+          grep -Fq 'speciesLabels[p.species]||"Espécie não reconhecida"' src/app/minha-conta/page.tsx
+
   dependency-security-audit:
     runs-on: ubuntu-latest
     steps:
