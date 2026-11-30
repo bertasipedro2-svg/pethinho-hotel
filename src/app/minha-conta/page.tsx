@@ -50,6 +50,7 @@ function MinhaConta(){
   const startsAt=new Date(start),endsAt=new Date(end);
   if(!Number.isFinite(startsAt.getTime())||!Number.isFinite(endsAt.getTime())){setMsg("Informe datas válidas.");return}
   if(startsAt.getTime()<=now){setMsg("A entrada precisa ser no futuro.");return}
+  if(endsAt.getTime()<=now){setMsg("A saída precisa permanecer no futuro.");return}
   if(endsAt.getTime()<=startsAt.getTime()){setMsg("A saída deve ser posterior à entrada.");return}
   setBusy(true);setMsg("");
   try{
@@ -72,7 +73,7 @@ function MinhaConta(){
  {services.length===0?<p>Os agendamentos ainda não foram liberados pelo hotel.</p>:
  <form onSubmit={book}><label>Pet<select required value={petId} onChange={e=>setPetId(e.target.value)}><option value="">Selecione</option>{pets.map(p=><option key={p.id} value={p.id}>{p.name}</option>)}</select></label>
  <label>Serviço<select required value={serviceId} onChange={e=>setServiceId(e.target.value)}><option value="">Selecione</option>{services.map(s=><option key={s.id} value={s.id}>{s.name}</option>)}</select></label>
- <label>Entrada<input type="datetime-local" required min={minDateTime} value={start} onChange={e=>setStart(e.target.value)}/></label>
+ <label>Entrada<input type="datetime-local" required min={minDateTime} value={start} onChange={e=>{const next=e.target.value;setStart(next);if(end&&new Date(end).getTime()<=new Date(next).getTime())setEnd("")}}/></label>
  <label>Saída<input type="datetime-local" required min={start||minDateTime} value={end} onChange={e=>setEnd(e.target.value)}/></label>
  <button disabled={busy||pets.length===0}>{busy?"Enviando...":"Enviar solicitação"}</button></form>}</section>
  <p role="status" aria-live="polite">{msg}</p></main>
