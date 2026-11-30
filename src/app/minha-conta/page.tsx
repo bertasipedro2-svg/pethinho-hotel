@@ -59,7 +59,14 @@ function MinhaConta(){
    setStart("");setEnd("");setMsg("Solicitação enviada. Aguarde a confirmação do hotel.");
   }catch(e){setMsg(e instanceof Error?e.message:"Não foi possível solicitar a reserva.")}finally{setBusy(false)}
  }
- async function signOut(){\n  if(busy)return;\n  setBusy(true);setMsg("");\n  const{error}=await getSupabase().auth.signOut();\n  if(error){setUser(null);setPets([]);setServices([]);setPetId("");setServiceId("");setStart("");setEnd("");setBusy(false);setMsg("Não foi possível encerrar a sessão com segurança.");return}\n  window.location.href="/entrar";\n }\n if(loading)return <main><p role="status">Carregando...</p></main>;
+ async function signOut(){
+  if(busy)return;
+  setBusy(true);setMsg("");
+  const{error}=await getSupabase().auth.signOut();
+  if(error){setUser(null);setPets([]);setServices([]);setPetId("");setServiceId("");setStart("");setEnd("");setBusy(false);setMsg("Não foi possível encerrar a sessão com segurança.");return}
+  window.location.href="/entrar";
+ }
+ if(loading)return <main><p role="status">Carregando...</p></main>;
  if(!user)return <main><h1>Área do tutor</h1><a href="/entrar">Faça login para continuar</a><p role="alert">{msg}</p></main>;
  return <main><h1>Minha conta</h1><p>{user.email}</p>
  <button disabled={busy} onClick={signOut}>Sair</button>
