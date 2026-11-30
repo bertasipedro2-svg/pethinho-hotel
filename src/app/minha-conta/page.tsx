@@ -59,10 +59,10 @@ function MinhaConta(){
    setStart("");setEnd("");setMsg("Solicitação enviada. Aguarde a confirmação do hotel.");
   }catch(e){setMsg(e instanceof Error?e.message:"Não foi possível solicitar a reserva.")}finally{setBusy(false)}
  }
- if(loading)return <main><p role="status">Carregando...</p></main>;
+ async function signOut(){\n  if(busy)return;\n  setBusy(true);setMsg("");\n  const{error}=await getSupabase().auth.signOut();\n  if(error){setUser(null);setPets([]);setServices([]);setPetId("");setServiceId("");setStart("");setEnd("");setBusy(false);setMsg("Não foi possível encerrar a sessão com segurança.");return}\n  window.location.href="/entrar";\n }\n if(loading)return <main><p role="status">Carregando...</p></main>;
  if(!user)return <main><h1>Área do tutor</h1><a href="/entrar">Faça login para continuar</a><p role="alert">{msg}</p></main>;
  return <main><h1>Minha conta</h1><p>{user.email}</p>
- <button disabled={busy} onClick={async()=>{await getSupabase().auth.signOut();window.location.href="/entrar"}}>Sair</button>
+ <button disabled={busy} onClick={signOut}>Sair</button>
  <section className="card"><h2>Meus pets</h2>{pets.length===0&&<p>Nenhum pet cadastrado.</p>}
  {pets.map(p=><p key={p.id}>🐾 {p.name} — {speciesLabels[p.species]||"Espécie não reconhecida"} {p.breed?"— "+p.breed:""}</p>)}
  <form onSubmit={addPet}><label>Nome do pet<input required maxLength={100} value={petName} onChange={e=>setPetName(e.target.value)}/></label>
