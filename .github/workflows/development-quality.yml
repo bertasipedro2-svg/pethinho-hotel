@@ -1036,3 +1036,21 @@ jobs:
           grep -Fq 'type Booking=' src/app/minha-conta/page.tsx
           grep -Fq 'db.from("bookings").select("id,starts_at,ends_at,status,service_id,pet_id").eq("owner_id",u.id)' src/app/minha-conta/page.tsx
           grep -Fq 'minha_conta_bookings_owner_scope_contract_passed' tests/sql/minha_conta_bookings_owner_scope_contract.sql
+
+
+  minha-conta-refresh-error-redaction-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify refresh error redaction
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/minha_conta_refresh_error_redaction_contract.sql
+          grep -Fq 'setMsg("Não foi possível carregar os dados da conta.")' src/app/minha-conta/page.tsx
+          if grep -Fq 'setMsg(e instanceof Error?e.message:String(e));setLoading(false)' src/app/minha-conta/page.tsx; then
+            echo "Raw backend error exposure detected"
+            exit 1
+          fi
+          grep -Fq 'minha_conta_refresh_error_redaction_contract_passed' tests/sql/minha_conta_refresh_error_redaction_contract.sql
