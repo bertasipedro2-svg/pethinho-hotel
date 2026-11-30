@@ -5,7 +5,7 @@ import {getSupabase} from "@/lib/supabase";
 import type {User} from "@supabase/supabase-js";
 type Pet={id:string;name:string;species:string;breed:string|null};
 type Service={id:string;name:string};
-export default const speciesLabels:Record<string,string>={dog:"Cão",cat:"Gato",other:"Outro"};
+const speciesLabels:Record<string,string>={dog:"Cão",cat:"Gato",other:"Outro"};
 function MinhaConta(){
  const[user,setUser]=useState<User|null>(null);
  const[pets,setPets]=useState<Pet[]>([]);const[services,setServices]=useState<Service[]>([]);
