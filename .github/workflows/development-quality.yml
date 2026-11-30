@@ -976,3 +976,18 @@ jobs:
           grep -Fq 'Não foi possível encerrar a sessão com segurança.' src/app/minha-conta/page.tsx
           grep -Fq 'setUser(null);setPets([]);setServices([]);' src/app/minha-conta/page.tsx
           grep -Fq 'minha_conta_signout_fail_closed_contract_passed' tests/sql/minha_conta_signout_fail_closed_contract.sql
+
+  minha-conta-booking-response-session-guard-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify booking response ignores stale session
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/minha_conta_booking_response_session_guard_contract.sql
+          grep -Fq 'const requestSeq=refreshSeq.current;' src/app/minha-conta/page.tsx
+          grep -Fq 'if(requestSeq!==refreshSeq.current){setBusy(false);return;}' src/app/minha-conta/page.tsx
+          grep -Fq 'minha_conta_booking_response_session_guard_contract_passed' tests/sql/minha_conta_booking_response_session_guard_contract.sql
+
