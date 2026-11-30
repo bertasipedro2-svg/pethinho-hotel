@@ -1008,3 +1008,17 @@ jobs:
           grep -Fq 'setBusy(false);setMsg("Não foi possível encerrar a sessão com segurança.");' src/app/minha-conta/page.tsx
           grep -Fq 'minha_conta_signout_throw_contract_passed' tests/sql/minha_conta_signout_throw_contract.sql
 
+
+  minha-conta-bookings-owner-scope-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify tutor bookings are owner-scoped
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/minha_conta_bookings_owner_scope_contract.sql
+          grep -Fq 'type Booking=' src/app/minha-conta/page.tsx
+          grep -Fq 'db.from("bookings").select("id,starts_at,ends_at,status,service_id,pet_id").eq("owner_id",u.id)' src/app/minha-conta/page.tsx
+          grep -Fq 'minha_conta_bookings_owner_scope_contract_passed' tests/sql/minha_conta_bookings_owner_scope_contract.sql
