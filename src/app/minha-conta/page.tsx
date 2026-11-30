@@ -29,7 +29,7 @@ function MinhaConta(){
   }else{setPets([]);setServices([])}
   setLoading(false);
  }
- useEffect(()=>{refresh().catch(e=>{setMsg(e instanceof Error?e.message:String(e));setLoading(false)})},[]);
+ useEffect(()=>{let active=true;const db=getSupabase();const {data:{subscription}}=db.auth.onAuthStateChange((event)=>{if(!active)return;if(event==="SIGNED_IN"||event==="SIGNED_OUT"||event==="USER_UPDATED"){void refresh().catch(e=>{if(active){setUser(null);setPets([]);setServices([]);setPetId("");setServiceId("");setStart("");setEnd("");setMsg(e instanceof Error?e.message:String(e));setLoading(false)}})}});void refresh().catch(e=>{if(active){setUser(null);setPets([]);setServices([]);setPetId("");setServiceId("");setStart("");setEnd("");setMsg(e instanceof Error?e.message:String(e));setLoading(false)}});return()=>{active=false;subscription.unsubscribe()};},[]);
  useEffect(()=>{const id=window.setInterval(()=>setNow(Date.now()),60_000);return()=>window.clearInterval(id)},[]);
  const minDateTime=new Date(now+60_000).toISOString().slice(0,16);
  async function addPet(e:FormEvent){
