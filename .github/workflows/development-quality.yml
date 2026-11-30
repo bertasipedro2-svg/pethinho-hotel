@@ -884,3 +884,18 @@ jobs:
           test -f tests/sql/pet_species_catalog_contract.sql
           grep -Fq "pets_species_catalog_chk" tests/sql/pet_species_catalog_contract.sql
           grep -Fq "pet_species_catalog_contract_passed" tests/sql/pet_species_catalog_contract.sql
+
+
+  minha-conta-refresh-fail-closed-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify account refresh clears stale state
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/minha_conta_refresh_fail_closed_contract.sql
+          grep -Fq 'setLoading(true);setUser(null);setPets([]);setServices([]);' src/app/minha-conta/page.tsx
+          grep -Fq 'minha_conta_refresh_clears_state_contract' tests/sql/minha_conta_refresh_fail_closed_contract.sql
+          grep -Fq 'contract_passed' tests/sql/minha_conta_refresh_fail_closed_contract.sql
