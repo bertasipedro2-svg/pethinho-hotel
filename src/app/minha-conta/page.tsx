@@ -14,6 +14,7 @@ function MinhaConta(){
  const[start,setStart]=useState("");const[end,setEnd]=useState("");
  const[msg,setMsg]=useState("");const[loading,setLoading]=useState(true);const[busy,setBusy]=useState(false);const[now,setNow]=useState(()=>Date.now());
  async function refresh(){
+  setLoading(true);setUser(null);setPets([]);setServices([]);
   const db=getSupabase();const {data:{user:u},error:authError}=await db.auth.getUser();
   if(authError)throw authError;
   setUser(u);
