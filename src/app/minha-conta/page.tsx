@@ -60,6 +60,8 @@ function MinhaConta(){
    const{error}=await getSupabase().rpc("request_booking",{p_pet_id:petId,p_service_id:serviceId,p_starts_at:startsAt.toISOString(),p_ends_at:endsAt.toISOString(),p_notes:null});
    if(error)throw error;
    if(requestSeq!==refreshSeq.current){setBusy(false);return;}
+   try{await refresh()}catch{}
+   if(requestSeq!==refreshSeq.current){setBusy(false);return;}
    setStart("");setEnd("");setMsg("Solicitação enviada. Aguarde a confirmação do hotel.");
   }catch(e){setMsg(e instanceof Error?e.message:"Não foi possível solicitar a reserva.")}finally{setBusy(false)}
  }
