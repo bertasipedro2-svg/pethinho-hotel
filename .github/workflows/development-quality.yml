@@ -823,3 +823,19 @@ jobs:
         run: npm install --no-audit --no-fund
       - name: Audit production dependencies
         run: npm audit --omit=dev --audit-level=high
+
+
+  pet-species-registration-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify pet species registration flow
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/pet_species_registration_contract.sql
+          grep -Fq 'const[petName,setPetName]=useState("");const[species,setSpecies]=useState("dog");' src/app/minha-conta/page.tsx
+          grep -Fq 'new Set(["dog","cat","other"])' src/app/minha-conta/page.tsx
+          grep -Fq 'species,breed:breed.trim()||null' src/app/minha-conta/page.tsx
+          grep -Fq 'value="cat">Gato' src/app/minha-conta/page.tsx
