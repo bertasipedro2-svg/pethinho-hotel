@@ -23,7 +23,7 @@ function MinhaConta(){
   if(seq!==refreshSeq.current)return;
   setUser(u);
   if(u){
-   const[p,s]=await Promise.all([
+   const[p,s,b]=await Promise.all([
     db.from("pets").select("id,name,species,breed").eq("owner_id",u.id).order("name"),
     db.from("services").select("id,name").eq("active",true),
     db.from("bookings").select("id,starts_at,ends_at,status,service_id,pet_id").eq("owner_id",u.id).order("starts_at",{ascending:false})
