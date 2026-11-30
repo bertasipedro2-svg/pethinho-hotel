@@ -854,6 +854,22 @@ jobs:
           grep -Fq 'setPetId("");setServiceId("");setStart("");setEnd("");' src/app/minha-conta/page.tsx
           grep -Fq 'minha_conta_refresh_selection_reset_contract_passed' tests/sql/minha_conta_refresh_selection_reset_contract.sql
 
+  minha-conta-session-revalidation-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify session revalidation guard
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/minha_conta_session_revalidation_contract.sql
+          grep -Fq 'onAuthStateChange' src/app/minha-conta/page.tsx
+          grep -Fq 'SIGNED_IN' src/app/minha-conta/page.tsx
+          grep -Fq 'SIGNED_OUT' src/app/minha-conta/page.tsx
+          grep -Fq 'subscription.unsubscribe()' src/app/minha-conta/page.tsx
+          grep -Fq 'minha_conta_session_revalidation_contract_passed' tests/sql/minha_conta_session_revalidation_contract.sql
+
   dependency-security-audit:
     runs-on: ubuntu-latest
     steps:
