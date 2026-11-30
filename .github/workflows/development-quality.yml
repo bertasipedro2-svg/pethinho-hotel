@@ -52,6 +52,20 @@ jobs:
           grep -Fq "validStartText" src/app/admin/page.tsx
           grep -Fq "validEndText" src/app/admin/page.tsx
 
+
+  admin-export-auth-loading-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify export requires resolved authorization and loading completion
+        shell: bash
+        run: |
+          set -euo pipefail
+          grep -Fq 'disabled={!allowed||loading||visibleRows.length===0||truncated||freshnessInvalid||availabilityInvalid||bookingInvalid||stats.invalidStatusCount>0||readinessInvalid}' src/app/admin/page.tsx
+          grep -Fq '!allowed||loading||truncated||freshnessInvalid||availabilityInvalid||bookingInvalid||stats.invalidStatusCount>0||readinessInvalid?"Exportação indisponível"' src/app/admin/page.tsx
+          test -f tests/sql/admin_export_auth_loading_contract.sql
+
   operational-rpc-security-contract:
     runs-on: ubuntu-latest
     steps:
