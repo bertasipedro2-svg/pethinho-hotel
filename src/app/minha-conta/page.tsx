@@ -5,17 +5,18 @@ import {getSupabase} from "@/lib/supabase";
 import type {User} from "@supabase/supabase-js";
 type Pet={id:string;name:string;species:string;breed:string|null};
 type Service={id:string;name:string};
+type Booking={id:string;starts_at:string;ends_at:string;status:string;service_id:string;pet_id:string};
 const speciesLabels:Record<string,string>={dog:"Cão",cat:"Gato",other:"Outro"};
 function MinhaConta(){
  const[user,setUser]=useState<User|null>(null);
- const[pets,setPets]=useState<Pet[]>([]);const[services,setServices]=useState<Service[]>([]);
+ const[pets,setPets]=useState<Pet[]>([]);const[services,setServices]=useState<Service[]>([]);const[bookings,setBookings]=useState<Booking[]>([]);
  const[petName,setPetName]=useState("");const[species,setSpecies]=useState("dog");const[breed,setBreed]=useState("");
  const[petId,setPetId]=useState("");const[serviceId,setServiceId]=useState("");
  const[start,setStart]=useState("");const[end,setEnd]=useState("");
  const[msg,setMsg]=useState("");const[loading,setLoading]=useState(true);const[busy,setBusy]=useState(false);const[now,setNow]=useState(()=>Date.now());const refreshSeq=useRef(0);
  async function refresh(){
   const seq=++refreshSeq.current;
-  setLoading(true);setUser(null);setPets([]);setServices([]);
+  setLoading(true);setUser(null);setPets([]);setServices([]);setBookings([]);
   setPetId("");setServiceId("");setStart("");setEnd("");
   const db=getSupabase();const {data:{user:u},error:authError}=await db.auth.getUser();
   if(authError)throw authError;
@@ -24,15 +25,16 @@ function MinhaConta(){
   if(u){
    const[p,s]=await Promise.all([
     db.from("pets").select("id,name,species,breed").eq("owner_id",u.id).order("name"),
-    db.from("services").select("id,name").eq("active",true)
+    db.from("services").select("id,name").eq("active",true),
+    db.from("bookings").select("id,starts_at,ends_at,status,service_id,pet_id").eq("owner_id",u.id).order("starts_at",{ascending:false})
    ]);
-   if(p.error||s.error)throw p.error||s.error;
+   if(p.error||s.error||b.error)throw p.error||s.error||b.error;
    if(seq!==refreshSeq.current)return;
-   setPets(p.data||[]);setServices(s.data||[]);
-  }else{setPets([]);setServices([])}
+   setPets(p.data||[]);setServices(s.data||[]);setBookings(b.data||[]);
+  }else{setPets([]);setServices([]);setBookings([])}
   if(seq===refreshSeq.current)setLoading(false);
  }
- useEffect(()=>{let active=true;const db=getSupabase();const {data:{subscription}}=db.auth.onAuthStateChange((event)=>{if(!active)return;if(event==="SIGNED_IN"||event==="SIGNED_OUT"||event==="USER_UPDATED"){void refresh().catch(e=>{if(active){setUser(null);setPets([]);setServices([]);setPetId("");setServiceId("");setStart("");setEnd("");setMsg(e instanceof Error?e.message:String(e));setLoading(false)}})}});void refresh().catch(e=>{if(active){setUser(null);setPets([]);setServices([]);setPetId("");setServiceId("");setStart("");setEnd("");setMsg(e instanceof Error?e.message:String(e));setLoading(false)}});return()=>{active=false;subscription.unsubscribe()};},[]);
+ useEffect(()=>{let active=true;const db=getSupabase();const {data:{subscription}}=db.auth.onAuthStateChange((event)=>{if(!active)return;if(event==="SIGNED_IN"||event==="SIGNED_OUT"||event==="USER_UPDATED"){void refresh().catch(e=>{if(active){setUser(null);setPets([]);setServices([]);setBookings([]);setPetId("");setServiceId("");setStart("");setEnd("");setMsg(e instanceof Error?e.message:String(e));setLoading(false)}})}});void refresh().catch(e=>{if(active){setUser(null);setPets([]);setServices([]);setPetId("");setServiceId("");setStart("");setEnd("");setMsg(e instanceof Error?e.message:String(e));setLoading(false)}});return()=>{active=false;subscription.unsubscribe()};},[]);
  useEffect(()=>{const id=window.setInterval(()=>setNow(Date.now()),60_000);return()=>window.clearInterval(id)},[]);
  const minDateTime=new Date(now+60_000).toISOString().slice(0,16);
  async function addPet(e:FormEvent){
@@ -82,6 +84,7 @@ function MinhaConta(){
  <label>Espécie<select required value={species} onChange={e=>setSpecies(e.target.value)}><option value="dog">Cão</option><option value="cat">Gato</option><option value="other">Outro</option></select></label>
  <label>Raça (opcional)<input maxLength={100} value={breed} onChange={e=>setBreed(e.target.value)}/></label>
  <button disabled={busy}>{busy?"Aguarde...":"Cadastrar pet"}</button></form></section>
+ <section className="card"><h2>Minhas reservas</h2>{bookings.length===0?<p>Nenhuma reserva encontrada.</p>:<ul>{bookings.map(b=><li key={b.id}>{new Date(b.starts_at).toLocaleString("pt-BR")} até {new Date(b.ends_at).toLocaleString("pt-BR")} — {services.find(s=>s.id===b.service_id)?.name||"Serviço"} — {pets.find(p=>p.id===b.pet_id)?.name||"Pet"} — <strong>{b.status}</strong></li>)}</ul>}</section>
  <section className="card"><h2>Solicitar agendamento</h2>
  {services.length===0?<p>Os agendamentos ainda não foram liberados pelo hotel.</p>:
  <form onSubmit={book}><label>Pet<select required value={petId} onChange={e=>setPetId(e.target.value)}><option value="">Selecione</option>{pets.map(p=><option key={p.id} value={p.id}>{p.name}</option>)}</select></label>
