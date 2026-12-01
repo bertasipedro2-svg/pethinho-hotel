@@ -19,7 +19,7 @@ export default function Admin(){
  const[readiness,setReadiness]=useState<{accommodations:number;services:number}|null>(null),[lastUpdated,setLastUpdated]=useState<string|null>(null);
  const[availability,setAvailability]=useState<Availability[]>([]),[activeAccommodationIds,setActiveAccommodationIds]=useState<Set<string>>(new Set()),[activeAccommodationNames,setActiveAccommodationNames]=useState<Map<string,string>>(new Map()),[activeAccommodationCapacities,setActiveAccommodationCapacities]=useState<Map<string,number>>(new Map()),[statusFilter,setStatusFilter]=useState("all"),[windowFilter,setWindowFilter]=useState("all");
  const[now,setNow]=useState(()=>Date.now());
- useEffect(()=>{const timer=window.setInterval(()=>setNow(Date.now()),60_000);return()=>window.clearInterval(timer)},[]);
+ useEffect(()=>{const timer=window.setInterval(()=>setNow(Date.now()),60_000);return()=>window.clearInterval(timer)},[]);\n useEffect(()=>{const timer=window.setInterval(()=>{if(document.visibilityState==="visible")setRefresh(n=>n+1)},5*60_000);return()=>window.clearInterval(timer)},[]);
  const lastUpdatedMs=lastUpdated?new Date(lastUpdated).getTime():NaN;
  const freshnessInvalid=!Number.isFinite(lastUpdatedMs)||lastUpdatedMs>now||now-lastUpdatedMs>5*60*1000;
  const staleData=freshnessInvalid;
