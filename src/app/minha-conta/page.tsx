@@ -6,6 +6,7 @@ import type {User} from "@supabase/supabase-js";
 type Pet={id:string;name:string;species:string;breed:string|null};
 type Service={id:string;name:string};
 type Booking={id:string;starts_at:string;ends_at:string;status:string;service_id:string;pet_id:string};
+function formatBookingDate(value:string){const date=new Date(value);return Number.isFinite(date.getTime())?date.toLocaleString("pt-BR"):"Data indisponível"}
 const speciesLabels:Record<string,string>={dog:"Cão",cat:"Gato",other:"Outro"};
 function MinhaConta(){
  const[user,setUser]=useState<User|null>(null);
