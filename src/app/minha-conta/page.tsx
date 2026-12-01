@@ -89,7 +89,7 @@ function MinhaConta(){
  <label>Espécie<select required value={species} onChange={e=>setSpecies(e.target.value)}><option value="dog">Cão</option><option value="cat">Gato</option><option value="other">Outro</option></select></label>
  <label>Raça (opcional)<input maxLength={100} value={breed} onChange={e=>setBreed(e.target.value)}/></label>
  <button disabled={busy}>{busy?"Aguarde...":"Cadastrar pet"}</button></form></section>
- <section className="card"><h2>Minhas reservas</h2>{bookings.length===0?<p>Nenhuma reserva encontrada.</p>:<ul>{bookings.map(b=><li key={b.id}>{new Date(b.starts_at).toLocaleString("pt-BR")} até {new Date(b.ends_at).toLocaleString("pt-BR")} — {services.find(s=>s.id===b.service_id)?.name||"Serviço"} — {pets.find(p=>p.id===b.pet_id)?.name||"Pet"} — <strong>{b.status}</strong></li>)}</ul>}</section>
+ <section className="card"><h2>Minhas reservas</h2>{bookings.length===0?<p>Nenhuma reserva encontrada.</p>:<ul>{bookings.map(b=><li key={b.id}>{formatBookingDate(b.starts_at)} até {formatBookingDate(b.ends_at)} — {services.find(s=>s.id===b.service_id)?.name||"Serviço"} — {pets.find(p=>p.id===b.pet_id)?.name||"Pet"} — <strong>{b.status}</strong></li>)}</ul>}</section>
  <section className="card"><h2>Solicitar agendamento</h2>
  {services.length===0?<p>Os agendamentos ainda não foram liberados pelo hotel.</p>:
  <form onSubmit={book}><label>Pet<select required value={petId} onChange={e=>setPetId(e.target.value)}><option value="">Selecione</option>{pets.map(p=><option key={p.id} value={p.id}>{p.name}</option>)}</select></label>
