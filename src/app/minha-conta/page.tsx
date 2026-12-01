@@ -60,9 +60,11 @@ function MinhaConta(){
    const{error}=await getSupabase().rpc("request_booking",{p_pet_id:petId,p_service_id:serviceId,p_starts_at:startsAt.toISOString(),p_ends_at:endsAt.toISOString(),p_notes:null});
    if(error)throw error;
    if(requestSeq!==refreshSeq.current){setBusy(false);return;}
-   try{await refresh()}catch{}
+   let refreshed=true;
+   try{await refresh()}catch{refreshed=false}
    if(requestSeq!==refreshSeq.current){setBusy(false);return;}
-   setStart("");setEnd("");setMsg("Solicitação enviada. Aguarde a confirmação do hotel.");
+   setStart("");setEnd("");
+   setMsg(refreshed?"Solicitação enviada. Aguarde a confirmação do hotel.":"Solicitação enviada, mas não foi possível atualizar a lista agora.");
   }catch(e){setMsg("Não foi possível solicitar a reserva. Aguarde e tente novamente.")}finally{setBusy(false)}
  }
  async function signOut(){
