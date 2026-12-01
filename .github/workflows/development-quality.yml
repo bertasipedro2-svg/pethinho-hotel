@@ -1341,3 +1341,19 @@ jobs:
           test -f tests/sql/minha_conta_token_refresh_revalidation_contract.sql
           grep -Fq 'event==="TOKEN_REFRESHED"' src/app/minha-conta/page.tsx
           grep -Fq 'minha_conta_token_refresh_revalidation_contract_passed' tests/sql/minha_conta_token_refresh_revalidation_contract.sql
+
+
+  booking-lifecycle-schema-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify booking lifecycle schema contract
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/booking_lifecycle_schema_contract.sql
+          grep -Fq "bookings_status_check" tests/sql/booking_lifecycle_schema_contract.sql
+          grep -Fq "bookings_operational_accommodation_required" tests/sql/booking_lifecycle_schema_contract.sql
+          grep -Fq "bookings_check" tests/sql/booking_lifecycle_schema_contract.sql
+          grep -Fq "booking_lifecycle_schema_contract_passed" tests/sql/booking_lifecycle_schema_contract.sql
