@@ -31,6 +31,19 @@ jobs:
       - name: Production build
         run: npm run build
 
+  admin-periodic-refresh-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify periodic admin refresh
+        shell: bash
+        run: |
+          set -euo pipefail
+          grep -Fq 'setInterval(()=>{if(document.visibilityState==="visible")setRefresh(n=>n+1)},5*60_000)' src/app/admin/page.tsx
+          test -f tests/sql/admin_periodic_refresh_contract.sql
+          grep -Fq 'admin_periodic_refresh_contract' tests/sql/admin_periodic_refresh_contract.sql
+
   admin-error-redaction-contract:
     runs-on: ubuntu-latest
     steps:
