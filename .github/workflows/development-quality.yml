@@ -1196,3 +1196,20 @@ jobs:
           grep -Fq 'const fmt=(date:string)=>{const parsed=new Date(date);return Number.isFinite(parsed.getTime())?parsed.toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"}):"Data indisponível"};' src/app/admin/page.tsx
           grep -Fq 'admin_date_format_fail_closed_contract_passed' tests/sql/admin_date_format_fail_closed_contract.sql
 
+
+  admin-upcoming-status-redaction-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify unknown statuses are redacted
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/admin_upcoming_status_redaction_contract.sql
+          grep -Fq 'labels[typeof x.status==="string"?x.status.trim():""]||"Status indisponível"' src/app/admin/page.tsx
+          if grep -Fq 'labels[typeof x.status==="string"?x.status.trim():""]||x.status' src/app/admin/page.tsx; then
+            echo "Raw unknown booking status exposure detected"
+            exit 1
+          fi
+          grep -Fq 'admin_upcoming_status_redaction_contract_passed' tests/sql/admin_upcoming_status_redaction_contract.sql
