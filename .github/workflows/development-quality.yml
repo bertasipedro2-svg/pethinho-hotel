@@ -1182,3 +1182,17 @@ jobs:
           test -f tests/sql/minha_conta_refresh_stale_feedback_contract.sql
           grep -Fq 'setLoading(true);setMsg("");setUser(null);setPets([]);setServices([]);setBookings([]);' src/app/minha-conta/page.tsx
           grep -Fq 'minha_conta_refresh_clears_stale_feedback_contract_passed' tests/sql/minha_conta_refresh_stale_feedback_contract.sql
+
+  admin-date-format-fail-closed-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify invalid admin dates are rendered safely
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/admin_date_format_fail_closed_contract.sql
+          grep -Fq 'const fmt=(date:string)=>{const parsed=new Date(date);return Number.isFinite(parsed.getTime())?parsed.toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"}):"Data indisponível"};' src/app/admin/page.tsx
+          grep -Fq 'admin_date_format_fail_closed_contract_passed' tests/sql/admin_date_format_fail_closed_contract.sql
+
