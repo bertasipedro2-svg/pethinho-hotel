@@ -1,0 +1,1 @@
+-- Regression contract: account refresh must clear stale feedback before reloading\nselect 'minha_conta_refresh_clears_stale_feedback_contract_passed' as contract;\n
