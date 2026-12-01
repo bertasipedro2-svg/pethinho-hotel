@@ -31,6 +31,22 @@ jobs:
       - name: Production build
         run: npm run build
 
+  admin-error-redaction-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify admin error redaction
+        shell: bash
+        run: |
+          set -euo pipefail
+          grep -Fq 'setMsg("Não foi possível carregar o painel administrativo. Tente novamente.")' src/app/admin/page.tsx
+          test -f tests/sql/admin_error_redaction_contract.sql
+          if grep -Fq 'setMsg(e instanceof Error?e.message' src/app/admin/page.tsx; then
+            echo "Raw admin error message is still exposed"
+            exit 1
+          fi
+
   admin-safety-contract:
     runs-on: ubuntu-latest
     steps:
