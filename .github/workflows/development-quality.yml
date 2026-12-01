@@ -1072,3 +1072,21 @@ jobs:
             exit 1
           fi
           grep -Fq 'minha_conta_add_pet_error_redaction_contract_passed' tests/sql/minha_conta_add_pet_error_redaction_contract.sql
+
+
+  minha-conta-booking-error-redaction-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify booking error redaction
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/minha_conta_booking_error_redaction_contract.sql
+          grep -Fq 'setMsg("Não foi possível solicitar a reserva. Aguarde e tente novamente.")' src/app/minha-conta/page.tsx
+          if grep -Fq 'setMsg(e instanceof Error?e.message:"Não foi possível solicitar a reserva.")' src/app/minha-conta/page.tsx; then
+            echo "Raw booking backend error exposure detected"
+            exit 1
+          fi
+          grep -Fq 'minha_conta_booking_error_redaction_contract_passed' tests/sql/minha_conta_booking_error_redaction_contract.sql
