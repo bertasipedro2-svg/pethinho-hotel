@@ -1258,3 +1258,17 @@ jobs:
           grep -Fq 'bookingOverlapCount' src/app/admin/page.tsx
           grep -Fq 'conflito(s) de horário' src/app/admin/page.tsx
           grep -Fq 'admin_booking_overlap_count_contract_passed' tests/sql/admin_booking_overlap_count_contract.sql
+
+
+  admin-token-refresh-revalidation-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify admin revalidation after token refresh
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/admin_token_refresh_revalidation_contract.sql
+          grep -Fq 'event==="TOKEN_REFRESHED"' src/app/admin/page.tsx
+          grep -Fq 'admin_token_refresh_revalidation_contract_passed' tests/sql/admin_token_refresh_revalidation_contract.sql
