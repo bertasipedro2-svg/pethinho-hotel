@@ -1242,3 +1242,19 @@ jobs:
             exit 1
           fi
           grep -Fq 'admin_upcoming_status_redaction_contract_passed' tests/sql/admin_upcoming_status_redaction_contract.sql
+
+
+  admin-booking-overlap-count-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify explicit overlap count and safe export guard
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/admin_booking_overlap_count_contract.sql
+          grep -Fq 'const bookingOverlapCount=useMemo' src/app/admin/page.tsx
+          grep -Fq 'bookingOverlapCount' src/app/admin/page.tsx
+          grep -Fq 'conflito(s) de horário' src/app/admin/page.tsx
+          grep -Fq 'admin_booking_overlap_count_contract_passed' tests/sql/admin_booking_overlap_count_contract.sql
