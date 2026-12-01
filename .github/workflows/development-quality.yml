@@ -1327,3 +1327,17 @@ jobs:
           test -f tests/sql/duplicate_booking_interval_check_contract.sql
           grep -Fq "duplicate_booking_interval_check_contract_passed" tests/sql/duplicate_booking_interval_check_contract.sql
           grep -Fq "ends_at > starts_at" tests/sql/duplicate_booking_interval_check_contract.sql
+
+
+  minha-conta-token-refresh-revalidation-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify account revalidation after token refresh
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/minha_conta_token_refresh_revalidation_contract.sql
+          grep -Fq 'event==="TOKEN_REFRESHED"' src/app/minha-conta/page.tsx
+          grep -Fq 'minha_conta_token_refresh_revalidation_contract_passed' tests/sql/minha_conta_token_refresh_revalidation_contract.sql
