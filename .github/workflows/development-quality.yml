@@ -1151,3 +1151,4 @@ jobs:
           grep -Fq 'formatBookingStatus(b.status)' src/app/minha-conta/page.tsx
           test -f tests/sql/minha_conta_booking_status_label_contract.sql
           grep -Fq 'minha_conta_booking_status_label_contract_passed' tests/sql/minha_conta_booking_status_label_contract.sql
+\n\n  minha-conta-refresh-stale-feedback-contract:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Checkout\n        uses: actions/checkout@v4\n      - name: Verify refresh clears stale feedback\n        shell: bash\n        run: |\n          set -euo pipefail\n          test -f tests/sql/minha_conta_refresh_stale_feedback_contract.sql\n          grep -Fq 'setLoading(true);setMsg("");setUser(null);setPets([]);setServices([]);setBookings([]);' src/app/minha-conta/page.tsx\n          grep -Fq 'minha_conta_refresh_clears_stale_feedback_contract_passed' tests/sql/minha_conta_refresh_stale_feedback_contract.sql\n
