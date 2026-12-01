@@ -1211,6 +1211,21 @@ jobs:
           grep -Fq 'admin_availability_render_fail_closed_contract_passed' tests/sql/admin_availability_render_fail_closed_contract.sql
 
 
+  admin-booking-overlap-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify overlapping active bookings block CSV export
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/admin_booking_overlap_contract.sql
+          grep -Fq 'const bookingOverlap=useMemo' src/app/admin/page.tsx
+          grep -Fq 'bookingOverlap' src/app/admin/page.tsx
+          grep -Fq 'Conflito de horário' src/app/admin/page.tsx || grep -Fq 'conflito de horário' src/app/admin/page.tsx
+          grep -Fq 'admin_booking_overlap_contract_passed' tests/sql/admin_booking_overlap_contract.sql
+
   admin-upcoming-status-redaction-contract:
     runs-on: ubuntu-latest
     steps:
