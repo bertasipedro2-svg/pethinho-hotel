@@ -1272,3 +1272,17 @@ jobs:
           test -f tests/sql/admin_token_refresh_revalidation_contract.sql
           grep -Fq 'event==="TOKEN_REFRESHED"' src/app/admin/page.tsx
           grep -Fq 'admin_token_refresh_revalidation_contract_passed' tests/sql/admin_token_refresh_revalidation_contract.sql
+
+
+  admin-csv-export-runtime-guard-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify CSV export revalidates booking rows
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/admin_csv_export_runtime_guard_contract.sql
+          grep -Fq 'const downloadBookingsCsv=(items:Booking[])=>{if(!items.length||items.some' src/app/admin/page.tsx
+          grep -Fq 'admin_csv_export_runtime_guard_contract_passed' tests/sql/admin_csv_export_runtime_guard_contract.sql
