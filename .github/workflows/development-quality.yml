@@ -1286,3 +1286,17 @@ jobs:
           test -f tests/sql/admin_csv_export_runtime_guard_contract.sql
           grep -Fq 'const downloadBookingsCsv=(items:Booking[])=>{if(!items.length||items.some' src/app/admin/page.tsx
           grep -Fq 'admin_csv_export_runtime_guard_contract_passed' tests/sql/admin_csv_export_runtime_guard_contract.sql
+
+
+  active-booking-overlap-constraint-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify database overlap constraint contract
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/active_booking_overlap_constraint_contract.sql
+          grep -Fq "bookings_active_accommodation_no_overlap" tests/sql/active_booking_overlap_constraint_contract.sql
+          grep -Fq "active_booking_overlap_constraint_contract_passed" tests/sql/active_booking_overlap_constraint_contract.sql
