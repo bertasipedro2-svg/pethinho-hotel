@@ -44,7 +44,7 @@ function MinhaConta(){
   try{
    const{error}=await getSupabase().from("pets").insert({owner_id:user.id,name,species,breed:breed.trim()||null});
    if(error)throw error;setPetName("");setSpecies("dog");setBreed("");await refresh();setMsg("Pet cadastrado.");
-  }catch(e){setMsg(e instanceof Error?e.message:"Falha ao cadastrar pet.")}finally{setBusy(false)}
+  }catch(e){setMsg("Não foi possível cadastrar o pet.")}finally{setBusy(false)}
  }
  async function book(e:FormEvent){
   e.preventDefault();if(busy||!user)return;
