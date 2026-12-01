@@ -1019,7 +1019,7 @@ jobs:
         run: |
           set -euo pipefail
           test -f tests/sql/minha_conta_booking_success_refresh_contract.sql
-          grep -Fq 'try{await refresh()}catch{}' src/app/minha-conta/page.tsx
+          grep -Fq 'try{await refresh()}catch{refreshed=false}' src/app/minha-conta/page.tsx
           grep -Fq 'minha_conta_booking_success_refresh_contract_passed' tests/sql/minha_conta_booking_success_refresh_contract.sql
 
 
