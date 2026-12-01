@@ -75,7 +75,7 @@ function MinhaConta(){
    if(error)throw error;
    window.location.href="/entrar";
   }catch(e){
-   setUser(null);setPets([]);setServices([]);setPetId("");setServiceId("");setStart("");setEnd("");setBusy(false);setMsg("Não foi possível encerrar a sessão com segurança.");
+   setUser(null);setPets([]);setServices([]);setBookings([]);setPetId("");setServiceId("");setStart("");setEnd("");setBusy(false);setMsg("Não foi possível encerrar a sessão com segurança.");
   }
  }
  if(loading)return <main><p role="status">Carregando...</p></main>;
