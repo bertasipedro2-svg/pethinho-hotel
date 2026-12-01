@@ -1300,3 +1300,17 @@ jobs:
           test -f tests/sql/active_booking_overlap_constraint_contract.sql
           grep -Fq "bookings_active_accommodation_no_overlap" tests/sql/active_booking_overlap_constraint_contract.sql
           grep -Fq "active_booking_overlap_constraint_contract_passed" tests/sql/active_booking_overlap_constraint_contract.sql
+
+
+  duplicate-booking-overlap-index-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify duplicate overlap indexes are absent
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/duplicate_booking_overlap_index_contract.sql
+          grep -Fq "duplicate_booking_overlap_index_contract_passed" tests/sql/duplicate_booking_overlap_index_contract.sql
+          grep -Fq "pg_indexes" tests/sql/duplicate_booking_overlap_index_contract.sql
