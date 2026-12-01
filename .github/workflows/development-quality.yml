@@ -1054,3 +1054,21 @@ jobs:
             exit 1
           fi
           grep -Fq 'minha_conta_refresh_error_redaction_contract_passed' tests/sql/minha_conta_refresh_error_redaction_contract.sql
+
+
+  minha-conta-add-pet-error-redaction-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify add-pet error redaction
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/minha_conta_add_pet_error_redaction_contract.sql
+          grep -Fq 'setMsg("Não foi possível cadastrar o pet.")' src/app/minha-conta/page.tsx
+          if grep -Fq 'setMsg(e instanceof Error?e.message:"Falha ao cadastrar pet.")' src/app/minha-conta/page.tsx; then
+            echo "Raw add-pet backend error exposure detected"
+            exit 1
+          fi
+          grep -Fq 'minha_conta_add_pet_error_redaction_contract_passed' tests/sql/minha_conta_add_pet_error_redaction_contract.sql
