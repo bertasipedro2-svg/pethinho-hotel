@@ -63,7 +63,7 @@ function MinhaConta(){
    try{await refresh()}catch{}
    if(requestSeq!==refreshSeq.current){setBusy(false);return;}
    setStart("");setEnd("");setMsg("Solicitação enviada. Aguarde a confirmação do hotel.");
-  }catch(e){setMsg(e instanceof Error?e.message:"Não foi possível solicitar a reserva.")}finally{setBusy(false)}
+  }catch(e){setMsg("Não foi possível solicitar a reserva. Aguarde e tente novamente.")}finally{setBusy(false)}
  }
  async function signOut(){
   if(busy)return;
