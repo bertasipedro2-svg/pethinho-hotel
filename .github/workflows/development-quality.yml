@@ -1134,3 +1134,20 @@ jobs:
           test -f tests/sql/minha_conta_signout_clear_bookings_contract.sql
           grep -Fq 'setUser(null);setPets([]);setServices([]);setBookings([]);' src/app/minha-conta/page.tsx
           grep -Fq 'minha_conta_signout_clear_bookings_contract_passed' tests/sql/minha_conta_signout_clear_bookings_contract.sql
+
+
+  minha-conta-booking-status-label-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify safe booking status rendering
+        shell: bash
+        run: |
+          set -euo pipefail
+          grep -Fq 'const bookingStatusLabels:Record<string,string>=' src/app/minha-conta/page.tsx
+          grep -Fq 'function formatBookingStatus(value:string)' src/app/minha-conta/page.tsx
+          grep -Fq 'Status indisponível' src/app/minha-conta/page.tsx
+          grep -Fq 'formatBookingStatus(b.status)' src/app/minha-conta/page.tsx
+          test -f tests/sql/minha_conta_booking_status_label_contract.sql
+          grep -Fq 'minha_conta_booking_status_label_contract_passed' tests/sql/minha_conta_booking_status_label_contract.sql
