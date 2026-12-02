@@ -1477,3 +1477,18 @@ jobs:
           grep -Fq "cancelled" tests/sql/booking_operational_status_view_contract.sql
           grep -Fq "no_show" tests/sql/booking_operational_status_view_contract.sql
           grep -Fq "contract_passed" tests/sql/booking_operational_status_view_contract.sql
+
+
+  bookings-rls-ownership-staff-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify bookings ownership and staff RLS contract
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/bookings_rls_ownership_staff_contract.sql
+          grep -Fq "bookings_rls_ownership_staff_contract_passed" tests/sql/bookings_rls_ownership_staff_contract.sql
+          grep -Fq "owner_id" tests/sql/bookings_rls_ownership_staff_contract.sql
+          grep -Fq "is_staff" tests/sql/bookings_rls_ownership_staff_contract.sql
