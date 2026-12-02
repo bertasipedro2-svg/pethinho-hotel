@@ -1402,3 +1402,18 @@ jobs:
           test -f tests/sql/availability_view_contract.sql
           grep -Fq "accommodation_availability" tests/sql/availability_view_contract.sql
           grep -Fq "availability_view_contract_passed" tests/sql/availability_view_contract.sql
+
+
+  booking-calendar-view-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify booking calendar view contract
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/booking_calendar_view_contract.sql
+          grep -Fq "booking_calendar_contract_passed" tests/sql/booking_calendar_view_contract.sql
+          grep -Fq "invalid_booking_intervals" tests/sql/booking_calendar_view_contract.sql
+          grep -Fq "missing_booking_identity" tests/sql/booking_calendar_view_contract.sql
