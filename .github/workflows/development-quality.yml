@@ -1494,6 +1494,23 @@ jobs:
           grep -Fq "is_staff" tests/sql/bookings_rls_ownership_staff_contract.sql
 
 
+  admin-reservas-error-redaction-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify reservation error redaction
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/admin_reservas_error_redaction_contract.sql
+          grep -Fq 'admin_reservas_error_redaction_contract_passed' tests/sql/admin_reservas_error_redaction_contract.sql
+          grep -Fq 'setMessage("Não foi possível carregar as reservas. Atualize a página e tente novamente.")' src/app/admin/reservas/page.tsx
+          if grep -Fq 'setMessage(e instanceof Error?e.message' src/app/admin/reservas/page.tsx; then
+            echo "Raw reservation error message is still exposed"
+            exit 1
+          fi
+
   admin-reservas-role-pagination-contract:
     runs-on: ubuntu-latest
     steps:
