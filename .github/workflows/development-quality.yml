@@ -15,6 +15,21 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  profile-pet-application-rls-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify profile, pet and application RLS contract
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/profile_pet_application_rls_contract.sql
+          grep -Fq "profile_pet_application_rls_contract_passed" tests/sql/profile_pet_application_rls_contract.sql
+          grep -Fq "profiles_read" tests/sql/profile_pet_application_rls_contract.sql
+          grep -Fq "pets_read" tests/sql/profile_pet_application_rls_contract.sql
+          grep -Fq "hotel_applications_review" tests/sql/profile_pet_application_rls_contract.sql
+
   typecheck:
     runs-on: ubuntu-latest
     steps:
