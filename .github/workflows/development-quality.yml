@@ -1657,3 +1657,17 @@ jobs:
           grep -Fq 'admin_reservas_approval_conflict_revalidation_contract_passed' tests/sql/admin_reservas_approval_conflict_revalidation_contract.sql
           grep -Fq 'const{data:latestConflicts,error:latestConflictError}=await getSupabase().from("bookings").select("id,starts_at,ends_at,status,accommodation_id").eq("accommodation_id",room).in("status",["approved","confirmed","checked_in"]).neq("id",booking.id).lt("starts_at",booking.ends_at).gt("ends_at",booking.starts_at)' src/app/admin/reservas/page.tsx
           grep -Fq 'A acomodação está ocupada nesse período. A aprovação foi bloqueada.' src/app/admin/reservas/page.tsx
+
+  admin-reservas-pagination-sentinel-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify reservation pagination sentinel
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/admin_reservas_pagination_sentinel_contract.sql
+          grep -Fq 'admin_reservas_pagination_sentinel_contract_passed' tests/sql/admin_reservas_pagination_sentinel_contract.sql
+          grep -Fq 'range(page*100,page*100+100+1)' src/app/admin/reservas/page.tsx
+          grep -Fq 'setHasNext((b.data||[]).length===101)' src/app/admin/reservas/page.tsx
