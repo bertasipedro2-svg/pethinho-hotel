@@ -1542,3 +1542,17 @@ jobs:
           grep -Fq 'Não foi possível carregar as reservas. Tente novamente.' src/app/admin/reservas/page.tsx
           grep -Fq 'Não foi possível aprovar a reserva. Tente novamente.' src/app/admin/reservas/page.tsx
           grep -Fq 'Não foi possível alterar o status da reserva. Tente novamente.' src/app/admin/reservas/page.tsx
+
+  admin-reservas-invalid-interval-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify invalid booking interval guard
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/admin_reservas_invalid_interval_contract.sql
+          grep -Fq 'function hasInvalidInterval' src/app/admin/reservas/page.tsx
+          grep -Fq 'Período inválido: ações bloqueadas até corrigir a reserva.' src/app/admin/reservas/page.tsx
+          grep -Fq 'disabled={busy!==null||hasInvalidInterval(b)}' src/app/admin/reservas/page.tsx
