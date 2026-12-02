@@ -1390,3 +1390,15 @@ jobs:
       - name: Dependency audit
         run: npm audit --omit=dev --audit-level=high
 
+  availability-view-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify availability view contract
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/availability_view_contract.sql
+          grep -Fq "accommodation_availability" tests/sql/availability_view_contract.sql
+          grep -Fq "availability_view_contract_passed" tests/sql/availability_view_contract.sql
