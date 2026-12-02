@@ -1572,6 +1572,20 @@ jobs:
           grep -Fq 'next==="confirmed"||next==="checked_in"' src/app/admin/reservas/page.tsx
           grep -Fq 'A acomodação está ocupada nesse período. A transição foi bloqueada.' src/app/admin/reservas/page.tsx
 
+  admin-reservas-transition-revalidation-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify transition revalidation guard
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/admin_reservas_transition_revalidation_contract.sql
+          grep -Fq 'from("bookings").select("id,starts_at,ends_at,status,pet_id,service_id,accommodation_id").eq("id",id).maybeSingle()' src/app/admin/reservas/page.tsx
+          grep -Fq 'A reserva foi alterada por outro operador. Atualize a página.' src/app/admin/reservas/page.tsx
+          grep -Fq 'admin_reservas_transition_revalidation_contract_passed' tests/sql/admin_reservas_transition_revalidation_contract.sql
+
   admin-reservas-transition-allowlist-contract:
     runs-on: ubuntu-latest
     steps:
