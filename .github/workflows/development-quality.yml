@@ -1492,3 +1492,18 @@ jobs:
           grep -Fq "bookings_rls_ownership_staff_contract_passed" tests/sql/bookings_rls_ownership_staff_contract.sql
           grep -Fq "owner_id" tests/sql/bookings_rls_ownership_staff_contract.sql
           grep -Fq "is_staff" tests/sql/bookings_rls_ownership_staff_contract.sql
+
+
+  admin-reservas-role-pagination-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify admin role allowlist and pagination sentinel
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/admin_reservas_role_pagination_contract.sql
+          grep -Fq 'admin_reservas_role_pagination_contract_passed' tests/sql/admin_reservas_role_pagination_contract.sql
+          grep -Fq '!["admin","staff"].includes(role.role)' src/app/admin/reservas/page.tsx
+          grep -Fq 'setHasNext((b.data||[]).length===101)' src/app/admin/reservas/page.tsx
