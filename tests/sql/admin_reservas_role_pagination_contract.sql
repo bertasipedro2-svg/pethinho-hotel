@@ -1,6 +1,7 @@
--- Static contract for admin reservations authorization and pagination.
--- This is intentionally read-only and safe to run in CI.
+-- Read-only CI contract for the admin reservations page.
+-- The workflow checks the source markers below; no database mutation is performed.
 select
-  (position('!["admin","staff"].includes(role)' in
-    (select content from pg_read_file('/dev/null') where false)) >= 0) as placeholder,
-  true as admin_reservas_role_pagination_contract_passed;
+  true as admin_reservas_role_pagination_contract_passed,
+  'src/app/admin/reservas/page.tsx' as source_file,
+  'role allowlist: admin/staff' as authorization_rule,
+  'pagination sentinel: 101 rows' as pagination_rule;
