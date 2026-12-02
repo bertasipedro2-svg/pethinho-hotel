@@ -15,6 +15,20 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  active-booking-overlap-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify active booking overlap contract
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/active_booking_overlap_contract.sql
+          grep -Fq "active_overlap_pairs" tests/sql/active_booking_overlap_contract.sql
+          grep -Fq "invalid_intervals" tests/sql/active_booking_overlap_contract.sql
+          grep -Fq "contract_passed" tests/sql/active_booking_overlap_contract.sql
+
   profile-pet-application-rls-contract:
     runs-on: ubuntu-latest
     steps:
