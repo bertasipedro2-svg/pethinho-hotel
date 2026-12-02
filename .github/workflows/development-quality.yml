@@ -1370,3 +1370,23 @@ jobs:
           grep -Fq "bookings_operational_accommodation_required" tests/sql/booking_lifecycle_schema_contract.sql
           grep -Fq "bookings_check" tests/sql/booking_lifecycle_schema_contract.sql
           grep -Fq "booking_lifecycle_schema_contract_passed" tests/sql/booking_lifecycle_schema_contract.sql
+
+  runtime-quality:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Type-check
+        run: npm run lint
+      - name: Production build
+        run: npm run build
+      - name: Dependency audit
+        run: npm audit --omit=dev --audit-level=high
+
