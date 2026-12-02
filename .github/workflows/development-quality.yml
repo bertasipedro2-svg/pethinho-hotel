@@ -1556,3 +1556,18 @@ jobs:
           grep -Fq 'function hasInvalidInterval' src/app/admin/reservas/page.tsx
           grep -Fq 'Período inválido: ações bloqueadas até corrigir a reserva.' src/app/admin/reservas/page.tsx
           grep -Fq 'disabled={busy!==null||hasInvalidInterval(b)}' src/app/admin/reservas/page.tsx
+
+
+  admin-reservas-transition-conflict-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify transition conflict guard
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/admin_reservas_transition_conflict_contract.sql
+          grep -Fq 'admin_reservas_transition_conflict_contract_passed' tests/sql/admin_reservas_transition_conflict_contract.sql
+          grep -Fq 'next==="confirmed"||next==="checked_in"' src/app/admin/reservas/page.tsx
+          grep -Fq 'A acomodação está ocupada nesse período. A transição foi bloqueada.' src/app/admin/reservas/page.tsx
