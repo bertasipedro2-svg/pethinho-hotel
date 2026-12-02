@@ -1658,6 +1658,22 @@ jobs:
           grep -Fq 'const{data:latestConflicts,error:latestConflictError}=await getSupabase().from("bookings").select("id,starts_at,ends_at,status,accommodation_id").eq("accommodation_id",room).in("status",["approved","confirmed","checked_in"]).neq("id",booking.id).lt("starts_at",booking.ends_at).gt("ends_at",booking.starts_at)' src/app/admin/reservas/page.tsx
           grep -Fq 'A acomodação está ocupada nesse período. A aprovação foi bloqueada.' src/app/admin/reservas/page.tsx
 
+  admin-reservas-homologation-gate-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify reservation homologation gate
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/admin_reservas_homologation_gate_contract.sql
+          grep -Fq 'admin_reservas_homologation_gate_contract_passed' tests/sql/admin_reservas_homologation_gate_contract.sql
+          grep -Fq 'const reservationsEnabled=process.env.NEXT_PUBLIC_RESERVATIONS_ENABLED==="true";' src/app/admin/reservas/page.tsx
+          grep -Fq 'Reservas reais estão desativadas até a homologação de capacidade.' src/app/admin/reservas/page.tsx
+          grep -Fq 'disabled={!reservationsEnabled||busy!==null||!selection[b.id]||hasConflict' src/app/admin/reservas/page.tsx
+          grep -Fq 'disabled={!reservationsEnabled||busy!==null||hasInvalidInterval(b)}' src/app/admin/reservas/page.tsx
+
   admin-reservas-pagination-sentinel-contract:
     runs-on: ubuntu-latest
     steps:
