@@ -1462,3 +1462,18 @@ jobs:
           grep -Fq 'disabled={!allowed||loading||visibleRows.length===0||truncated||freshnessInvalid||availabilityInvalid||bookingInvalid||bookingOverlap||stats.invalidStatusCount>0||readinessInvalid}' src/app/admin/page.tsx
           grep -Fq 'Foram detectados' src/app/admin/page.tsx
           grep -Fq 'contract_passed' tests/sql/admin_export_overlap_guard_contract.sql
+  booking-operational-status-view-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify operational status filtering contract
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/booking_operational_status_view_contract.sql
+          grep -Fq "checked_out" tests/sql/booking_operational_status_view_contract.sql
+          grep -Fq "completed" tests/sql/booking_operational_status_view_contract.sql
+          grep -Fq "cancelled" tests/sql/booking_operational_status_view_contract.sql
+          grep -Fq "no_show" tests/sql/booking_operational_status_view_contract.sql
+          grep -Fq "contract_passed" tests/sql/booking_operational_status_view_contract.sql
