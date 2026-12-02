@@ -1,0 +1,26 @@
+name: PETHINHO finance RLS contract
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [development]
+  pull_request:
+    branches: [development]
+
+permissions:
+  contents: read
+
+jobs:
+  finance-rls-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify finance RLS contract
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/finance_rls_contract.sql
+          grep -Fq "finance_entries" tests/sql/finance_rls_contract.sql
+          grep -Fq "relrowsecurity" tests/sql/finance_rls_contract.sql
+          grep -Fq "finance_rls_contract_passed" tests/sql/finance_rls_contract.sql
