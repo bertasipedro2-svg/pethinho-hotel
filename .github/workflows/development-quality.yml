@@ -1432,3 +1432,19 @@ jobs:
           grep -Fq "booking_calendar_contract_passed" tests/sql/booking_calendar_view_contract.sql
           grep -Fq "invalid_booking_intervals" tests/sql/booking_calendar_view_contract.sql
           grep -Fq "missing_booking_identity" tests/sql/booking_calendar_view_contract.sql
+
+
+  admin-export-overlap-guard-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify export blocks overlapping active bookings
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/admin_export_overlap_guard_contract.sql
+          grep -Fq 'bookingOverlap' src/app/admin/page.tsx
+          grep -Fq 'disabled={!allowed||loading||visibleRows.length===0||truncated||freshnessInvalid||availabilityInvalid||bookingInvalid||bookingOverlap||stats.invalidStatusCount>0||readinessInvalid}' src/app/admin/page.tsx
+          grep -Fq 'Foram detectados' src/app/admin/page.tsx
+          grep -Fq 'contract_passed' tests/sql/admin_export_overlap_guard_contract.sql
