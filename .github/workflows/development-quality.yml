@@ -1585,3 +1585,18 @@ jobs:
           grep -Fq 'admin_reservas_transition_allowlist_contract_passed' tests/sql/admin_reservas_transition_allowlist_contract.sql
           grep -Fq 'const allowedNext=(transitions[bookings.find(b=>b.id===id)?.status||\"\"]||[]).some(t=>t.next===next);if(!allowedNext)' src/app/admin/reservas/page.tsx
           grep -Fq 'Transição de status não permitida para esta reserva.' src/app/admin/reservas/page.tsx
+
+
+  admin-reservas-approval-room-revalidation-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify approval revalidates accommodation state
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/admin_reservas_approval_room_revalidation_contract.sql
+          grep -Fq 'admin_reservas_approval_room_revalidation_contract_passed' tests/sql/admin_reservas_approval_room_revalidation_contract.sql
+          grep -Fq 'from("accommodations").select("id,active,capacity").eq("id",room).maybeSingle()' src/app/admin/reservas/page.tsx
+          grep -Fq 'roomRow.active!==true||roomRow.capacity!==1' src/app/admin/reservas/page.tsx
