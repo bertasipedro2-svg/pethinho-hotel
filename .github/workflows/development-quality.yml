@@ -1717,3 +1717,18 @@ jobs:
           grep -Fq 'async function assertStaffSession()' src/app/admin/reservas/page.tsx
           grep -Fq 'await assertStaffSession();const{error}=await getSupabase().rpc("approve_booking"' src/app/admin/reservas/page.tsx
           grep -Fq 'await assertStaffSession();const{error}=await getSupabase().rpc("transition_booking"' src/app/admin/reservas/page.tsx
+
+
+  admin-reservas-manual-refresh-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify explicit reservations refresh
+        shell: bash
+        run: |
+          set -euo pipefail
+          grep -Fq 'Atualizar reservas' src/app/admin/reservas/page.tsx
+          grep -Fq 'setPage(0);void load()' src/app/admin/reservas/page.tsx
+          test -f tests/sql/admin_reservas_manual_refresh_contract.sql
+          grep -Fq 'admin_reservas_manual_refresh_contract_passed' tests/sql/admin_reservas_manual_refresh_contract.sql
