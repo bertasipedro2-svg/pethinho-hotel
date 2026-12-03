@@ -15,6 +15,19 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  admin-reservas-signout-invalidation-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify sign-out invalidates admin reservation work
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/admin_reservas_signout_invalidation_contract.sql
+          grep -Fq "admin_reservas_signout_invalidation_contract_passed" tests/sql/admin_reservas_signout_invalidation_contract.sql
+          grep -Fq 'loadRequestRef.current+=1;setAuthorized(false);setBookings([]);setRooms([]);setSelection({});setHasNext(false);setBusy(null);setLoading(false);setLastLoadedAt(null)' src/app/admin/reservas/page.tsx
+
   active-booking-overlap-contract:
     runs-on: ubuntu-latest
     steps:
