@@ -1882,3 +1882,18 @@ jobs:
           test -f tests/sql/admin_reservas_brasilia_timezone_contract.sql
           grep -Fq 'admin_reservas_brasilia_timezone_contract_passed' tests/sql/admin_reservas_brasilia_timezone_contract.sql
           grep -Fq 'toLocaleString("pt-BR",{timeZone:"America/Sao_Paulo"})' src/app/admin/reservas/page.tsx
+  admin-reservas-unmount-guard-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify reservation unmount guard
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/admin_reservas_unmount_guard_contract.sql
+          grep -Fq 'admin_reservas_unmount_guard_contract_passed' tests/sql/admin_reservas_unmount_guard_contract.sql
+          grep -Fq 'const mountedRef=useRef(true)' src/app/admin/reservas/page.tsx
+          grep -Fq 'if(!mountedRef.current||requestId!==loadRequestRef.current)return' src/app/admin/reservas/page.tsx
+          grep -Fq 'if(mountedRef.current&&requestId===loadRequestRef.current)setLoading(false)' src/app/admin/reservas/page.tsx
+          grep -Fq 'mountedRef.current=false' src/app/admin/reservas/page.tsx
