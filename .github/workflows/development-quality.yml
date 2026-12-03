@@ -1941,3 +1941,17 @@ jobs:
           grep -Fq 'admin_reservas_auth_unmount_guard_contract_passed' tests/sql/admin_reservas_auth_unmount_guard_contract.sql
           grep -Fq 'if(!mountedRef.current)return' src/app/admin/reservas/page.tsx
           grep -Fq 'onAuthStateChange' src/app/admin/reservas/page.tsx
+
+  admin-reservas-duplicate-action-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify duplicate action guard
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/admin_reservas_duplicate_action_guard_contract.sql
+          grep -Fq "admin_reservas_duplicate_action_guard_passed" tests/sql/admin_reservas_duplicate_action_guard_contract.sql
+          grep -Fq 'async function approve(id:string){if(busy!==null)return;if(!reservationsEnabled)' src/app/admin/reservas/page.tsx
+          grep -Fq 'async function transition(id:string,next:string){if(busy!==null)return;if(!reservationsEnabled)' src/app/admin/reservas/page.tsx
