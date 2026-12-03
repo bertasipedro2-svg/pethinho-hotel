@@ -1526,7 +1526,7 @@ jobs:
           grep -Fq 'setHasNext((b.data||[]).length===101)' src/app/admin/reservas/page.tsx
 
 
-  admin-reservas-error-redaction-contract:
+  admin-reservas-raw-error-redaction-contract:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
