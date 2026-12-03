@@ -1955,3 +1955,20 @@ jobs:
           grep -Fq "admin_reservas_duplicate_action_guard_passed" tests/sql/admin_reservas_duplicate_action_guard_contract.sql
           grep -Fq 'async function approve(id:string){if(busy!==null)return;if(!reservationsEnabled)' src/app/admin/reservas/page.tsx
           grep -Fq 'async function transition(id:string,next:string){if(busy!==null)return;if(!reservationsEnabled)' src/app/admin/reservas/page.tsx
+
+
+  admin-reservas-session-invalidation-feedback-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify session invalidation cannot write stale action feedback
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/admin_reservas_session_invalidation_feedback_contract.sql
+          grep -Fq 'admin_reservas_session_invalidation_feedback_contract_passed' tests/sql/admin_reservas_session_invalidation_feedback_contract.sql
+          grep -Fq 'await load();if(!mountedRef.current)return;setMessage("Reserva aprovada.' src/app/admin/reservas/page.tsx
+          grep -Fq 'await load();if(!mountedRef.current)return;setMessage("Status atualizado.")' src/app/admin/reservas/page.tsx
+          grep -Fq 'catch(e){if(mountedRef.current)setMessage("Não foi possível aprovar reserva' src/app/admin/reservas/page.tsx
+          grep -Fq 'catch(e){if(mountedRef.current)setMessage("Não foi possível alterar o status da reserva.' src/app/admin/reservas/page.tsx
