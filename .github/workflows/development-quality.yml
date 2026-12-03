@@ -1869,3 +1869,16 @@ jobs:
           grep -Fq "document.addEventListener(\"visibilitychange\",handleVisibility)" src/app/admin/reservas/page.tsx
           grep -Fq "if(document.visibilityState===\"visible\")void load()" src/app/admin/reservas/page.tsx
 
+
+  admin-reservas-brasilia-timezone-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify Brasilia timezone rendering
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/admin_reservas_brasilia_timezone_contract.sql
+          grep -Fq 'admin_reservas_brasilia_timezone_contract_passed' tests/sql/admin_reservas_brasilia_timezone_contract.sql
+          grep -Fq 'toLocaleString("pt-BR",{timeZone:"America/Sao_Paulo"})' src/app/admin/reservas/page.tsx
