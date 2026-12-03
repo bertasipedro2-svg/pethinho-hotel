@@ -1913,3 +1913,18 @@ jobs:
           grep -Fq 'function formatBrasiliaDateTime' src/app/admin/reservas/page.tsx
           grep -Fq 'timeZone:"America/Sao_Paulo"' src/app/admin/reservas/page.tsx
           grep -Fq 'formatBrasiliaDateTime(b.starts_at)' src/app/admin/reservas/page.tsx
+
+
+  admin-reservas-auth-unmount-guard-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify auth callback unmount guard
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/admin_reservas_auth_unmount_guard_contract.sql
+          grep -Fq 'admin_reservas_auth_unmount_guard_contract_passed' tests/sql/admin_reservas_auth_unmount_guard_contract.sql
+          grep -Fq 'if(!mountedRef.current)return' src/app/admin/reservas/page.tsx
+          grep -Fq 'onAuthStateChange' src/app/admin/reservas/page.tsx
