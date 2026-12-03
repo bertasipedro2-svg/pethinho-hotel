@@ -1824,3 +1824,20 @@ jobs:
           fi
           grep -Fq 'Não foi possível carregar as reservas. Atualize a página e tente novamente.' src/app/admin/reservas/page.tsx
           grep -Fq 'Não foi possível alterar o status da reserva. Tente novamente.' src/app/admin/reservas/page.tsx
+  admin-reservas-auth-state-clear-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify session sign-out clears reservation panel
+        shell: bash
+        run: |
+          set -euo pipefail
+          grep -Fq 'onAuthStateChange' src/app/admin/reservas/page.tsx
+          grep -Fq 'event==="SIGNED_OUT"' src/app/admin/reservas/page.tsx
+          grep -Fq 'setAuthorized(false)' src/app/admin/reservas/page.tsx
+          grep -Fq 'setBookings([])' src/app/admin/reservas/page.tsx
+          grep -Fq 'setRooms([])' src/app/admin/reservas/page.tsx
+          grep -Fq 'setLastLoadedAt(null)' src/app/admin/reservas/page.tsx
+          test -f tests/sql/admin_reservas_auth_state_clear_contract.sql
+          grep -Fq 'admin_reservas_auth_state_clear_contract_passed' tests/sql/admin_reservas_auth_state_clear_contract.sql
