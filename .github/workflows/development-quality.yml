@@ -1494,6 +1494,19 @@ jobs:
           grep -Fq "is_staff" tests/sql/bookings_rls_ownership_staff_contract.sql
 
 
+  admin-reservas-invalid-interval-approval-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify invalid interval approval guard
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/admin_reservas_invalid_interval_approval_contract.sql
+          grep -Fq 'admin_reservas_invalid_interval_approval_contract_passed' tests/sql/admin_reservas_invalid_interval_approval_contract.sql
+          grep -Fq 'hasInvalidInterval(b)||hasConflict(b,selection[b.id]||"")' src/app/admin/reservas/page.tsx
+
   admin-reservas-error-redaction-contract:
     runs-on: ubuntu-latest
     steps:
