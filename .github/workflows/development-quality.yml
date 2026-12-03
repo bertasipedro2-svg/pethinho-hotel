@@ -1703,4 +1703,17 @@ jobs:
           grep -Fq 'latestBooking.starts_at!==booking.starts_at' src/app/admin/reservas/page.tsx
           grep -Fq 'latestBooking.ends_at!==booking.ends_at' src/app/admin/reservas/page.tsx
           grep -Fq 'latestBooking.accommodation_id!==booking.accommodation_id' src/app/admin/reservas/page.tsx
-
+  admin-reservas-mutation-auth-revalidation-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify reservation mutation auth revalidation
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/admin_reservas_mutation_auth_revalidation_contract.sql
+          grep -Fq 'admin_reservas_mutation_auth_revalidation_contract_passed' tests/sql/admin_reservas_mutation_auth_revalidation_contract.sql
+          grep -Fq 'async function assertStaffSession()' src/app/admin/reservas/page.tsx
+          grep -Fq 'await assertStaffSession();const{error}=await getSupabase().rpc("approve_booking"' src/app/admin/reservas/page.tsx
+          grep -Fq 'await assertStaffSession();const{error}=await getSupabase().rpc("transition_booking"' src/app/admin/reservas/page.tsx
