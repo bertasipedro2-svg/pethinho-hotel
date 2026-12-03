@@ -1841,3 +1841,17 @@ jobs:
           grep -Fq 'setLastLoadedAt(null)' src/app/admin/reservas/page.tsx
           test -f tests/sql/admin_reservas_auth_state_clear_contract.sql
           grep -Fq 'admin_reservas_auth_state_clear_contract_passed' tests/sql/admin_reservas_auth_state_clear_contract.sql
+
+  admin-reservas-auth-recovery-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify reservations panel auth recovery
+        shell: bash
+        run: |
+          set -euo pipefail
+          grep -Fq 'event==="SIGNED_IN"||event==="TOKEN_REFRESHED"' src/app/admin/reservas/page.tsx
+          grep -Fq 'void load();' src/app/admin/reservas/page.tsx
+          test -f tests/sql/admin_reservas_auth_recovery_contract.sql
+          grep -Fq 'admin_reservas_auth_recovery_contract' tests/sql/admin_reservas_auth_recovery_contract.sql
