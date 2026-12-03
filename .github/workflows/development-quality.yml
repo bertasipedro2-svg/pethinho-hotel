@@ -1777,3 +1777,19 @@ jobs:
           grep -Fq 'const loadRequestRef=useRef(0)' src/app/admin/reservas/page.tsx
           grep -Fq 'const requestId=++loadRequestRef.current' src/app/admin/reservas/page.tsx
           grep -Fq 'if(requestId!==loadRequestRef.current)return' src/app/admin/reservas/page.tsx
+
+  admin-reservas-refresh-timestamp-failure-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify refresh timestamp invalidation
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/admin_reservas_refresh_timestamp_failure_contract.sql
+          grep -Fq 'admin_reservas_refresh_timestamp_cleared_on_failure_contract_passed' tests/sql/admin_reservas_refresh_timestamp_failure_contract.sql
+          grep -Fq 'setLastLoadedAt(null);setMessage("Faça login para acessar o painel.")' src/app/admin/reservas/page.tsx
+          grep -Fq 'setLastLoadedAt(null);setMessage("Acesso permitido somente à equipe autorizada.")' src/app/admin/reservas/page.tsx
+          grep -Fq 'setLastLoadedAt(null);setMessage("A data inicial deve ser anterior ou igual à final.")' src/app/admin/reservas/page.tsx
+          grep -Fq 'setLastLoadedAt(null);setMessage("Não foi possível carregar as reservas. Tente novamente.")' src/app/admin/reservas/page.tsx
