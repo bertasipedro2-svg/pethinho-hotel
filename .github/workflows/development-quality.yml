@@ -1746,3 +1746,18 @@ jobs:
           grep -Fq 'setPage(0);void load()' src/app/admin/reservas/page.tsx
           test -f tests/sql/admin_reservas_manual_refresh_contract.sql
           grep -Fq 'admin_reservas_manual_refresh_contract_passed' tests/sql/admin_reservas_manual_refresh_contract.sql
+
+  admin-reservas-last-refresh-timestamp-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify reservation refresh timestamp
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/admin_reservas_last_refresh_timestamp_contract.sql
+          grep -Fq 'admin_reservas_last_refresh_timestamp_contract_passed' tests/sql/admin_reservas_last_refresh_timestamp_contract.sql
+          grep -Fq 'const[lastLoadedAt,setLastLoadedAt]=useState<string|null>(null)' src/app/admin/reservas/page.tsx
+          grep -Fq 'setLastLoadedAt(new Date().toISOString())' src/app/admin/reservas/page.tsx
+          grep -Fq 'Última atualização:' src/app/admin/reservas/page.tsx
