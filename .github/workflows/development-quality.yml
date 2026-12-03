@@ -1855,3 +1855,17 @@ jobs:
           grep -Fq 'void load();' src/app/admin/reservas/page.tsx
           test -f tests/sql/admin_reservas_auth_recovery_contract.sql
           grep -Fq 'admin_reservas_auth_recovery_contract' tests/sql/admin_reservas_auth_recovery_contract.sql
+  admin-reservas-visibility-refresh-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify reservation visibility refresh
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/admin_reservas_visibility_refresh_contract.sql
+          grep -Fq "admin_reservas_visibility_refresh_contract_passed" tests/sql/admin_reservas_visibility_refresh_contract.sql
+          grep -Fq "document.addEventListener(\"visibilitychange\",handleVisibility)" src/app/admin/reservas/page.tsx
+          grep -Fq "if(document.visibilityState===\"visible\")void load()" src/app/admin/reservas/page.tsx
+
