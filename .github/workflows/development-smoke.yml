@@ -63,3 +63,11 @@ jobs:
           set -euo pipefail
           test -f tests/sql/admin_reservas_mounted_guard_contract.sql
           grep -Fq 'mountedRef.current=true' src/app/admin/reservas/page.tsx
+
+      - name: Verify status filter fail-closed contract
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/admin_reservas_status_filter_contract.sql
+          grep -Fq 'Filtro de status inválido' src/app/admin/reservas/page.tsx
+          grep -Fq 'statusFilter&&!isKnownBookingStatus(statusFilter)' src/app/admin/reservas/page.tsx
