@@ -1,0 +1,51 @@
+name: PETHINHO development smoke
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [development]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pethinho-development-smoke-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout development
+        uses: actions/checkout@v4
+
+      - name: Verify clean patch
+        shell: bash
+        run: |
+          set -euo pipefail
+          git diff --check
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: TypeScript check
+        run: npm run lint
+
+      - name: Production build
+        run: npm run build
+
+      - name: Verify reservation safety invariants
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f src/app/admin/reservas/page.tsx
+          grep -Fq 'reservationsEnabled' src/app/admin/reservas/page.tsx
+          grep -Fq 'assertStaffSession()' src/app/admin/reservas/page.tsx
+          grep -Fq 'status inválido' src/app/admin/reservas/page.tsx
+          grep -Fq 'America/Sao_Paulo' src/app/admin/reservas/page.tsx
