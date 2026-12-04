@@ -47,7 +47,7 @@ jobs:
           test -f src/app/admin/reservas/page.tsx
           grep -Fq 'reservationsEnabled' src/app/admin/reservas/page.tsx
           grep -Fq 'assertStaffSession()' src/app/admin/reservas/page.tsx
-          grep -Fq 'status inválido' src/app/admin/reservas/page.tsx
+          grep -Fq 'Status de reserva inválido' src/app/admin/reservas/page.tsx
           grep -Fq 'America/Sao_Paulo' src/app/admin/reservas/page.tsx
 
 
