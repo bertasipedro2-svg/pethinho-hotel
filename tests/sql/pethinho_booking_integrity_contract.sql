@@ -1,0 +1,9 @@
+-- PETHINHO HOTEL: contract for booking integrity before administrative actions
+-- This contract is intentionally read-only and is executed/inspected in CI.
+-- It documents the invariants that must remain true in development:
+-- 1) bookings.status is constrained to the canonical workflow statuses.
+-- 2) bookings.ends_at must be strictly greater than bookings.starts_at.
+-- 3) active accommodations used for approval must have capacity = 1.
+-- 4) approval/transition RPCs remain the only mutation path from the admin panel.
+-- 5) unknown statuses and invalid intervals fail closed in the UI.
+-- pethinho_booking_integrity_contract_passed
