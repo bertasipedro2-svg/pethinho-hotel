@@ -35,6 +35,9 @@ jobs:
           test -f tests/sql/admin_reservas_upper_date_arithmetic_contract.sql
           test -f tests/sql/admin_reservas_homologation_mutation_gate_contract.sql
           test -f tests/sql/admin_reservas_accessibility_busy_contract.sql
+          test -f tests/sql/admin_reservas_refresh_button_accessibility_contract.sql
+          grep -Fq 'admin_reservas_refresh_button_accessibility_contract_passed' tests/sql/admin_reservas_refresh_button_accessibility_contract.sql
+          grep -Fq 'aria-label="Atualizar reservas"' src/app/admin/reservas/page.tsx
           grep -Fq 'admin_reservas_accessibility_busy_contract_passed' tests/sql/admin_reservas_accessibility_busy_contract.sql
           grep -Fq '<section className="card" aria-busy={loading}>' src/app/admin/reservas/page.tsx
           grep -Fq 'admin_reservas_homologation_mutation_gate_contract_passed' tests/sql/admin_reservas_homologation_mutation_gate_contract.sql
