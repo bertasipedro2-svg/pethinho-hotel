@@ -57,3 +57,9 @@ jobs:
           set -euo pipefail
           test -f tests/sql/admin_reservas_status_validation_contract.sql
           grep -Fq "isKnownBookingStatus" src/app/admin/reservas/page.tsx
+      - name: Verify mounted guard re-arming
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/admin_reservas_mounted_guard_contract.sql
+          grep -Fq 'mountedRef.current=true' src/app/admin/reservas/page.tsx
