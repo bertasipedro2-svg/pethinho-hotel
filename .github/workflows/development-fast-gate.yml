@@ -34,6 +34,9 @@ jobs:
           test -f tests/sql/admin_reservas_partial_date_arithmetic_contract.sql
           test -f tests/sql/admin_reservas_upper_date_arithmetic_contract.sql
           test -f tests/sql/admin_reservas_homologation_mutation_gate_contract.sql
+          test -f tests/sql/admin_reservas_accessibility_busy_contract.sql
+          grep -Fq 'admin_reservas_accessibility_busy_contract_passed' tests/sql/admin_reservas_accessibility_busy_contract.sql
+          grep -Fq '<section className="card" aria-busy={loading}>' src/app/admin/reservas/page.tsx
           grep -Fq 'admin_reservas_homologation_mutation_gate_contract_passed' tests/sql/admin_reservas_homologation_mutation_gate_contract.sql
           grep -Fq 'if(!reservationsEnabled){setMessage("Reservas reais estão desativadas até a homologação de capacidade.");return}' src/app/admin/reservas/page.tsx
           grep -Fq 'if(toDate){const next=addDaysIso(toDate,1);' src/app/admin/reservas/page.tsx
