@@ -1,0 +1,2 @@
+-- PETHINHO admin reservations accessibility contract
+-- admin_reservas_accessibility_busy_contract_passed
