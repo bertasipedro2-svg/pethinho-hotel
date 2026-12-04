@@ -86,3 +86,11 @@ jobs:
           test -f tests/sql/admin_reservas_date_range_limit_contract.sql
           grep -Fq 'isDateRangeWithinLimit' src/app/admin/reservas/page.tsx
           grep -Fq 'O período máximo de consulta é de 366 dias.' src/app/admin/reservas/page.tsx
+
+      - name: Verify unified reservation filter reset
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/admin_reservas_clear_filters_contract.sql
+          grep -Fq 'setFromDate("");setToDate("");setStatusFilter("")' src/app/admin/reservas/page.tsx
+          grep -Fq 'Limpar filtros' src/app/admin/reservas/page.tsx
