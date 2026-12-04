@@ -2002,3 +2002,16 @@ jobs:
           grep -Fq 'admin_reservas_invalid_date_display_contract_passed' tests/sql/admin_reservas_invalid_date_display_contract.sql
           grep -Fq 'Number.isFinite(date.getTime())?"' src/app/admin/reservas/page.tsx
           grep -Fq ':"Data inválida"' src/app/admin/reservas/page.tsx
+
+  admin-brasilia-display-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify administrative timestamps use Brasilia timezone
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/admin_brasilia_display_contract.sql
+          grep -Fq 'admin_brasilia_display_contract_passed' tests/sql/admin_brasilia_display_contract.sql
+          grep -Fq 'timeZone:"America/Sao_Paulo"' src/app/admin/page.tsx
