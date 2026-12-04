@@ -1,0 +1,2 @@
+-- Contract: one-sided reservation date filters must remain bounded to 366 days.
+-- This is a source contract for the development fast gate; no production data is modified.
