@@ -1,0 +1,51 @@
+name: PETHINHO development fast gate
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [development]
+  pull_request:
+    branches: [development]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pethinho-development-fast-gate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  fast-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Verify repository hygiene
+        shell: bash
+        run: |
+          set -euo pipefail
+          git diff --check
+          test -f src/app/admin/reservas/page.tsx
+          test -f tests/sql/admin_reservas_status_filter_canonical_contract.sql
+          test -f tests/sql/admin_reservas_date_range_limit_contract.sql
+          grep -Fq 'const bookingStatuses=["pending","approved","awaiting_payment","confirmed","checked_in","checked_out","completed","cancelled","no_show"]' src/app/admin/reservas/page.tsx
+          grep -Fq 'function isKnownBookingStatus(value:string)' src/app/admin/reservas/page.tsx
+          grep -Fq 'function isDateRangeWithinLimit' src/app/admin/reservas/page.tsx
+          grep -Fq 'Limpar filtros' src/app/admin/reservas/page.tsx
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: TypeScript check
+        run: npm run lint
+
+      - name: Production build
+        run: npm run build
