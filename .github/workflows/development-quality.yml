@@ -2015,3 +2015,17 @@ jobs:
           test -f tests/sql/admin_brasilia_display_contract.sql
           grep -Fq 'admin_brasilia_display_contract_passed' tests/sql/admin_brasilia_display_contract.sql
           grep -Fq 'timeZone:"America/Sao_Paulo"' src/app/admin/page.tsx
+
+  admin-reservas-preflight-auth-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify staff auth precedes reservation preflight
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/admin_reservas_preflight_auth_contract.sql
+          grep -Fq 'admin_reservas_preflight_auth_contract_passed' tests/sql/admin_reservas_preflight_auth_contract.sql
+          grep -Fq 'try{await assertStaffSession()}catch(e){setMessage("Sessão não autorizada. Faça login novamente.");return}const room=' src/app/admin/reservas/page.tsx
+          grep -Fq 'try{await assertStaffSession()}catch(e){setMessage("Sessão não autorizada. Faça login novamente.");return}const allowedNext=' src/app/admin/reservas/page.tsx
