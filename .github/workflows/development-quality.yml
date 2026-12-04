@@ -1972,3 +1972,18 @@ jobs:
           grep -Fq 'await load();if(!mountedRef.current)return;setMessage("Status atualizado.")' src/app/admin/reservas/page.tsx
           grep -Fq 'catch(e){if(mountedRef.current)setMessage("Não foi possível aprovar reserva' src/app/admin/reservas/page.tsx
           grep -Fq 'catch(e){if(mountedRef.current)setMessage("Não foi possível alterar o status da reserva.' src/app/admin/reservas/page.tsx
+
+
+  admin-reservas-invalid-date-display-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify invalid booking date display guard
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/admin_reservas_invalid_date_display_contract.sql
+          grep -Fq 'admin_reservas_invalid_date_display_contract_passed' tests/sql/admin_reservas_invalid_date_display_contract.sql
+          grep -Fq 'Number.isFinite(date.getTime())?"' src/app/admin/reservas/page.tsx
+          grep -Fq ':"Data inválida"' src/app/admin/reservas/page.tsx
