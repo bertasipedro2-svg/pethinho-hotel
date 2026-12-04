@@ -49,3 +49,11 @@ jobs:
           grep -Fq 'assertStaffSession()' src/app/admin/reservas/page.tsx
           grep -Fq 'status inválido' src/app/admin/reservas/page.tsx
           grep -Fq 'America/Sao_Paulo' src/app/admin/reservas/page.tsx
+
+
+      - name: Verify centralized booking status validation
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/admin_reservas_status_validation_contract.sql
+          grep -Fq "isKnownBookingStatus" src/app/admin/reservas/page.tsx
