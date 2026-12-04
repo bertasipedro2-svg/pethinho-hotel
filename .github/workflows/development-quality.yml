@@ -2029,3 +2029,17 @@ jobs:
           grep -Fq 'admin_reservas_preflight_auth_contract_passed' tests/sql/admin_reservas_preflight_auth_contract.sql
           grep -Fq 'try{await assertStaffSession()}catch(e){setMessage("Sessão não autorizada. Faça login novamente.");return}const room=' src/app/admin/reservas/page.tsx
           grep -Fq 'try{await assertStaffSession()}catch(e){setMessage("Sessão não autorizada. Faça login novamente.");return}const allowedNext=' src/app/admin/reservas/page.tsx
+
+  admin-reservas-date-filter-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify malformed reservation date filters fail closed
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/admin_reservas_date_filter_contract.sql
+          grep -Fq "admin_reservas_date_filter_contract_passed" tests/sql/admin_reservas_date_filter_contract.sql
+          grep -Fq "isIsoDateOnly" src/app/admin/reservas/page.tsx
+          grep -Fq "Informe datas válidas no formato AAAA-MM-DD." src/app/admin/reservas/page.tsx
