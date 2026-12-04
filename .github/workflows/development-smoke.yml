@@ -78,3 +78,11 @@ jobs:
           set -euo pipefail
           test -f tests/sql/admin_reservas_status_filter_canonical_contract.sql
           grep -Fq 'bookingStatuses.map(value=>' src/app/admin/reservas/page.tsx
+
+      - name: Verify reservation date range limit
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/admin_reservas_date_range_limit_contract.sql
+          grep -Fq 'isDateRangeWithinLimit' src/app/admin/reservas/page.tsx
+          grep -Fq 'O período máximo de consulta é de 366 dias.' src/app/admin/reservas/page.tsx
