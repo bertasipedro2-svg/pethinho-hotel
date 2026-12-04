@@ -30,9 +30,12 @@ jobs:
           test -f src/app/admin/reservas/page.tsx
           test -f tests/sql/admin_reservas_status_filter_canonical_contract.sql
           test -f tests/sql/admin_reservas_date_range_limit_contract.sql
+          test -f tests/sql/admin_reservas_partial_date_window_contract.sql
           grep -Fq 'const bookingStatuses=["pending","approved","awaiting_payment","confirmed","checked_in","checked_out","completed","cancelled","no_show"]' src/app/admin/reservas/page.tsx
           grep -Fq 'function isKnownBookingStatus(value:string)' src/app/admin/reservas/page.tsx
           grep -Fq 'function isDateRangeWithinLimit' src/app/admin/reservas/page.tsx
+          grep -Fq 'if(fromDate&&!toDate)' src/app/admin/reservas/page.tsx
+          grep -Fq 'if(!fromDate&&toDate)' src/app/admin/reservas/page.tsx
           grep -Fq 'Limpar filtros' src/app/admin/reservas/page.tsx
 
       - name: Setup Node
