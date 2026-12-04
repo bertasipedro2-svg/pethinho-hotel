@@ -36,6 +36,7 @@ jobs:
           test -f tests/sql/admin_reservas_homologation_mutation_gate_contract.sql
           test -f tests/sql/admin_reservas_accessibility_busy_contract.sql
           test -f tests/sql/admin_reservas_refresh_button_accessibility_contract.sql
+          test -f tests/sql/pethinho_booking_integrity_contract.sql
           grep -Fq 'admin_reservas_refresh_button_accessibility_contract_passed' tests/sql/admin_reservas_refresh_button_accessibility_contract.sql
           grep -Fq 'aria-label="Atualizar reservas"' src/app/admin/reservas/page.tsx
           grep -Fq 'admin_reservas_accessibility_busy_contract_passed' tests/sql/admin_reservas_accessibility_busy_contract.sql
@@ -51,6 +52,9 @@ jobs:
           grep -Fq 'if(!fromDate&&toDate)' src/app/admin/reservas/page.tsx
           grep -Fq 'function addDaysIso' src/app/admin/reservas/page.tsx
           grep -Fq 'Limpar filtros' src/app/admin/reservas/page.tsx
+          grep -Fq 'pethinho_booking_integrity_contract_passed' tests/sql/pethinho_booking_integrity_contract.sql
+          grep -Fq 'rpc("approve_booking"' src/app/admin/reservas/page.tsx
+          grep -Fq 'rpc("transition_booking"' src/app/admin/reservas/page.tsx
 
       - name: Setup Node
         uses: actions/setup-node@v4
