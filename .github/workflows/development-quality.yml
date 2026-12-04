@@ -1974,6 +1974,21 @@ jobs:
           grep -Fq 'catch(e){if(mountedRef.current)setMessage("Não foi possível alterar o status da reserva.' src/app/admin/reservas/page.tsx
 
 
+  admin-reservas-unknown-status-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify unknown booking status fail-closed guard
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/admin_reservas_unknown_status_fail_closed_contract.sql
+          grep -Fq 'admin_reservas_unknown_status_fail_closed_contract_passed' tests/sql/admin_reservas_unknown_status_fail_closed_contract.sql
+          grep -Fq 'const bookingStatuses=["pending","approved","awaiting_payment","confirmed","checked_in","checked_out","completed","cancelled","no_show"]' src/app/admin/reservas/page.tsx
+          grep -Fq 'Status de reserva inválido: ações administrativas bloqueadas até corrigir o registro.' src/app/admin/reservas/page.tsx
+          grep -Fq '!bookingStatuses.includes(b.status as (typeof bookingStatuses)[number])' src/app/admin/reservas/page.tsx
+
   admin-reservas-invalid-date-display-contract:
     runs-on: ubuntu-latest
     steps:
