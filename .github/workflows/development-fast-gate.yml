@@ -76,6 +76,10 @@ jobs:
           grep -Fq 'hasInvalidBookingShape(currentBooking)' src/app/admin/reservas/page.tsx
           test -f tests/sql/pethinho_booking_transition_latest_relation_shape_contract.sql
           test -f tests/sql/pethinho_booking_transition_latest_relations_guard_contract.sql
+          test -f tests/sql/pethinho_booking_owner_latest_relation_guard_contract.sql
+          grep -Fq 'pethinho_booking_owner_latest_relation_guard_contract_passed' tests/sql/pethinho_booking_owner_latest_relation_guard_contract.sql
+          grep -Fq 'latestBooking.owner_id!==booking.owner_id' src/app/admin/reservas/page.tsx
+          grep -Fq 'current.owner_id!==booking.owner_id' src/app/admin/reservas/page.tsx
           grep -Fq 'pethinho_booking_transition_latest_relations_guard_contract_passed' tests/sql/pethinho_booking_transition_latest_relations_guard_contract.sql
           grep -Fq 'pethinho_booking_transition_latest_relation_shape_contract_passed' tests/sql/pethinho_booking_transition_latest_relation_shape_contract.sql
           grep -Fq 'current.pet_id!==booking.pet_id||current.service_id!==booking.service_id' src/app/admin/reservas/page.tsx
