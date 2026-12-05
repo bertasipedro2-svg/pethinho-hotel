@@ -40,9 +40,11 @@ jobs:
           test -f tests/sql/pethinho_booking_owner_integrity_contract.sql
           test -f tests/sql/pethinho_booking_owner_pet_integrity_contract.sql
           test -f tests/sql/pethinho_booking_active_service_approval_contract.sql
+          test -f tests/sql/pethinho_booking_active_service_transition_contract.sql
           grep -Fq 'pethinho_booking_owner_pet_integrity_contract_passed' tests/sql/pethinho_booking_owner_pet_integrity_contract.sql
           grep -Fq 'serviceRow' src/app/admin/reservas/page.tsx
           grep -Fq 'serviceRow.active!==true' src/app/admin/reservas/page.tsx
+          grep -Fq 'O serviço da reserva está inativo ou indisponível. A transição foi bloqueada.' src/app/admin/reservas/page.tsx
           grep -Fq 'pethinho_booking_active_service_approval_contract_passed' tests/sql/pethinho_booking_active_service_approval_contract.sql
           test -f tests/sql/pethinho_finance_table_integrity_contract.sql
           grep -Fq 'pethinho_finance_table_integrity_contract_passed' tests/sql/pethinho_finance_table_integrity_contract.sql
