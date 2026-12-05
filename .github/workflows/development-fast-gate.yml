@@ -70,7 +70,7 @@ jobs:
           grep -Fq 'admin_reservas_approval_fresh_conflict_contract_passed' tests/sql/admin_reservas_approval_fresh_conflict_contract.sql
           ! grep -Fq 'if(hasConflict(booking,room))' src/app/admin/reservas/page.tsx
           grep -Fq 'const{data:latestConflicts' src/app/admin/reservas/page.tsx
-          grep -Fq 'A acomodação está ocupada nesse período. Escolha outra.' src/app/admin/reservas/page.tsx
+          grep -Fq 'A acomodação está ocupada nesse período. A aprovação foi bloqueada.' src/app/admin/reservas/page.tsx
 
 
       - name: Setup Node
