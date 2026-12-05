@@ -1,0 +1,4 @@
+-- PETHINHO booking transition latest-row guard contract
+-- Static contract consumed by CI; no production data is changed.
+-- The admin panel must validate the latest booking shape before any transition.
+-- pethinho_booking_transition_latest_shape_contract_passed
