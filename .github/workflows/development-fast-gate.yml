@@ -77,6 +77,9 @@ jobs:
           test -f tests/sql/pethinho_booking_transition_latest_relation_shape_contract.sql
           test -f tests/sql/pethinho_booking_transition_latest_relations_guard_contract.sql
           test -f tests/sql/pethinho_booking_owner_latest_relation_guard_contract.sql
+          test -f tests/sql/pethinho_booking_fresh_read_owner_contract.sql
+          grep -Fq 'pethinho_booking_fresh_read_owner_contract_passed' tests/sql/pethinho_booking_fresh_read_owner_contract.sql
+          grep -Fq 'select("id,owner_id,status,starts_at,ends_at,pet_id,service_id,accommodation_id")' src/app/admin/reservas/page.tsx
           grep -Fq 'pethinho_booking_owner_latest_relation_guard_contract_passed' tests/sql/pethinho_booking_owner_latest_relation_guard_contract.sql
           grep -Fq 'latestBooking.owner_id!==booking.owner_id' src/app/admin/reservas/page.tsx
           grep -Fq 'current.owner_id!==booking.owner_id' src/app/admin/reservas/page.tsx
