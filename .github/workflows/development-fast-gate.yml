@@ -66,6 +66,12 @@ jobs:
           grep -Fq 'hasInvalidBookingShape(b)' src/app/admin/reservas/page.tsx
           grep -Fq 'rpc("approve_booking"' src/app/admin/reservas/page.tsx
           grep -Fq 'rpc("transition_booking"' src/app/admin/reservas/page.tsx
+          test -f tests/sql/admin_reservas_approval_fresh_conflict_contract.sql
+          grep -Fq 'admin_reservas_approval_fresh_conflict_contract_passed' tests/sql/admin_reservas_approval_fresh_conflict_contract.sql
+          ! grep -Fq 'if(hasConflict(booking,room))' src/app/admin/reservas/page.tsx
+          grep -Fq 'const{data:latestConflicts' src/app/admin/reservas/page.tsx
+          grep -Fq 'A acomodação está ocupada nesse período. Escolha outra.' src/app/admin/reservas/page.tsx
+
 
       - name: Setup Node
         uses: actions/setup-node@v4
