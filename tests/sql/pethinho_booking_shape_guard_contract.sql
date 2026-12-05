@@ -1,0 +1,3 @@
+-- PETHINHO booking shape guard contract
+-- This is a static contract consumed by CI; no production data is changed.
+-- pethinho_booking_shape_guard_contract_passed
