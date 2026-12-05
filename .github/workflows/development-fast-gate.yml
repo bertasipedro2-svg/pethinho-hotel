@@ -37,9 +37,11 @@ jobs:
           test -f tests/sql/admin_reservas_accessibility_busy_contract.sql
           test -f tests/sql/admin_reservas_refresh_button_accessibility_contract.sql
           test -f tests/sql/pethinho_booking_integrity_contract.sql
+          test -f tests/sql/pethinho_booking_owner_integrity_contract.sql
           test -f tests/sql/pethinho_booking_shape_guard_contract.sql
           test -f tests/sql/pethinho_booking_operational_accommodation_contract.sql
           test -f tests/sql/pethinho_booking_transition_latest_shape_contract.sql
+          grep -Fq 'pethinho_booking_owner_integrity_contract_passed' tests/sql/pethinho_booking_owner_integrity_contract.sql
           grep -Fq 'admin_reservas_refresh_button_accessibility_contract_passed' tests/sql/admin_reservas_refresh_button_accessibility_contract.sql
           grep -Fq 'aria-label="Atualizar reservas"' src/app/admin/reservas/page.tsx
           grep -Fq 'admin_reservas_accessibility_busy_contract_passed' tests/sql/admin_reservas_accessibility_busy_contract.sql
@@ -77,7 +79,6 @@ jobs:
           grep -Fq 'A acomodação está ocupada nesse período. A aprovação foi bloqueada.' src/app/admin/reservas/page.tsx
           grep -Fq 'pethinho_booking_approval_ui_not_stale_block_contract_passed' tests/sql/pethinho_booking_approval_ui_not_stale_block_contract.sql
           ! grep -Fq 'disabled={hasConflict(b,a.id)}' src/app/admin/reservas/page.tsx
-
 
       - name: Setup Node
         uses: actions/setup-node@v4
