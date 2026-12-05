@@ -62,6 +62,9 @@ jobs:
           grep -Fq 'function hasInvalidBookingShape' src/app/admin/reservas/page.tsx
           grep -Fq 'const latestBookingShape={...booking,pet_id:latestBooking.pet_id,service_id:latestBooking.service_id' src/app/admin/reservas/page.tsx
           grep -Fq 'hasInvalidBookingShape(currentBooking)' src/app/admin/reservas/page.tsx
+          test -f tests/sql/pethinho_booking_transition_latest_relation_shape_contract.sql
+          grep -Fq 'pethinho_booking_transition_latest_relation_shape_contract_passed' tests/sql/pethinho_booking_transition_latest_relation_shape_contract.sql
+          grep -Fq 'const currentBooking={...booking,pet_id:current.pet_id,service_id:current.service_id' src/app/admin/reservas/page.tsx
           grep -Fq 'pethinho_booking_transition_latest_shape_contract_passed' tests/sql/pethinho_booking_transition_latest_shape_contract.sql
           grep -Fq 'hasInvalidBookingShape(b)' src/app/admin/reservas/page.tsx
           grep -Fq 'rpc("approve_booking"' src/app/admin/reservas/page.tsx
