@@ -58,7 +58,7 @@ jobs:
           grep -Fq 'pethinho_booking_integrity_contract_passed' tests/sql/pethinho_booking_integrity_contract.sql
           grep -Fq 'pethinho_booking_shape_guard_contract_passed' tests/sql/pethinho_booking_shape_guard_contract.sql
           grep -Fq 'pethinho_booking_operational_accommodation_contract_passed' tests/sql/pethinho_booking_operational_accommodation_contract.sql
-          grep -Fq 'return !["pending","cancelled","no_show"].includes(booking.status)&&!booking.accommodation_id' src/app/admin/reservas/page.tsx
+          grep -Fq 'return !["pending","awaiting_payment","cancelled","no_show"].includes(booking.status)&&!booking.accommodation_id' src/app/admin/reservas/page.tsx
           grep -Fq 'function hasInvalidBookingShape' src/app/admin/reservas/page.tsx
           grep -Fq 'const latestBookingShape={...booking,pet_id:latestBooking.pet_id,service_id:latestBooking.service_id' src/app/admin/reservas/page.tsx
           grep -Fq 'hasInvalidBookingShape(currentBooking)' src/app/admin/reservas/page.tsx
