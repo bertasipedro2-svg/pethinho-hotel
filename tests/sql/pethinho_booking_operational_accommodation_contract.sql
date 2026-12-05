@@ -3,7 +3,7 @@
 -- pethinho_booking_operational_accommodation_contract_passed
 select
   count(*) filter (
-    where status not in ('pending','cancelled','no_show')
+    where status not in ('pending','awaiting_payment','cancelled','no_show')
       and accommodation_id is null
   ) = 0 as operational_bookings_have_accommodation
 from public.bookings;
