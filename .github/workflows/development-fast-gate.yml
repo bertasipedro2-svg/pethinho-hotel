@@ -105,7 +105,8 @@ jobs:
           grep -Fq 'disabled={!reservationsEnabled||busy!==null||hasInvalidInterval(b)}' src/app/admin/reservas/page.tsx
           grep -Fq 'pethinho_booking_transition_ui_not_stale_shape_contract_passed' tests/sql/pethinho_booking_transition_ui_not_stale_shape_contract.sql
           grep -Fq 'admin_reservas_action_shape_guard_contract_passed' tests/sql/admin_reservas_action_shape_guard_contract.sql
-          grep -Fq 'disabled={!reservationsEnabled||busy!==null||!selection[b.id]||hasInvalidInterval(b)||hasInvalidBookingShape(b)}' src/app/admin/reservas/page.tsx
+          grep -Fq 'disabled={!reservationsEnabled||busy!==null||!selection[b.id]||hasConflict(b,selection[b.id])||hasInvalidInterval(b)||hasInvalidBookingShape(b)}' src/app/admin/reservas/page.tsx
+          grep -Fq 'admin_reservas_conflict_ui_guard_contract_passed' tests/sql/admin_reservas_conflict_ui_guard_contract.sql
           grep -Fq 'disabled={!reservationsEnabled||busy!==null||hasInvalidInterval(b)||hasInvalidBookingShape(b)}' src/app/admin/reservas/page.tsx
 
       - name: Setup Node
