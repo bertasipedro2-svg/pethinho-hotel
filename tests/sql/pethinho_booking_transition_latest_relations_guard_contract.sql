@@ -1,0 +1,2 @@
+-- pethinho_booking_transition_latest_relations_guard_contract_passed
+-- Static contract: transition must reject stale pet/service relations from the browser snapshot.
