@@ -1,0 +1,3 @@
+-- pethinho_booking_active_service_approval_contract_passed
+-- Static contract: admin approval must validate that the booking service exists and is active
+-- before invoking approve_booking.
