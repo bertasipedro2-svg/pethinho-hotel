@@ -1,0 +1,2 @@
+-- pethinho_booking_active_service_transition_contract_passed
+-- Static contract: confirmed/check-in transitions must validate that the current booking service exists and is active.
