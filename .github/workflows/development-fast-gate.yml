@@ -43,6 +43,9 @@ jobs:
           test -f tests/sql/pethinho_booking_active_service_transition_contract.sql
           test -f tests/sql/pethinho_reservations_fail_closed_contract.sql
           grep -Fq 'pethinho_reservations_fail_closed_contract_passed' tests/sql/pethinho_reservations_fail_closed_contract.sql
+          test -f tests/sql/pethinho_development_reservations_disabled_contract.sql
+          grep -Fq 'pethinho_development_reservations_disabled_contract_passed' tests/sql/pethinho_development_reservations_disabled_contract.sql
+          ! grep -Eq 'NEXT_PUBLIC_RESERVATIONS_ENABLED[=:][[:space:]]*true' .github/workflows/*.yml
           grep -Fq 'const reservationsEnabled=process.env.NEXT_PUBLIC_RESERVATIONS_ENABLED==="true"' src/app/admin/reservas/page.tsx
           grep -Fq 'pethinho_booking_owner_pet_integrity_contract_passed' tests/sql/pethinho_booking_owner_pet_integrity_contract.sql
           grep -Fq 'serviceRow' src/app/admin/reservas/page.tsx
