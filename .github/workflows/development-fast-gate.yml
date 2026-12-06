@@ -114,7 +114,7 @@ jobs:
           test -f tests/sql/pethinho_booking_approval_fresh_interval_contract.sql
           grep -Fq 'pethinho_booking_approval_fresh_interval_contract_passed' tests/sql/pethinho_booking_approval_fresh_interval_contract.sql
           grep -Fq 'neq("id",latestBookingShape.id).lt("starts_at",latestBookingShape.ends_at).gt("ends_at",latestBookingShape.starts_at)' src/app/admin/reservas/page.tsx
-          grep -Fq 'disabled={!reservationsEnabled||busy!==null||hasInvalidInterval(b)||hasInvalidBookingShape(b)}' src/app/admin/reservas/page.tsx
+          grep -Fq 'disabled={loading||!reservationsEnabled||busy!==null||hasInvalidInterval(b)||hasInvalidBookingShape(b)}' src/app/admin/reservas/page.tsx
 
       - name: Setup Node
         uses: actions/setup-node@v4
