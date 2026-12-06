@@ -74,7 +74,7 @@ jobs:
           grep -Fq 'pethinho_booking_operational_accommodation_contract_passed' tests/sql/pethinho_booking_operational_accommodation_contract.sql
           grep -Fq 'return !["pending","awaiting_payment","cancelled","no_show"].includes(booking.status)&&!booking.accommodation_id' src/app/admin/reservas/page.tsx
           grep -Fq 'function hasInvalidBookingShape' src/app/admin/reservas/page.tsx
-          grep -Fq 'const latestBookingShape={...booking,pet_id:latestBooking.pet_id,service_id:latestBooking.service_id' src/app/admin/reservas/page.tsx
+          grep -Fq 'const latestBookingShape={...booking,owner_id:latestBooking.owner_id,pet_id:latestBooking.pet_id,service_id:latestBooking.service_id' src/app/admin/reservas/page.tsx
           grep -Fq 'hasInvalidBookingShape(currentBooking)' src/app/admin/reservas/page.tsx
           test -f tests/sql/pethinho_booking_transition_latest_relation_shape_contract.sql
           test -f tests/sql/pethinho_booking_transition_latest_relations_guard_contract.sql
@@ -88,7 +88,7 @@ jobs:
           grep -Fq 'pethinho_booking_transition_latest_relations_guard_contract_passed' tests/sql/pethinho_booking_transition_latest_relations_guard_contract.sql
           grep -Fq 'pethinho_booking_transition_latest_relation_shape_contract_passed' tests/sql/pethinho_booking_transition_latest_relation_shape_contract.sql
           grep -Fq 'current.pet_id!==booking.pet_id||current.service_id!==booking.service_id' src/app/admin/reservas/page.tsx
-          grep -Fq 'const currentBooking={...booking,pet_id:current.pet_id,service_id:current.service_id' src/app/admin/reservas/page.tsx
+          grep -Fq 'const currentBooking={...booking,owner_id:current.owner_id,pet_id:current.pet_id,service_id:current.service_id' src/app/admin/reservas/page.tsx
           grep -Fq 'pethinho_booking_transition_latest_shape_contract_passed' tests/sql/pethinho_booking_transition_latest_shape_contract.sql
           grep -Fq 'rpc("approve_booking"' src/app/admin/reservas/page.tsx
           grep -Fq 'rpc("transition_booking"' src/app/admin/reservas/page.tsx
