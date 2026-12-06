@@ -1,5 +1,5 @@
 "use client";
-import {useEffect,useMemo,useState} from "react";
+import {useEffect,useMemo,useRef,useState} from "react";
 import {getSupabase} from "@/lib/supabase";
 
 type Booking={booking_id:string;starts_at:string;ends_at:string;status:string;pet_name:string;accommodation_name:string|null};
@@ -11,7 +11,7 @@ const downloadBookingsCsv=(items:Booking[])=>{if(!items.length||items.some(x=>{c
 const labels:Record<string,string>={pending:"Pendente",approved:"Aprovada",awaiting_payment:"Aguardando pagamento",confirmed:"Confirmada",checked_in:"Hospedado",checked_out:"Check-out",completed:"Concluída",cancelled:"Cancelada",no_show:"Não compareceu"};
 const allowedBookingStatuses=new Set(Object.keys(labels));
 export default function Admin(){
- const[allowed,setAllowed]=useState(false),[rows,setRows]=useState<Booking[]>([]);
+ const loadRequestRef=useRef(0); const[allowed,setAllowed]=useState(false),[rows,setRows]=useState<Booking[]>([]);
  const[loading,setLoading]=useState(true),[msg,setMsg]=useState("Verificando permissões...");
  const[refresh,setRefresh]=useState(0),[truncated,setTruncated]=useState(false);
  const[readiness,setReadiness]=useState<{accommodations:number;services:number}|null>(null),[lastUpdated,setLastUpdated]=useState<string|null>(null);
@@ -39,15 +39,17 @@ export default function Admin(){
  useEffect(()=>{
   let active=true;
   async function load(){
-   if(active){setLoading(true);setAllowed(false);setRows([]);setReadiness(null);setActiveAccommodationIds(new Set());setActiveAccommodationNames(new Map());setActiveAccommodationCapacities(new Map());setLastUpdated(null);setTruncated(false);setMsg("Verificando permissões...");}
+   const requestId=++loadRequestRef.current;
+   const isCurrent=()=>active&&requestId===loadRequestRef.current;
+   if(isCurrent()){setLoading(true);setAllowed(false);setRows([]);setReadiness(null);setActiveAccommodationIds(new Set());setActiveAccommodationNames(new Map());setActiveAccommodationCapacities(new Map());setLastUpdated(null);setTruncated(false);setMsg("Verificando permissões...");}
    try{
     const db=getSupabase();
     const{data:{user},error:authError}=await db.auth.getUser();
     if(authError)throw authError;
-    if(!user){if(active)setMsg("Faça login para acessar o painel.");return}
+    if(!user){if(isCurrent())setMsg("Faça login para acessar o painel.");return}
     const{data:role,error:roleError}=await db.from("staff_roles").select("role").eq("user_id",user.id).maybeSingle();
     if(roleError)throw roleError;
-    if(!role||!["admin","staff"].includes(role.role)){if(active)setMsg("Acesso restrito à equipe autorizada.");return}
+    if(!role||!["admin","staff"].includes(role.role)){if(isCurrent())setMsg("Acesso restrito à equipe autorizada.");return}
     const [accommodationsResult,servicesResult,availabilityResult]=await Promise.all([
      db.from("accommodations").select("id,name,capacity",{count:"exact"}).eq("active",true),
      db.from("services").select("id",{count:"exact",head:true}).eq("active",true),
@@ -61,16 +63,16 @@ export default function Admin(){
      const{data,error}=await db.from("booking_calendar").select("booking_id,starts_at,ends_at,status,pet_name,accommodation_name").order("starts_at",{ascending:false}).order("booking_id",{ascending:false}).range(all.length,all.length+pageSize-1);
      if(error)throw error; all.push(...(data||[])); hasMore=(data||[]).length===pageSize;
     }
-    if(!active)return;
+    if(!isCurrent())return;
     const {data:{user:currentUser},error:currentAuthError}=await db.auth.getUser();
     if(currentAuthError)throw currentAuthError;
     if(!currentUser||currentUser.id!==user.id)throw new Error("Sessão alterada. Atualize o painel.");
     const {data:currentRole,error:currentRoleError}=await db.from("staff_roles").select("role").eq("user_id",currentUser.id).maybeSingle();
     if(currentRoleError)throw currentRoleError;
     if(!currentRole||!["admin","staff"].includes(currentRole.role))throw new Error("Acesso administrativo revogado.");
-    if(active){setAllowed(true);setRows(all);setTruncated(hasMore);setReadiness({accommodations:accommodationsResult.count??0,services:servicesResult.count??0});setActiveAccommodationIds(new Set((accommodationsResult.data||[]).map(x=>typeof x.id==="string"?x.id.trim():"")));setActiveAccommodationNames(new Map((accommodationsResult.data||[]).flatMap(x=>{const id=typeof x.id==="string"?x.id.trim():"";const name=typeof x.name==="string"?x.name.trim():"";return id&&name?[[id,name] as [string,string]]:[]})));setActiveAccommodationCapacities(new Map((accommodationsResult.data||[]).flatMap(x=>{const id=typeof x.id==="string"?x.id.trim():"";const capacity=typeof x.capacity==="number"?x.capacity:NaN;return id&&Number.isFinite(capacity)?[[id,capacity] as [string,number]]:[]})));setAvailability((availabilityResult.data||[]) as Availability[]);setLastUpdated(new Date().toISOString());setMsg("");}
-   }catch{if(active){setAllowed(false);setRows([]);setReadiness(null);setAvailability([]);setActiveAccommodationIds(new Set());setActiveAccommodationNames(new Map());setActiveAccommodationCapacities(new Map());setLastUpdated(null);setTruncated(false);setMsg("Não foi possível carregar o painel administrativo. Tente novamente.");}}
-   finally{if(active)setLoading(false)}
+    if(isCurrent()){setAllowed(true);setRows(all);setTruncated(hasMore);setReadiness({accommodations:accommodationsResult.count??0,services:servicesResult.count??0});setActiveAccommodationIds(new Set((accommodationsResult.data||[]).map(x=>typeof x.id==="string"?x.id.trim():"")));setActiveAccommodationNames(new Map((accommodationsResult.data||[]).flatMap(x=>{const id=typeof x.id==="string"?x.id.trim():"";const name=typeof x.name==="string"?x.name.trim():"";return id&&name?[[id,name] as [string,string]]:[]})));setActiveAccommodationCapacities(new Map((accommodationsResult.data||[]).flatMap(x=>{const id=typeof x.id==="string"?x.id.trim():"";const capacity=typeof x.capacity==="number"?x.capacity:NaN;return id&&Number.isFinite(capacity)?[[id,capacity] as [string,number]]:[]})));setAvailability((availabilityResult.data||[]) as Availability[]);setLastUpdated(new Date().toISOString());setMsg("");}
+   }catch{if(isCurrent()){setAllowed(false);setRows([]);setReadiness(null);setAvailability([]);setActiveAccommodationIds(new Set());setActiveAccommodationNames(new Map());setActiveAccommodationCapacities(new Map());setLastUpdated(null);setTruncated(false);setMsg("Não foi possível carregar o painel administrativo. Tente novamente.");}}
+   finally{if(isCurrent())setLoading(false)}
   }
   void load(); return()=>{active=false};
  },[refresh]);
