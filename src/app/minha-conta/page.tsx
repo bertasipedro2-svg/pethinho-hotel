@@ -101,3 +101,6 @@ function MinhaConta(){
  <button disabled={busy||pets.length===0}>{busy?"Enviando...":"Enviar solicitação"}</button></form>}</section>
  <p role="status" aria-live="polite">{msg}</p></main>
 }
+
+
+export default MinhaConta;
