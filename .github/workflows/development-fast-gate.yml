@@ -134,6 +134,10 @@ jobs:
           test -f tests/sql/pethinho_admin_csv_nullable_accommodation_contract.sql
           test -f tests/sql/pethinho_booking_overlap_predicate_contract.sql
           test -f tests/sql/pethinho_booking_rpc_security_contract.sql
+          test -f tests/sql/admin_reservas_pagination_button_type_contract.sql
+          grep -Fq 'admin_reservas_pagination_button_type_contract_passed' tests/sql/admin_reservas_pagination_button_type_contract.sql
+          grep -Fq '<button type="button" disabled={loading||busy!==null||page===0}' src/app/admin/reservas/page.tsx
+          grep -Fq '<button type="button" disabled={loading||busy!==null||!hasNext}' src/app/admin/reservas/page.tsx
           grep -Fq 'pethinho_booking_rpc_security_contract_passed' tests/sql/pethinho_booking_rpc_security_contract.sql
           grep -Fq 'pethinho_booking_overlap_predicate_contract_passed' tests/sql/pethinho_booking_overlap_predicate_contract.sql
           grep -Fq 'lt("starts_at",latestBookingShape.ends_at).gt("ends_at",latestBookingShape.starts_at)' src/app/admin/reservas/page.tsx
