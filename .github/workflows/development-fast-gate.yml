@@ -121,6 +121,9 @@ jobs:
           grep -Fq 'async function approve(id:string){if(loading||busy!==null)return;' src/app/admin/reservas/page.tsx
           grep -Fq 'async function transition(id:string,next:string){if(loading||busy!==null)return;if(!isKnownBookingStatus(next)){setMessage("Transição de status inválida.");return}' src/app/admin/reservas/page.tsx
           grep -Fq 'admin_reservas_transition_target_status_guard_contract_passed' tests/sql/admin_reservas_transition_target_status_guard_contract.sql
+          test -f tests/sql/admin_reservas_fresh_transition_target_contract.sql
+          grep -Fq 'admin_reservas_fresh_transition_target_contract_passed' tests/sql/admin_reservas_fresh_transition_target_contract.sql
+          grep -Fq 'const allowedNext=(transitions[booking.status]||[]).some(t=>t.next===next);if(!allowedNext||next===booking.status)' src/app/admin/reservas/page.tsx
           grep -Fq 'neq("id",latestBookingShape.id).lt("starts_at",latestBookingShape.ends_at).gt("ends_at",latestBookingShape.starts_at)' src/app/admin/reservas/page.tsx
           grep -Fq 'disabled={loading||!reservationsEnabled||busy!==null||hasInvalidInterval(b)||hasInvalidBookingShape(b)}' src/app/admin/reservas/page.tsx
 
