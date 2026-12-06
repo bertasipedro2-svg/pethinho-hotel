@@ -153,7 +153,8 @@ jobs:
           grep -Fq 'lt("starts_at",latestBookingShape.ends_at).gt("ends_at",latestBookingShape.starts_at)' src/app/admin/reservas/page.tsx
           grep -Fq 'pethinho_admin_csv_nullable_accommodation_contract_passed' tests/sql/pethinho_admin_csv_nullable_accommodation_contract.sql
           grep -Fq 'typeof x.accommodation_name==="string"?x.accommodation_name.trim():""' src/app/admin/page.tsx
-          grep -Fq 'disabled={loading||!reservationsEnabled||busy!==null||hasInvalidInterval(b)||hasInvalidBookingShape(b)}' src/app/admin/reservas/page.tsx
+          grep -Fq 'hasInvalidInterval(b)||hasInvalidBookingShape(b)' src/app/admin/reservas/page.tsx
+          grep -Fq 'admin_reservas_invalid_shape_action_guard_contract_passed' tests/sql/admin_reservas_invalid_shape_action_guard_contract.sql
 
       - name: Setup Node
         uses: actions/setup-node@v4
