@@ -131,6 +131,9 @@ jobs:
           grep -Fq 'admin_reservas_fresh_transition_target_contract_passed' tests/sql/admin_reservas_fresh_transition_target_contract.sql
           grep -Fq 'const allowedNext=(transitions[booking.status]||[]).some(t=>t.next===next);if(!allowedNext||next===booking.status)' src/app/admin/reservas/page.tsx
           grep -Fq 'neq("id",latestBookingShape.id).lt("starts_at",latestBookingShape.ends_at).gt("ends_at",latestBookingShape.starts_at)' src/app/admin/reservas/page.tsx
+          test -f tests/sql/pethinho_admin_csv_nullable_accommodation_contract.sql
+          grep -Fq 'pethinho_admin_csv_nullable_accommodation_contract_passed' tests/sql/pethinho_admin_csv_nullable_accommodation_contract.sql
+          grep -Fq 'typeof x.accommodation_name==="string"?x.accommodation_name.trim():""' src/app/admin/page.tsx
           grep -Fq 'disabled={loading||!reservationsEnabled||busy!==null||hasInvalidInterval(b)||hasInvalidBookingShape(b)}' src/app/admin/reservas/page.tsx
 
       - name: Setup Node
