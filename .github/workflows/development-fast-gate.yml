@@ -109,6 +109,7 @@ jobs:
           grep -Fq 'admin_reservas_action_shape_guard_contract_passed' tests/sql/admin_reservas_action_shape_guard_contract.sql
           grep -Fq 'disabled={!reservationsEnabled||busy!==null||!selection[b.id]||hasConflict(b,selection[b.id])||hasInvalidInterval(b)||hasInvalidBookingShape(b)}' src/app/admin/reservas/page.tsx
           grep -Fq 'admin_reservas_conflict_ui_guard_contract_passed' tests/sql/admin_reservas_conflict_ui_guard_contract.sql
+  tests/sql/admin_reservas_loading_action_guard_contract.sql
           test -f tests/sql/pethinho_booking_approval_fresh_interval_contract.sql
           grep -Fq 'pethinho_booking_approval_fresh_interval_contract_passed' tests/sql/pethinho_booking_approval_fresh_interval_contract.sql
           grep -Fq 'neq("id",latestBookingShape.id).lt("starts_at",latestBookingShape.ends_at).gt("ends_at",latestBookingShape.starts_at)' src/app/admin/reservas/page.tsx
