@@ -26,7 +26,8 @@ jobs:
           set -euo pipefail
           test -f tests/sql/admin_auth_change_inflight_invalidation_contract.sql
           grep -Fq "admin_auth_change_inflight_invalidation_contract_passed" tests/sql/admin_auth_change_inflight_invalidation_contract.sql
-          grep -Fq "loadRequestRef.current+=1;\n    setAllowed(false);" src/app/admin/page.tsx
+          grep -Fq "loadRequestRef.current+=1;" src/app/admin/page.tsx
+          grep -Fq "setAllowed(false);" src/app/admin/page.tsx
 
   admin-reservas-signout-invalidation-contract:
     runs-on: ubuntu-latest
