@@ -2072,3 +2072,20 @@ jobs:
           test -f tests/sql/admin_reservas_auth_refresh_invalidation_contract.sql
           grep -Fq 'admin_reservas_auth_refresh_invalidation_contract_passed' tests/sql/admin_reservas_auth_refresh_invalidation_contract.sql
           grep -Fq 'loadRequestRef.current+=1;void load();' src/app/admin/reservas/page.tsx
+
+
+  security-hygiene-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify repository security hygiene
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/security_hygiene_contract.sql
+          grep -Fq 'pethinho_security_hygiene_contract_passed' tests/sql/security_hygiene_contract.sql
+          if grep -RInE 'SUPABASE_SERVICE_ROLE_KEY|service_role|BEGIN PRIVATE KEY|ghp_[A-Za-z0-9]{20,}' --exclude-dir=.git --exclude='*.lock' .; then
+            echo 'Potential secret material detected in repository'
+            exit 1
+          fi
