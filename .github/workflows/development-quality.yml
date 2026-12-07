@@ -15,6 +15,19 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+
+  admin-reservas-periodic-refresh-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify periodic admin reservations refresh
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/admin_reservas_periodic_refresh_contract.sql
+          grep -Fq "admin_reservas_periodic_refresh_contract_passed" tests/sql/admin_reservas_periodic_refresh_contract.sql
+          grep -Fq 'setInterval(()=>{if(document.visibilityState==="visible"&&!loading&&!busy)void load()},5*60_000)' src/app/admin/reservas/page.tsx
   admin-auth-change-inflight-invalidation-contract:
     runs-on: ubuntu-latest
     steps:
