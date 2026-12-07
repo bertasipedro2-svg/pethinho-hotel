@@ -171,3 +171,18 @@ jobs:
 
       - name: Production build
         run: npm run build
+
+
+  admin-reservas-homologation-fail-closed-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify reservations stay disabled by default
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/admin_reservas_homologation_fail_closed_contract.sql
+          grep -Fq 'admin_reservas_homologation_fail_closed_contract_passed' tests/sql/admin_reservas_homologation_fail_closed_contract.sql
+          grep -Fq 'const reservationsEnabled=process.env.NEXT_PUBLIC_RESERVATIONS_ENABLED==="true";' src/app/admin/reservas/page.tsx
+          grep -Fq 'if(!reservationsEnabled)' src/app/admin/reservas/page.tsx
