@@ -186,3 +186,18 @@ jobs:
           grep -Fq 'admin_reservas_homologation_fail_closed_contract_passed' tests/sql/admin_reservas_homologation_fail_closed_contract.sql
           grep -Fq 'const reservationsEnabled=process.env.NEXT_PUBLIC_RESERVATIONS_ENABLED==="true";' src/app/admin/reservas/page.tsx
           grep -Fq 'if(!reservationsEnabled)' src/app/admin/reservas/page.tsx
+
+  admin-reservas-checkin-start-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify check-in cannot start early
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/admin_reservas_checkin_start_guard_contract.sql
+          grep -Fq 'admin_reservas_checkin_start_guard_contract_passed' tests/sql/admin_reservas_checkin_start_guard_contract.sql
+          grep -Fq 'hasNotStarted' src/app/admin/reservas/page.tsx
+          grep -Fq 'Check-in bloqueado até o início da reserva.' src/app/admin/reservas/page.tsx
+          grep -Fq 't.next==="checked_in"&&hasNotStarted(b)' src/app/admin/reservas/page.tsx
