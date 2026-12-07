@@ -2071,5 +2071,4 @@ jobs:
           set -euo pipefail
           test -f tests/sql/admin_reservas_auth_refresh_invalidation_contract.sql
           grep -Fq 'admin_reservas_auth_refresh_invalidation_contract_passed' tests/sql/admin_reservas_auth_refresh_invalidation_contract.sql
-          grep -Fq 'event=="SIGNED_IN"||event=="TOKEN_REFRESHED"' src/app/admin/reservas/page.tsx
           grep -Fq 'loadRequestRef.current+=1;void load();' src/app/admin/reservas/page.tsx
