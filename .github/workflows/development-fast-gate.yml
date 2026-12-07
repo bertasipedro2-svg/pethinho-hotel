@@ -224,3 +224,15 @@ jobs:
           test -f tests/sql/admin_reservas_no_show_after_end_guard_contract.sql
           grep -Fq 'admin_reservas_no_show_after_end_guard_contract_passed' tests/sql/admin_reservas_no_show_after_end_guard_contract.sql
           grep -Fq 'if(next==="no_show"&&Date.now()<new Date(currentBooking.ends_at).getTime())' src/app/admin/reservas/page.tsx
+
+  finance-settlement-constraint-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify single settlement-date invariant
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/pethinho_finance_settled_on_single_constraint_contract.sql
+          grep -Fq 'pethinho_finance_settled_on_single_constraint_contract_passed' tests/sql/pethinho_finance_settled_on_single_constraint_contract.sql
