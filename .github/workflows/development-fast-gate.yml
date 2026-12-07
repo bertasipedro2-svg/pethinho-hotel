@@ -162,6 +162,8 @@ jobs:
           test -f tests/sql/admin_reservas_homologation_room_selector_contract.sql
           grep -Fq 'admin_reservas_homologation_room_selector_contract_passed' tests/sql/admin_reservas_homologation_room_selector_contract.sql
           grep -Fq 'disabled={loading||!reservationsEnabled||busy!==null}' src/app/admin/reservas/page.tsx
+          test -f tests/sql/pethinho_booking_operational_references_active_contract.sql
+          grep -Fq 'pethinho_booking_operational_references_active_contract_passed' tests/sql/pethinho_booking_operational_references_active_contract.sql
 
       - name: Setup Node
         uses: actions/setup-node@v4
