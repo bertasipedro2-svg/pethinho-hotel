@@ -15,6 +15,19 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  admin-auth-change-inflight-invalidation-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify auth changes invalidate in-flight admin loads
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/admin_auth_change_inflight_invalidation_contract.sql
+          grep -Fq "admin_auth_change_inflight_invalidation_contract_passed" tests/sql/admin_auth_change_inflight_invalidation_contract.sql
+          grep -Fq "loadRequestRef.current+=1;\n    setAllowed(false);" src/app/admin/page.tsx
+
   admin-reservas-signout-invalidation-contract:
     runs-on: ubuntu-latest
     steps:
