@@ -1953,8 +1953,8 @@ jobs:
           set -euo pipefail
           test -f tests/sql/admin_reservas_duplicate_action_guard_contract.sql
           grep -Fq "admin_reservas_duplicate_action_guard_passed" tests/sql/admin_reservas_duplicate_action_guard_contract.sql
-          grep -Fq 'async function approve(id:string){if(busy!==null)return;if(!reservationsEnabled)' src/app/admin/reservas/page.tsx
-          grep -Fq 'async function transition(id:string,next:string){if(busy!==null)return;if(!reservationsEnabled)' src/app/admin/reservas/page.tsx
+          grep -Fq 'async function approve(id:string){if(loading||busy!==null)return;if(!reservationsEnabled)' src/app/admin/reservas/page.tsx
+          grep -Fq 'async function transition(id:string,next:string){if(loading||busy!==null)return;if(!isKnownBookingStatus(next)){setMessage("Transição de status inválida.");return}' src/app/admin/reservas/page.tsx
 
 
   admin-reservas-session-invalidation-feedback-contract:
