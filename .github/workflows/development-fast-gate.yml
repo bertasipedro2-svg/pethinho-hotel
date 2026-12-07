@@ -168,6 +168,8 @@ jobs:
           grep -Fq 'pethinho_booking_operational_reference_search_path_contract_passed' tests/sql/pethinho_booking_operational_reference_search_path_contract.sql
 
           test -f tests/sql/pethinho_booking_transition_timing_guards_contract.sql
+          test -f tests/sql/admin_booking_integrity_issues_read_model_contract.sql
+          grep -Fq 'admin_booking_integrity_issues_read_model_contract_passed' tests/sql/admin_booking_integrity_issues_read_model_contract.sql
           grep -Fq 'pethinho_booking_transition_timing_guards_contract_passed' tests/sql/pethinho_booking_transition_timing_guards_contract.sql
 
       - name: Setup Node
