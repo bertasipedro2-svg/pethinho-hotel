@@ -209,3 +209,16 @@ jobs:
           grep -Fq 'hasNotStarted' src/app/admin/reservas/page.tsx
           grep -Fq 'Check-in bloqueado até o início da reserva.' src/app/admin/reservas/page.tsx
           grep -Fq 't.next==="checked_in"&&hasNotStarted(b)' src/app/admin/reservas/page.tsx
+
+  admin-reservas-no-show-after-end-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify no-show timing guard
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/admin_reservas_no_show_after_end_guard_contract.sql
+          grep -Fq 'admin_reservas_no_show_after_end_guard_contract_passed' tests/sql/admin_reservas_no_show_after_end_guard_contract.sql
+          grep -Fq 'if(next==="no_show"&&Date.now()<new Date(currentBooking.ends_at).getTime())' src/app/admin/reservas/page.tsx
