@@ -197,6 +197,9 @@ jobs:
         run: |
           set -euo pipefail
           test -f tests/sql/admin_reservas_checkin_start_guard_contract.sql
+          test -f tests/sql/admin_reservas_checkout_requires_checkin_contract.sql
+          grep -Fq 'admin_reservas_checkout_requires_checkin_contract_passed' tests/sql/admin_reservas_checkout_requires_checkin_contract.sql
+          grep -Fq 'if(next==="checked_out"&&currentBooking.status!=="checked_in")' src/app/admin/reservas/page.tsx
           grep -Fq 'admin_reservas_checkin_start_guard_contract_passed' tests/sql/admin_reservas_checkin_start_guard_contract.sql
           grep -Fq 'hasNotStarted' src/app/admin/reservas/page.tsx
           grep -Fq 'Check-in bloqueado até o início da reserva.' src/app/admin/reservas/page.tsx
