@@ -2057,3 +2057,18 @@ jobs:
           grep -Fq "admin_reservas_date_filter_contract_passed" tests/sql/admin_reservas_date_filter_contract.sql
           grep -Fq "isIsoDateOnly" src/app/admin/reservas/page.tsx
           grep -Fq "Informe datas válidas no formato AAAA-MM-DD." src/app/admin/reservas/page.tsx
+
+
+  admin-reservas-auth-refresh-invalidation-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify auth refresh invalidates in-flight reservation loads
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/admin_reservas_auth_refresh_invalidation_contract.sql
+          grep -Fq 'admin_reservas_auth_refresh_invalidation_contract_passed' tests/sql/admin_reservas_auth_refresh_invalidation_contract.sql
+          grep -Fq 'event=="SIGNED_IN"||event=="TOKEN_REFRESHED"' src/app/admin/reservas/page.tsx
+          grep -Fq 'loadRequestRef.current+=1;void load();' src/app/admin/reservas/page.tsx
