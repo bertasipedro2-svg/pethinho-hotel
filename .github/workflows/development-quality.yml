@@ -2102,3 +2102,17 @@ jobs:
             echo 'Potential secret material detected in repository'
             exit 1
           fi
+
+  admin-booking-integrity-visibility-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify admin booking integrity visibility
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/admin_booking_integrity_visibility_contract.sql
+          grep -Fq 'admin_booking_integrity_visibility_contract_passed' tests/sql/admin_booking_integrity_visibility_contract.sql
+          grep -Fq 'db.from("admin_booking_integrity_issues")' src/app/admin/page.tsx
+          grep -Fq 'integrityIssues.length>0' src/app/admin/page.tsx
