@@ -155,6 +155,9 @@ jobs:
           grep -Fq 'typeof x.accommodation_name==="string"?x.accommodation_name.trim():""' src/app/admin/page.tsx
           grep -Fq 'hasInvalidInterval(b)||hasInvalidBookingShape(b)' src/app/admin/reservas/page.tsx
           grep -Fq 'admin_reservas_invalid_shape_action_guard_contract_passed' tests/sql/admin_reservas_invalid_shape_action_guard_contract.sql
+          test -f tests/sql/admin_reservas_occupied_room_selector_contract.sql
+          grep -Fq 'admin_reservas_occupied_room_selector_contract_passed' tests/sql/admin_reservas_occupied_room_selector_contract.sql
+          grep -Fq 'disabled={hasConflict(b,a.id)}' src/app/admin/reservas/page.tsx
 
       - name: Setup Node
         uses: actions/setup-node@v4
