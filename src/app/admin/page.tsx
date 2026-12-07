@@ -26,6 +26,7 @@ export default function Admin(){
   const db=getSupabase();
   const {data:{subscription}}=db.auth.onAuthStateChange(event=>{
    if(event==="SIGNED_IN"||event==="SIGNED_OUT"||event==="USER_UPDATED"||event==="TOKEN_REFRESHED"){
+    loadRequestRef.current+=1;
     setAllowed(false);setRows([]);setReadiness(null);setAvailability([]);setActiveAccommodationIds(new Set());setActiveAccommodationNames(new Map());setActiveAccommodationCapacities(new Map());setLastUpdated(null);setTruncated(false);setLoading(true);setRefresh(n=>n+1);
    }
   });
