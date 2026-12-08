@@ -2259,3 +2259,16 @@ jobs:
           grep -Fq 'admin_operational_readiness_panel_contract_passed' tests/sql/admin_operational_readiness_panel_contract.sql
           grep -Fq 'admin_operational_readiness_issues' src/app/admin/page.tsx
           grep -Fq 'readinessIssues' src/app/admin/page.tsx
+  admin-booking-checkin-checkout-issues-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify check-in/check-out integrity contract
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/admin_booking_checkin_checkout_issues_contract.sql
+          grep -Fq "admin_booking_checkin_checkout_issues_contract_passed" tests/sql/admin_booking_checkin_checkout_issues_contract.sql
+          grep -Fq "admin_booking_checkin_checkout_issues" supabase/migrations/20261208184500_admin_booking_checkin_checkout_issues_read_model.sql
+
