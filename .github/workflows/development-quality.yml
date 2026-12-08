@@ -2142,3 +2142,17 @@ jobs:
           grep -Fq 'admin_booking_overlap_issues_read_model_contract_passed' tests/sql/admin_booking_overlap_issues_read_model_contract.sql
           test -f supabase/migrations/20261208004500_admin_booking_overlap_issues_read_model.sql
           grep -Fq 'security_invoker = true' supabase/migrations/20261208004500_admin_booking_overlap_issues_read_model.sql
+
+  admin-booking-lifecycle-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify booking lifecycle audit contract
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/admin_booking_lifecycle_issues_contract.sql
+          grep -Fq "admin_booking_lifecycle_contract_passed" tests/sql/admin_booking_lifecycle_issues_contract.sql
+          test -f supabase/migrations/20261208060000_admin_booking_lifecycle_issues_read_model.sql
+          grep -Fq "security_invoker" supabase/migrations/20261208060000_admin_booking_lifecycle_issues_read_model.sql
