@@ -2143,6 +2143,21 @@ jobs:
           test -f supabase/migrations/20261208004500_admin_booking_overlap_issues_read_model.sql
           grep -Fq 'security_invoker = true' supabase/migrations/20261208004500_admin_booking_overlap_issues_read_model.sql
 
+  admin-booking-lifecycle-visibility-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify lifecycle audit is visible in admin panel
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/admin_booking_lifecycle_visibility_contract.sql
+          grep -Fq 'admin_booking_lifecycle_visibility_contract_passed' tests/sql/admin_booking_lifecycle_visibility_contract.sql
+          grep -Fq 'admin_booking_lifecycle_issues' src/app/admin/page.tsx
+          grep -Fq 'lifecycleIssues' src/app/admin/page.tsx
+          grep -Fq 'lifecycleIssues.length>0' src/app/admin/page.tsx
+
   admin-booking-lifecycle-contract:
     runs-on: ubuntu-latest
     steps:
