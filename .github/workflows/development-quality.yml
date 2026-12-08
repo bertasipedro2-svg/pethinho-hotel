@@ -2116,3 +2116,18 @@ jobs:
           grep -Fq 'admin_booking_integrity_visibility_contract_passed' tests/sql/admin_booking_integrity_visibility_contract.sql
           grep -Fq 'db.from("admin_booking_integrity_issues")' src/app/admin/page.tsx
           grep -Fq 'integrityIssues.length>0' src/app/admin/page.tsx
+
+
+  admin-accommodation-capacity-audit-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify accommodation capacity audit model
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f supabase/migrations/20261207224500_admin_accommodation_capacity_audit_read_model.sql
+          grep -Fq "admin_accommodation_capacity_audit" supabase/migrations/20261207224500_admin_accommodation_capacity_audit_read_model.sql
+          test -f tests/sql/admin_accommodation_capacity_audit_contract.sql
+          grep -Fq "admin_accommodation_capacity_audit_contract_passed" tests/sql/admin_accommodation_capacity_audit_contract.sql
