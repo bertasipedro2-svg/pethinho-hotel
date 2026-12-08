@@ -2171,3 +2171,19 @@ jobs:
           grep -Fq "admin_booking_lifecycle_contract_passed" tests/sql/admin_booking_lifecycle_issues_contract.sql
           test -f supabase/migrations/20261208060000_admin_booking_lifecycle_issues_read_model.sql
           grep -Fq "security_invoker" supabase/migrations/20261208060000_admin_booking_lifecycle_issues_read_model.sql
+
+  admin-booking-calendar-daily-occupancy-panel-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify admin calendar integration
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/admin_booking_calendar_daily_occupancy_panel_contract.sql
+          grep -Fq "admin_booking_calendar_daily_occupancy_panel_contract_passed" tests/sql/admin_booking_calendar_daily_occupancy_panel_contract.sql
+          test -f supabase/migrations/20261208070000_admin_booking_calendar_daily_occupancy.sql
+          grep -Fq "security_invoker" supabase/migrations/20261208070000_admin_booking_calendar_daily_occupancy.sql
+          grep -Fq "admin_booking_calendar_daily_occupancy" src/app/admin/page.tsx
+          grep -Fq "calendarOccupancy" src/app/admin/page.tsx
