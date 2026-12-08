@@ -34,7 +34,7 @@ export default function Admin(){
   });
   const revalidate=()=>{
    if(document.visibilityState!=="visible")return;
-   setAllowed(false);setRows([]);setReadiness(null);setAvailability([]);setActiveAccommodationIds(new Set());setActiveAccommodationNames(new Map());setActiveAccommodationCapacities(new Map());setLastUpdated(null);setTruncated(false);setLoading(true);setRefresh(n=>n+1);
+   setAllowed(false);setRows([]);setReadiness(null);setAvailability([]);setCapacityAudit([]);setActiveAccommodationIds(new Set());setActiveAccommodationNames(new Map());setActiveAccommodationCapacities(new Map());setLastUpdated(null);setTruncated(false);setLoading(true);setRefresh(n=>n+1);
   };
   document.addEventListener("visibilitychange",revalidate);
   return()=>{subscription.unsubscribe();document.removeEventListener("visibilitychange",revalidate)};
@@ -53,7 +53,7 @@ export default function Admin(){
     const{data:role,error:roleError}=await db.from("staff_roles").select("role").eq("user_id",user.id).maybeSingle();
     if(roleError)throw roleError;
     if(!role||!["admin","staff"].includes(role.role)){if(isCurrent())setMsg("Acesso restrito à equipe autorizada.");return}
-    const [accommodationsResult,servicesResult,availabilityResult,integrityResult]=await Promise.all([
+    const [accommodationsResult,servicesResult,availabilityResult,integrityResult,capacityAuditResult]=await Promise.all([
      db.from("accommodations").select("id,name,capacity",{count:"exact"}).eq("active",true),
      db.from("services").select("id",{count:"exact",head:true}).eq("active",true),
      db.from("accommodation_availability").select("accommodation_id,accommodation_name,capacity,occupied_now,available_now,active").order("accommodation_name",{ascending:true}),
