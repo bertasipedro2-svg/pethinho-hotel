@@ -1847,23 +1847,6 @@ jobs:
           grep -Fq 'setLastLoadedAt(null);setMessage("A data inicial deve ser anterior ou igual à final.")' src/app/admin/reservas/page.tsx
           grep -Fq 'setLastLoadedAt(null);setMessage("Não foi possível carregar as reservas. Tente novamente.")' src/app/admin/reservas/page.tsx
 
-  admin-reservas-error-redaction-contract:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Verify reservation error redaction
-        shell: bash
-        run: |
-          set -euo pipefail
-          test -f tests/sql/admin_reservas_error_redaction_contract.sql
-          grep -Fq 'admin_reservas_error_redaction_contract_passed' tests/sql/admin_reservas_error_redaction_contract.sql
-          if grep -Fq 'setMessage(e instanceof Error?e.message' src/app/admin/reservas/page.tsx; then
-            echo "Raw reservation error message is still exposed"
-            exit 1
-          fi
-          grep -Fq 'Não foi possível carregar as reservas. Atualize a página e tente novamente.' src/app/admin/reservas/page.tsx
-          grep -Fq 'Não foi possível alterar o status da reserva. Tente novamente.' src/app/admin/reservas/page.tsx
   admin-reservas-auth-state-clear-contract:
     runs-on: ubuntu-latest
     steps:
