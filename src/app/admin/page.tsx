@@ -59,6 +59,7 @@ export default function Admin(){
      db.from("accommodation_availability").select("accommodation_id,accommodation_name,capacity,occupied_now,available_now,active").order("accommodation_name",{ascending:true}),
      db.from("admin_booking_integrity_issues").select("booking_id,issue_code,service_name,service_active,accommodation_name,accommodation_active").limit(100),
      db.from("admin_accommodation_capacity_audit").select("accommodation_id,accommodation_name,capacity,occupied_now,available_now,audit_code").order("accommodation_name",{ascending:true}),
+     db.from("admin_booking_lifecycle_issues").select("booking_id,issue_code,starts_at,ends_at,status").limit(100),
     ]);
     if(accommodationsResult.error)throw accommodationsResult.error;
     if(servicesResult.error)throw servicesResult.error;
