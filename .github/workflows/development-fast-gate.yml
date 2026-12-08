@@ -243,3 +243,18 @@ jobs:
           set -euo pipefail
           test -f tests/sql/pethinho_finance_settled_on_single_constraint_contract.sql
           grep -Fq 'pethinho_finance_settled_on_single_constraint_contract_passed' tests/sql/pethinho_finance_settled_on_single_constraint_contract.sql
+
+
+  admin-booking-overlap-read-model-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify overlap diagnostic contract is present
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/admin_booking_overlap_issues_read_model_contract.sql
+          grep -Fq 'admin_booking_overlap_issues_read_model_contract_passed' tests/sql/admin_booking_overlap_issues_read_model_contract.sql
+          test -f tests/sql/admin_booking_overlap_issues_fast_gate_contract.sql
+          grep -Fq 'admin_booking_overlap_issues_fast_gate_contract_passed' tests/sql/admin_booking_overlap_issues_fast_gate_contract.sql
