@@ -34,7 +34,7 @@ export default function Admin(){
   });
   const revalidate=()=>{
    if(document.visibilityState!=="visible")return;
-   setAllowed(false);setRows([]);setReadiness(null);setAvailability([]);setCapacityAudit([]);setActiveAccommodationIds(new Set());setActiveAccommodationNames(new Map());setActiveAccommodationCapacities(new Map());setLastUpdated(null);setTruncated(false);setLoading(true);setRefresh(n=>n+1);
+   setAllowed(false);setRows([]);setReadiness(null);setAvailability([]);setIntegrityIssues([]);setCapacityAudit([]);setLifecycleIssues([]);setActiveAccommodationIds(new Set());setActiveAccommodationNames(new Map());setActiveAccommodationCapacities(new Map());setLastUpdated(null);setTruncated(false);setLoading(true);setRefresh(n=>n+1);
   };
   document.addEventListener("visibilitychange",revalidate);
   return()=>{subscription.unsubscribe();document.removeEventListener("visibilitychange",revalidate)};
@@ -53,7 +53,7 @@ export default function Admin(){
     const{data:role,error:roleError}=await db.from("staff_roles").select("role").eq("user_id",user.id).maybeSingle();
     if(roleError)throw roleError;
     if(!role||!["admin","staff"].includes(role.role)){if(isCurrent())setMsg("Acesso restrito à equipe autorizada.");return}
-    const [accommodationsResult,servicesResult,availabilityResult,integrityResult,capacityAuditResult]=await Promise.all([
+    const [accommodationsResult,servicesResult,availabilityResult,integrityResult,capacityAuditResult,lifecycleIssuesResult]=await Promise.all([
      db.from("accommodations").select("id,name,capacity",{count:"exact"}).eq("active",true),
      db.from("services").select("id",{count:"exact",head:true}).eq("active",true),
      db.from("accommodation_availability").select("accommodation_id,accommodation_name,capacity,occupied_now,available_now,active").order("accommodation_name",{ascending:true}),
@@ -78,7 +78,7 @@ export default function Admin(){
     if(currentRoleError)throw currentRoleError;
     if(!currentRole||!["admin","staff"].includes(currentRole.role))throw new Error("Acesso administrativo revogado.");
     if(isCurrent()){setAllowed(true);setRows(all);setTruncated(hasMore);setReadiness({accommodations:accommodationsResult.count??0,services:servicesResult.count??0});setActiveAccommodationIds(new Set((accommodationsResult.data||[]).map(x=>typeof x.id==="string"?x.id.trim():"")));setActiveAccommodationNames(new Map((accommodationsResult.data||[]).flatMap(x=>{const id=typeof x.id==="string"?x.id.trim():"";const name=typeof x.name==="string"?x.name.trim():"";return id&&name?[[id,name] as [string,string]]:[]})));setActiveAccommodationCapacities(new Map((accommodationsResult.data||[]).flatMap(x=>{const id=typeof x.id==="string"?x.id.trim():"";const capacity=typeof x.capacity==="number"?x.capacity:NaN;return id&&Number.isFinite(capacity)?[[id,capacity] as [string,number]]:[]})));setAvailability((availabilityResult.data||[]) as Availability[]);setIntegrityIssues((integrityResult.data||[]) as IntegrityIssue[]);setCapacityAudit((capacityAuditResult.data||[]) as CapacityAudit[]);setLastUpdated(new Date().toISOString());setMsg("");}
-   }catch{if(isCurrent()){setAllowed(false);setRows([]);setReadiness(null);setAvailability([]);setActiveAccommodationIds(new Set());setActiveAccommodationNames(new Map());setActiveAccommodationCapacities(new Map());setLastUpdated(null);setTruncated(false);setMsg("Não foi possível carregar o painel administrativo. Tente novamente.");}}
+   }catch{if(isCurrent()){setAllowed(false);setRows([]);setReadiness(null);setAvailability([]);setIntegrityIssues([]);setCapacityAudit([]);setLifecycleIssues([]);setActiveAccommodationIds(new Set());setActiveAccommodationNames(new Map());setActiveAccommodationCapacities(new Map());setLastUpdated(null);setTruncated(false);setMsg("Não foi possível carregar o painel administrativo. Tente novamente.");}}
    finally{if(isCurrent())setLoading(false)}
   }
   void load(); return()=>{active=false};
