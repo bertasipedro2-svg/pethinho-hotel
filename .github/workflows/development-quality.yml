@@ -2286,3 +2286,19 @@ jobs:
           grep -Fq 'admin_booking_checkin_checkout_panel_contract_passed' tests/sql/admin_booking_checkin_checkout_panel_contract.sql
           grep -Fq 'admin_booking_checkin_checkout_issues' src/app/admin/page.tsx
           grep -Fq 'checkinCheckoutIssues' src/app/admin/page.tsx
+
+
+  admin-operational-kpis-panel-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify consolidated operational KPI panel integration
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/admin_operational_kpis_panel_contract.sql
+          grep -Fq 'admin_operational_kpis_panel_contract_passed' tests/sql/admin_operational_kpis_panel_contract.sql
+          grep -Fq 'db.from("admin_operational_kpis")' src/app/admin/page.tsx
+          grep -Fq 'operationalKpi' src/app/admin/page.tsx
+          grep -Fq 'Indicadores operacionais consolidados' src/app/admin/page.tsx
