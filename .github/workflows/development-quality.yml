@@ -15,6 +15,20 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  admin-capacity-audit-panel-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify capacity audit panel contract
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/admin_capacity_audit_panel_contract.sql
+          grep -Fq 'admin_capacity_audit_panel_contract_passed' tests/sql/admin_capacity_audit_panel_contract.sql
+          grep -Fq 'admin_accommodation_capacity_audit' src/app/admin/page.tsx
+          grep -Fq 'capacityAuditResult' src/app/admin/page.tsx
+          grep -Fq 'audit_code' src/app/admin/page.tsx
 
   admin-reservas-periodic-refresh-contract:
     runs-on: ubuntu-latest
