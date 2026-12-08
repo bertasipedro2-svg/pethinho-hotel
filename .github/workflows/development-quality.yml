@@ -2215,3 +2215,18 @@ jobs:
           test -f tests/sql/admin_booking_calendar_daily_occupancy_issues_contract.sql
           grep -Fq "admin_booking_calendar_daily_occupancy_issues_contract_passed" tests/sql/admin_booking_calendar_daily_occupancy_issues_contract.sql
           grep -Fq "admin_booking_calendar_daily_occupancy_issues" tests/sql/admin_booking_calendar_daily_occupancy_issues_contract.sql
+
+  admin-operational-readiness-contract-v2:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify operational readiness audit contract
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/admin_operational_readiness_issues_contract_v2.sql
+          grep -Fq 'admin_operational_readiness_issues_contract_passed' tests/sql/admin_operational_readiness_issues_contract_v2.sql
+          test -f supabase/migrations/20261208113700_admin_operational_readiness_issues_read_model_v2.sql
+          grep -Fq 'security_invoker = true' supabase/migrations/20261208113700_admin_operational_readiness_issues_read_model_v2.sql
+          grep -Fq 'admin_operational_readiness_issues' supabase/migrations/20261208113700_admin_operational_readiness_issues_read_model_v2.sql
