@@ -2245,3 +2245,17 @@ jobs:
           grep -Fq 'finance_entries_settled_on_after_due_on_chk' supabase/migrations/20261208124000_finance_settled_on_after_due_on_guard.sql
           test -f tests/sql/finance_settled_on_after_due_on_guard_contract.sql
           grep -Fq 'finance_settlement_date_contract_passed' tests/sql/finance_settled_on_after_due_on_guard_contract.sql
+
+  admin-operational-readiness-panel-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify operational readiness panel integration
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/admin_operational_readiness_panel_contract.sql
+          grep -Fq 'admin_operational_readiness_panel_contract_passed' tests/sql/admin_operational_readiness_panel_contract.sql
+          grep -Fq 'admin_operational_readiness_issues' src/app/admin/page.tsx
+          grep -Fq 'readinessIssues' src/app/admin/page.tsx
