@@ -2131,3 +2131,17 @@ jobs:
           grep -Fq "admin_accommodation_capacity_audit" supabase/migrations/20261207224500_admin_accommodation_capacity_audit_read_model.sql
           test -f tests/sql/admin_accommodation_capacity_audit_contract.sql
           grep -Fq "admin_accommodation_capacity_audit_contract_passed" tests/sql/admin_accommodation_capacity_audit_contract.sql
+
+  admin-booking-overlap-read-model-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify overlap read model contract is tracked in quality checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/admin_booking_overlap_issues_read_model_contract.sql
+          grep -Fq 'admin_booking_overlap_issues_read_model_contract_passed' tests/sql/admin_booking_overlap_issues_read_model_contract.sql
+          test -f supabase/migrations/20261208004500_admin_booking_overlap_issues_read_model.sql
+          grep -Fq 'security_invoker = true' supabase/migrations/20261208004500_admin_booking_overlap_issues_read_model.sql
