@@ -2230,3 +2230,18 @@ jobs:
           test -f supabase/migrations/20261208113700_admin_operational_readiness_issues_read_model_v2.sql
           grep -Fq 'security_invoker = true' supabase/migrations/20261208113700_admin_operational_readiness_issues_read_model_v2.sql
           grep -Fq 'admin_operational_readiness_issues' supabase/migrations/20261208113700_admin_operational_readiness_issues_read_model_v2.sql
+
+
+  finance-settled-on-after-due-on-guard-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify settlement date guard is tracked
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f supabase/migrations/20261208124000_finance_settled_on_after_due_on_guard.sql
+          grep -Fq 'finance_entries_settled_on_after_due_on_chk' supabase/migrations/20261208124000_finance_settled_on_after_due_on_guard.sql
+          test -f tests/sql/finance_settled_on_after_due_on_guard_contract.sql
+          grep -Fq 'finance_settlement_date_contract_passed' tests/sql/finance_settled_on_after_due_on_guard_contract.sql
