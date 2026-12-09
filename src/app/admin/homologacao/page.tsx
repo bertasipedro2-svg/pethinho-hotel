@@ -18,6 +18,7 @@ type IntegrityIssue={
 type Gate={
   readiness_issue_count:number;
   integrity_issue_count:number;
+  historical_issue_count:number;
   capacity_issue_count:number;
   lifecycle_issue_count:number;
   checkin_checkout_issue_count:number;
@@ -97,7 +98,8 @@ export default function AdminHomologacao(){
       <li>Capacidade ativa: {gate.active_capacity}</li>
       <li>Serviços ativos: {gate.active_services}</li>
       <li>Prontidão: {gate.readiness_issue_count}</li>
-      <li>Integridade de reservas: {gate.integrity_issue_count}</li>
+      <li>Integridade de reservas atuais: {gate.integrity_issue_count}</li>
+      <li>Inconsistências históricas: {gate.historical_issue_count}</li>
       <li>Capacidade: {gate.capacity_issue_count}</li>
       <li>Ciclo check-in/check-out: {gate.checkin_checkout_issue_count}</li>
       <li>Calendário: {gate.calendar_issue_count}</li>
