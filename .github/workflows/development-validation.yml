@@ -85,6 +85,9 @@ jobs:
           grep -Fq 'auditIsFresh' src/app/admin/homologacao/page.tsx
           grep -Fq 'setInterval' src/app/admin/homologacao/page.tsx
           grep -Fq 'admin_homologation_freshness_timer_contract_passed' tests/sql/admin_homologation_freshness_timer_contract.sql
+          test -f tests/sql/admin_homologation_visibility_refresh_contract.sql
+          grep -Fq 'admin_homologation_visibility_refresh_contract_passed' tests/sql/admin_homologation_visibility_refresh_contract.sql
+          grep -Fq 'visibilitychange' src/app/admin/homologacao/page.tsx
           grep -Fq 'atualize antes de qualquer decisão manual' src/app/admin/homologacao/page.tsx
           test -f tests/sql/admin_homologation_zero_current_blockers_contract.sql
           grep -Fq 'admin_homologation_zero_current_blockers_contract_passed' tests/sql/admin_homologation_zero_current_blockers_contract.sql
