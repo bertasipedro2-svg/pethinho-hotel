@@ -1,6 +1,6 @@
 "use client";
 
-import {useCallback,useEffect,useState} from "react";
+import {useCallback,useEffect,useMemo,useState} from "react";
 import {getSupabase} from "@/lib/supabase";
 
 type IntegrityIssue={
@@ -40,6 +40,10 @@ function remediation(issue:IntegrityIssue){
   return "Revisar a referência operacional no cadastro antes de liberar reservas reais.";
 }
 
+function isHistorical(issue:IntegrityIssue){
+  return ["completed","cancelled","rejected"].includes(issue.status);
+}
+
 export default function AdminHomologacao(){
   const [gate,setGate]=useState<Gate|null>(null);
   const [integrityIssues,setIntegrityIssues]=useState<IntegrityIssue[]>([]);
@@ -55,7 +59,7 @@ export default function AdminHomologacao(){
     if(!user){setMessage("Faça login para acessar a homologação.");return;}
     const {data:role,error:roleError}=await db.from("staff_roles").select("role").eq("user_id",user.id).maybeSingle();
     if(roleError)throw roleError;
-    if(!role||!["admin","staff"].includes(role.role)){setMessage("Acesso restrito à equipe autorizada.");return;}
+    if(!role||![ "admin","staff" ].includes(role.role)){setMessage("Acesso restrito à equipe autorizada.");return;}
     const [{data:gateData,error:gateError},{data:issueData,error:issueError}]=await Promise.all([
       db.from("admin_homologation_gate").select("*").maybeSingle(),
       db.from("admin_booking_integrity_issues").select("*").limit(20),
@@ -85,18 +89,23 @@ export default function AdminHomologacao(){
     finally{setRefreshing(false);}
   };
 
+  const currentIssues=useMemo(()=>integrityIssues.filter(issue=>!isHistorical(issue)),[integrityIssues]);
+  const historicalIssues=useMemo(()=>integrityIssues.filter(isHistorical),[integrityIssues]);
+
   if(loading)return <main><h1>Homologação operacional</h1><p>Carregando...</p></main>;
   if(!gate)return <main><h1>Homologação operacional</h1><p>{message}</p></main>;
 
   return <main>
     <h1>Homologação operacional</h1>
     <p>{gate.operational_gate_passed?"Gate operacional sem inconsistências detectadas.":"Gate operacional bloqueado até a correção das pendências."}</p>
-    <p><strong>Reservas reais:</strong> {gate.reservations_activation_allowed?"permitidas":"bloqueadas"}</p>\n    <p><strong>Liberação manual obrigatória:</strong> {gate.manual_release_required?"sim":"não"}</p>\n    <p><strong>Motivo do bloqueio:</strong> {gate.reservations_lock_reason}</p>
+    <p><strong>Reservas reais:</strong> {gate.reservations_activation_allowed?"permitidas":"bloqueadas"}</p>
+    <p><strong>Liberação manual obrigatória:</strong> {gate.manual_release_required?"sim":"não"}</p>
+    <p><strong>Motivo do bloqueio:</strong> {gate.reservations_lock_reason}</p>
     <p>{lastCheckedAt?"Última verificação: "+new Date(lastCheckedAt).toLocaleString("pt-BR"):""}</p>
     <button type="button" onClick={refresh} disabled={refreshing}>{refreshing?"Atualizando...":"Atualizar auditoria"}</button>
     <ul>
       <li>Bloqueios totais: {gate.blocking_issue_count}</li>
-      <li>Cadastros de acomodações ativas: {gate.active_accommodations}</li>
+      <li>Acomodações ativas: {gate.active_accommodations}</li>
       <li>Capacidade ativa: {gate.active_capacity}</li>
       <li>Serviços ativos: {gate.active_services}</li>
       <li>Prontidão: {gate.readiness_issue_count}</li>
@@ -107,13 +116,22 @@ export default function AdminHomologacao(){
       <li>Calendário: {gate.calendar_issue_count}</li>
       <li>Financeiro: {gate.finance_issue_count}</li>
     </ul>
-    {integrityIssues.length>0&&<section>
-      <h2>Inconsistências de reservas</h2>
-      <p>Corrija as referências operacionais antes de liberar reservas reais.</p>
+    {currentIssues.length>0&&<section>
+      <h2>Bloqueios atuais de reservas</h2>
+      <p>Corrija estas referências antes de liberar reservas reais.</p>
       <ul>
-        {integrityIssues.map(issue=><li key={issue.booking_id}>
+        {currentIssues.map(issue=><li key={issue.booking_id}>
           <p>Reserva <code>{issue.booking_id}</code>: {issue.issue_code}; serviço {issue.service_name||"sem nome"} ({issue.service_active?"ativo":"inativo"}); status {issue.status}; período {new Date(issue.starts_at).toLocaleString("pt-BR")} até {new Date(issue.ends_at).toLocaleString("pt-BR")}.</p>
           <p><strong>Próxima ação segura:</strong> {remediation(issue)}</p>
+        </li>)}
+      </ul>
+    </section>}
+    {historicalIssues.length>0&&<section>
+      <h2>Auditoria histórica (não bloqueante)</h2>
+      <p>Registros concluídos, cancelados ou rejeitados ficam visíveis para rastreabilidade, mas não bloqueiam a operação atual.</p>
+      <ul>
+        {historicalIssues.map(issue=><li key={issue.booking_id}>
+          Reserva <code>{issue.booking_id}</code>: {issue.issue_code}; status {issue.status}; serviço {issue.service_name||"sem nome"} ({issue.service_active?"ativo":"inativo"}).
         </li>)}
       </ul>
     </section>}
