@@ -89,7 +89,7 @@ export default function AdminHomologacao(){
     let active=true;
     (async()=>{
       try{await loadData();}
-      catch{if(active){setGate(null);setMessage("Não foi possível carregar o bloqueio de homologação.");}}
+      catch{if(active){setGate(null);setIntegrityIssues([]);setLastCheckedAt(null);setNow(Date.now());setMessage("Não foi possível carregar o bloqueio de homologação. A auditoria anterior foi invalidada.");}}
       finally{if(active)setLoading(false);}
     })();
     return()=>{active=false};
