@@ -30,6 +30,8 @@ type Gate={
   blocking_issue_count:number;
   operational_gate_passed:boolean;
   reservations_activation_allowed:boolean;
+  manual_release_required:boolean;
+  reservations_lock_reason:string;
 };
 
 function remediation(issue:IntegrityIssue){
@@ -89,7 +91,7 @@ export default function AdminHomologacao(){
   return <main>
     <h1>Homologação operacional</h1>
     <p>{gate.operational_gate_passed?"Gate operacional sem inconsistências detectadas.":"Gate operacional bloqueado até a correção das pendências."}</p>
-    <p><strong>Reservas reais:</strong> {gate.reservations_activation_allowed?"permitidas":"bloqueadas"}</p>
+    <p><strong>Reservas reais:</strong> {gate.reservations_activation_allowed?"permitidas":"bloqueadas"}</p>\n    <p><strong>Liberação manual obrigatória:</strong> {gate.manual_release_required?"sim":"não"}</p>\n    <p><strong>Motivo do bloqueio:</strong> {gate.reservations_lock_reason}</p>
     <p>{lastCheckedAt?"Última verificação: "+new Date(lastCheckedAt).toLocaleString("pt-BR"):""}</p>
     <button type="button" onClick={refresh} disabled={refreshing}>{refreshing?"Atualizando...":"Atualizar auditoria"}</button>
     <ul>
