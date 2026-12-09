@@ -57,10 +57,10 @@ export default function AdminHomologacao(){
     const db=getSupabase();
     const {data:{user},error:authError}=await db.auth.getUser();
     if(authError)throw authError;
-    if(!user){setMessage("Faça login para acessar a homologação.");return;}
+    if(!user){setGate(null);setIntegrityIssues([]);setLastCheckedAt(null);setMessage("Faça login para acessar a homologação.");return;}
     const {data:role,error:roleError}=await db.from("staff_roles").select("role").eq("user_id",user.id).maybeSingle();
     if(roleError)throw roleError;
-    if(!role||![ "admin","staff" ].includes(role.role)){setMessage("Acesso restrito à equipe autorizada.");return;}
+    if(!role||![ "admin","staff" ].includes(role.role)){setGate(null);setIntegrityIssues([]);setLastCheckedAt(null);setMessage("Acesso restrito à equipe autorizada.");return;}
     const [{data:gateData,error:gateError},{data:issueData,error:issueError}]=await Promise.all([
       db.from("admin_homologation_gate").select("*").maybeSingle(),
       db.from("admin_booking_integrity_issues").select("*").limit(20),
