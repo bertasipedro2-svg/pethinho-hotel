@@ -87,3 +87,9 @@ jobs:
           test -f tests/sql/admin_homologation_zero_current_blockers_contract.sql
           grep -Fq 'admin_homologation_zero_current_blockers_contract_passed' tests/sql/admin_homologation_zero_current_blockers_contract.sql
           grep -Fq 'Nenhum bloqueio atual de reservas' src/app/admin/homologacao/page.tsx
+          test -f tests/sql/admin_homologation_panel_syntax_contract.sql
+          grep -Fq 'admin_homologation_panel_syntax_contract_passed' tests/sql/admin_homologation_panel_syntax_contract.sql
+          if grep -Fq '\\\\n  const' src/app/admin/homologacao/page.tsx; then
+            echo 'Literal escaped newline found in homologation panel'
+            exit 1
+          fi
