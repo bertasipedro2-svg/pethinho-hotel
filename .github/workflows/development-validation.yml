@@ -1,0 +1,49 @@
+name: PETHINHO development validation
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [development]
+  pull_request:
+    branches: [development]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pethinho-development-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run lint
+
+      - name: Verify security and admin contracts
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/security_hygiene_contract.sql
+          grep -Fq 'pethinho_security_hygiene_contract_passed' tests/sql/security_hygiene_contract.sql
+          test -f tests/sql/admin_operational_kpis_singleton_contract.sql
+          grep -Fq 'admin_operational_kpis_singleton_contract_passed' tests/sql/admin_operational_kpis_singleton_contract.sql
+          grep -Fq 'db.from("admin_operational_kpis").select("*").maybeSingle()' src/app/admin/page.tsx
+          if grep -RInE 'SUPABASE_SERVICE_ROLE_KEY|service_role|BEGIN PRIVATE KEY|ghp_[A-Za-z0-9]{20,}' --exclude-dir=.git --exclude='*.lock' .; then
+            echo 'Potential secret material detected in repository'
+            exit 1
+          fi
