@@ -74,8 +74,13 @@ export default function AdminHomologacao(){
   },[]);
 
   useEffect(()=>{
-    const timer=window.setInterval(()=>setNow(Date.now()),30_000);
-    return()=>window.clearInterval(timer);
+    const refreshClock=()=>setNow(Date.now());
+    const timer=window.setInterval(refreshClock,30_000);
+    document.addEventListener("visibilitychange",refreshClock);
+    return()=>{
+      window.clearInterval(timer);
+      document.removeEventListener("visibilitychange",refreshClock);
+    };
   },[]);
 
   useEffect(()=>{
@@ -109,7 +114,7 @@ export default function AdminHomologacao(){
     <p><strong>Liberação manual obrigatória:</strong> {gate.manual_release_required?"sim":"não"}</p>
     <p><strong>Motivo do bloqueio:</strong> {gate.reservations_lock_reason}</p>
     <p>{lastCheckedAt?"Última verificação: "+new Date(lastCheckedAt).toLocaleString("pt-BR"):""}</p>
-    <p><strong>Auditoria válida para decisão:</strong> {auditIsFresh?"sim":"não — atualize antes de qualquer decisão manual"}</p>
+    <p aria-live="polite"><strong>Auditoria válida para decisão:</strong> {auditIsFresh?"sim":"não — atualize antes de qualquer decisão manual"}</p>
     {!auditIsFresh&&<p role="alert">A auditoria tem mais de 5 minutos ou ainda não foi concluída. Reservas reais continuam bloqueadas até uma nova verificação.</p>}
     <button type="button" onClick={refresh} disabled={refreshing}>{refreshing?"Atualizando...":"Atualizar auditoria"}</button>
     <ul>
