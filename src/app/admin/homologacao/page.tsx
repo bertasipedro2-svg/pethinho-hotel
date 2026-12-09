@@ -3,6 +3,18 @@
 import {useEffect,useState} from "react";
 import {getSupabase} from "@/lib/supabase";
 
+type IntegrityIssue={
+  booking_id:string;
+  status:string;
+  starts_at:string;
+  ends_at:string;
+  service_name:string|null;
+  service_active:boolean;
+  accommodation_name:string|null;
+  accommodation_active:boolean;
+  issue_code:string;
+};
+
 type Gate={
   readiness_issue_count:number;
   integrity_issue_count:number;
@@ -21,6 +33,7 @@ type Gate={
 
 export default function AdminHomologacao(){
   const [gate,setGate]=useState<Gate|null>(null);
+  const [integrityIssues,setIntegrityIssues]=useState<IntegrityIssue[]>([]);
   const [message,setMessage]=useState("Verificando acesso...");
   const [loading,setLoading]=useState(true);
 
@@ -35,9 +48,13 @@ export default function AdminHomologacao(){
         const {data:role,error:roleError}=await db.from("staff_roles").select("role").eq("user_id",user.id).maybeSingle();
         if(roleError)throw roleError;
         if(!role||!["admin","staff"].includes(role.role)){if(active)setMessage("Acesso restrito à equipe autorizada.");return;}
-        const {data,error}=await db.from("admin_homologation_gate").select("*").maybeSingle();
-        if(error)throw error;
-        if(active){setGate((data||null) as Gate|null);setMessage("");}
+        const [{data:gateData,error:gateError},{data:issueData,error:issueError}]=await Promise.all([
+          db.from("admin_homologation_gate").select("*").maybeSingle(),
+          db.from("admin_booking_integrity_issues").select("*").limit(20),
+        ]);
+        if(gateError)throw gateError;
+        if(issueError)throw issueError;
+        if(active){setGate((gateData||null) as Gate|null);setIntegrityIssues((issueData||[]) as IntegrityIssue[]);setMessage("");}
       }catch{if(active){setGate(null);setMessage("Não foi possível carregar o bloqueio de homologação.");}}
       finally{if(active)setLoading(false);}
     })();
@@ -63,5 +80,14 @@ export default function AdminHomologacao(){
       <li>Calendário: {gate.calendar_issue_count}</li>
       <li>Financeiro: {gate.finance_issue_count}</li>
     </ul>
+    {integrityIssues.length>0&&<section>
+      <h2>Inconsistências de reservas</h2>
+      <p>Corrija as referências operacionais antes de liberar reservas reais.</p>
+      <ul>
+        {integrityIssues.map(issue=><li key={issue.booking_id}>
+          Reserva <code>{issue.booking_id}</code>: {issue.issue_code}; serviço {issue.service_name||"sem nome"} ({issue.service_active?"ativo":"inativo"}); status {issue.status}; período {new Date(issue.starts_at).toLocaleString("pt-BR")} até {new Date(issue.ends_at).toLocaleString("pt-BR")}.
+        </li>)}
+      </ul>
+    </section>}
   </main>;
 }
