@@ -70,7 +70,9 @@ export default function AdminHomologacao(){
     setGate((gateData||null) as Gate|null);
     setIntegrityIssues((issueData||[]) as IntegrityIssue[]);
     setMessage("");
-    setLastCheckedAt(new Date().toISOString());
+    const checkedAt = new Date().toISOString();
+    setLastCheckedAt(checkedAt);
+    setNow(Date.parse(checkedAt));
   },[]);
 
   useEffect(()=>{
@@ -116,7 +118,7 @@ export default function AdminHomologacao(){
     <p>{lastCheckedAt?"Última verificação: "+new Date(lastCheckedAt).toLocaleString("pt-BR"):""}</p>
     <p aria-live="polite"><strong>Auditoria válida para decisão:</strong> {auditIsFresh?"sim":"não — atualize antes de qualquer decisão manual"}</p>
     {!auditIsFresh&&<p role="alert">A auditoria tem mais de 5 minutos ou ainda não foi concluída. Reservas reais continuam bloqueadas até uma nova verificação.</p>}
-    <button type="button" onClick={refresh} disabled={refreshing}>{refreshing?"Atualizando...":"Atualizar auditoria"}</button>
+    <button type="button" onClick={refresh} disabled={refreshing||!auditIsFresh} aria-busy={refreshing}>{refreshing?"Atualizando...":"Atualizar auditoria"}</button>
     <ul>
       <li>Bloqueios totais: {gate.blocking_issue_count}</li>
       <li>Acomodações ativas: {gate.active_accommodations}</li>
