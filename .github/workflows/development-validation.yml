@@ -65,4 +65,7 @@ jobs:
           grep -Fq 'admin_booking_integrity_issues' src/app/admin/homologacao/page.tsx
           test -f tests/sql/admin_homologation_gate_historical_issue_classification_contract.sql
           grep -Fq 'admin_homologation_gate_historical_issue_classification_contract_passed' tests/sql/admin_homologation_gate_historical_issue_classification_contract.sql
+          test -f tests/sql/admin_homologation_reservations_lock_contract.sql
+          grep -Fq 'admin_homologation_reservations_lock_contract_passed' tests/sql/admin_homologation_reservations_lock_contract.sql
           grep -Fq 'historical_issue_count' src/app/admin/homologacao/page.tsx
+          grep -Fq 'reservations_activation_allowed' src/app/admin/homologacao/page.tsx
