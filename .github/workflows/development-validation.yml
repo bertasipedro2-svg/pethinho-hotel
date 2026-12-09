@@ -106,3 +106,6 @@ jobs:
           grep -Fq 'const checkedAt = new Date().toISOString();' src/app/admin/homologacao/page.tsx
           grep -Fq 'setNow(Date.parse(checkedAt));' src/app/admin/homologacao/page.tsx
           grep -Fq 'aria-busy={refreshing}' src/app/admin/homologacao/page.tsx
+          test -f tests/sql/admin_homologation_auth_state_clear_contract.sql
+          grep -Fq 'admin_homologation_auth_state_clear_contract_passed' tests/sql/admin_homologation_auth_state_clear_contract.sql
+          grep -Fq 'setGate(null);setIntegrityIssues([]);setLastCheckedAt(null);' src/app/admin/homologacao/page.tsx
