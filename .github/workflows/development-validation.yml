@@ -42,6 +42,8 @@ jobs:
           set -euo pipefail
           test -f tests/sql/security_hygiene_contract.sql
           grep -Fq 'pethinho_security_hygiene_contract_passed' tests/sql/security_hygiene_contract.sql
+          test -f tests/sql/core_operational_rls_contract.sql
+          grep -Fq 'pethinho_core_rls_contract_passed' tests/sql/core_operational_rls_contract.sql
           test -f tests/sql/admin_operational_kpis_singleton_contract.sql
           grep -Fq 'admin_operational_kpis_singleton_contract_passed' tests/sql/admin_operational_kpis_singleton_contract.sql
           grep -Fq 'db.from("admin_operational_kpis").select("*").maybeSingle()' src/app/admin/page.tsx
@@ -75,7 +77,6 @@ jobs:
           grep -Fq 'admin_homologation_manual_release_lock_contract_passed' tests/sql/admin_homologation_manual_release_lock_contract.sql
           grep -Fq 'manual_release_required' src/app/admin/homologacao/page.tsx
           grep -Fq 'reservations_lock_reason' src/app/admin/homologacao/page.tsx
-
           test -f tests/sql/admin_homologation_historical_classification_contract.sql
           grep -Fq 'admin_homologation_historical_classification_contract_passed' tests/sql/admin_homologation_historical_classification_contract.sql
           grep -Fq 'Auditoria histórica (não bloqueante)' src/app/admin/homologacao/page.tsx
