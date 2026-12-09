@@ -82,3 +82,6 @@ jobs:
           grep -Fq 'admin_homologation_freshness_contract_passed' tests/sql/admin_homologation_freshness_contract.sql
           grep -Fq 'auditIsFresh' src/app/admin/homologacao/page.tsx
           grep -Fq 'atualize antes de qualquer decisão manual' src/app/admin/homologacao/page.tsx
+          test -f tests/sql/admin_homologation_zero_current_blockers_contract.sql
+          grep -Fq 'admin_homologation_zero_current_blockers_contract_passed' tests/sql/admin_homologation_zero_current_blockers_contract.sql
+          grep -Fq 'Nenhum bloqueio atual de reservas' src/app/admin/homologacao/page.tsx
