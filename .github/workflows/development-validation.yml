@@ -63,3 +63,6 @@ jobs:
           grep -Fq 'admin_homologation_integrity_detail_contract_passed' tests/sql/admin_homologation_integrity_detail_contract.sql
           grep -Fq 'admin_homologation_gate' src/app/admin/homologacao/page.tsx
           grep -Fq 'admin_booking_integrity_issues' src/app/admin/homologacao/page.tsx
+          test -f tests/sql/admin_homologation_gate_historical_issue_classification_contract.sql
+          grep -Fq 'admin_homologation_gate_historical_issue_classification_contract_passed' tests/sql/admin_homologation_gate_historical_issue_classification_contract.sql
+          grep -Fq 'historical_issue_count' src/app/admin/homologacao/page.tsx
