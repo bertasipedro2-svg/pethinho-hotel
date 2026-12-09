@@ -73,3 +73,8 @@ jobs:
           grep -Fq 'admin_homologation_manual_release_lock_contract_passed' tests/sql/admin_homologation_manual_release_lock_contract.sql
           grep -Fq 'manual_release_required' src/app/admin/homologacao/page.tsx
           grep -Fq 'reservations_lock_reason' src/app/admin/homologacao/page.tsx
+
+          test -f tests/sql/admin_homologation_historical_classification_contract.sql
+          grep -Fq 'admin_homologation_historical_classification_contract_passed' tests/sql/admin_homologation_historical_classification_contract.sql
+          grep -Fq 'Auditoria histórica (não bloqueante)' src/app/admin/homologacao/page.tsx
+          grep -Fq 'const currentIssues' src/app/admin/homologacao/page.tsx
