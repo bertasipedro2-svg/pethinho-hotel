@@ -119,6 +119,7 @@ export default function AdminHomologacao(){
       <li>Calendário: {gate.calendar_issue_count}</li>
       <li>Financeiro: {gate.finance_issue_count}</li>
     </ul>
+    {currentIssues.length===0&&<p role="status"><strong>Nenhum bloqueio atual de reservas.</strong> A operação segue sem inconsistências detectadas, mas a liberação manual continua obrigatória.</p>}
     {currentIssues.length>0&&<section>
       <h2>Bloqueios atuais de reservas</h2>
       <p>Corrija estas referências antes de liberar reservas reais.</p>
