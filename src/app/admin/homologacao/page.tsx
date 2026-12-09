@@ -50,7 +50,8 @@ export default function AdminHomologacao(){
   const [message,setMessage]=useState("Verificando acesso...");
   const [loading,setLoading]=useState(true);
   const [refreshing,setRefreshing]=useState(false);
-  const [lastCheckedAt,setLastCheckedAt]=useState<string|null>(null);\n  const [now,setNow]=useState(()=>Date.now());
+  const [lastCheckedAt,setLastCheckedAt]=useState<string|null>(null);
+  const [now,setNow]=useState(()=>Date.now());
 
   const loadData=useCallback(async()=>{
     const db=getSupabase();
