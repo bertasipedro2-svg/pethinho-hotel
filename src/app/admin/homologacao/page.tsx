@@ -91,6 +91,7 @@ export default function AdminHomologacao(){
 
   const currentIssues=useMemo(()=>integrityIssues.filter(issue=>!isHistorical(issue)),[integrityIssues]);
   const historicalIssues=useMemo(()=>integrityIssues.filter(isHistorical),[integrityIssues]);
+  const auditIsFresh=useMemo(()=>lastCheckedAt?Date.now()-new Date(lastCheckedAt).getTime()<5*60*1000:false,[lastCheckedAt]);
 
   if(loading)return <main><h1>Homologação operacional</h1><p>Carregando...</p></main>;
   if(!gate)return <main><h1>Homologação operacional</h1><p>{message}</p></main>;
@@ -102,6 +103,8 @@ export default function AdminHomologacao(){
     <p><strong>Liberação manual obrigatória:</strong> {gate.manual_release_required?"sim":"não"}</p>
     <p><strong>Motivo do bloqueio:</strong> {gate.reservations_lock_reason}</p>
     <p>{lastCheckedAt?"Última verificação: "+new Date(lastCheckedAt).toLocaleString("pt-BR"):""}</p>
+    <p><strong>Auditoria válida para decisão:</strong> {auditIsFresh?"sim":"não — atualize antes de qualquer decisão manual"}</p>
+    {!auditIsFresh&&<p role="alert">A auditoria tem mais de 5 minutos ou ainda não foi concluída. Reservas reais continuam bloqueadas até uma nova verificação.</p>}
     <button type="button" onClick={refresh} disabled={refreshing}>{refreshing?"Atualizando...":"Atualizar auditoria"}</button>
     <ul>
       <li>Bloqueios totais: {gate.blocking_issue_count}</li>
