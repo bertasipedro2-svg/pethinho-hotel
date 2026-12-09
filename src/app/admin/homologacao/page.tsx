@@ -73,6 +73,11 @@ export default function AdminHomologacao(){
   },[]);
 
   useEffect(()=>{
+    const timer=window.setInterval(()=>setNow(Date.now()),30_000);
+    return()=>window.clearInterval(timer);
+  },[]);
+
+  useEffect(()=>{
     let active=true;
     (async()=>{
       try{await loadData();}
