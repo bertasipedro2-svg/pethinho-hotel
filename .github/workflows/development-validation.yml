@@ -55,4 +55,7 @@ jobs:
           grep -Fq 'admin_homologation_gate_contract_passed' tests/sql/admin_homologation_gate_contract.sql
           test -f tests/sql/admin_homologation_gate_panel_contract.sql
           grep -Fq 'admin_homologation_gate_panel_contract_passed' tests/sql/admin_homologation_gate_panel_contract.sql
+          test -f tests/sql/admin_homologation_integrity_detail_contract.sql
+          grep -Fq 'admin_homologation_integrity_detail_contract_passed' tests/sql/admin_homologation_integrity_detail_contract.sql
           grep -Fq 'admin_homologation_gate' src/app/admin/homologacao/page.tsx
+          grep -Fq 'admin_booking_integrity_issues' src/app/admin/homologacao/page.tsx
