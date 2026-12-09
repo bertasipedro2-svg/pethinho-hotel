@@ -98,3 +98,8 @@ jobs:
             echo 'Literal escaped newline found in homologation panel'
             exit 1
           fi
+          test -f tests/sql/admin_homologation_refresh_clock_contract.sql
+          grep -Fq 'admin_homologation_refresh_clock_contract_passed' tests/sql/admin_homologation_refresh_clock_contract.sql
+          grep -Fq 'const checkedAt = new Date().toISOString();' src/app/admin/homologacao/page.tsx
+          grep -Fq 'setNow(Date.parse(checkedAt));' src/app/admin/homologacao/page.tsx
+          grep -Fq 'aria-busy={refreshing}' src/app/admin/homologacao/page.tsx
