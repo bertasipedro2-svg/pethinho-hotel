@@ -2302,3 +2302,17 @@ jobs:
           grep -Fq 'db.from("admin_operational_kpis")' src/app/admin/page.tsx
           grep -Fq 'operationalKpi' src/app/admin/page.tsx
           grep -Fq 'Indicadores operacionais consolidados' src/app/admin/page.tsx
+
+  admin-operational-kpis-singleton-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify KPI singleton contract
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/admin_operational_kpis_singleton_contract.sql
+          grep -Fq 'admin_operational_kpis_singleton_contract_passed' tests/sql/admin_operational_kpis_singleton_contract.sql
+          grep -Fq 'db.from("admin_operational_kpis").select("*").maybeSingle()' src/app/admin/page.tsx
+
