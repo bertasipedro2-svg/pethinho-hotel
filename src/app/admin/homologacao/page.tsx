@@ -98,7 +98,7 @@ export default function AdminHomologacao(){
   const refresh=async()=>{
     setRefreshing(true);
     try{await loadData();}
-    catch{setMessage("Não foi possível atualizar a auditoria agora.");}
+    catch{setLastCheckedAt(null);setNow(Date.now());setMessage("Não foi possível atualizar a auditoria agora. A auditoria anterior foi invalidada.");}
     finally{setRefreshing(false);}
   };
 
