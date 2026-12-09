@@ -44,6 +44,8 @@ jobs:
           grep -Fq 'pethinho_security_hygiene_contract_passed' tests/sql/security_hygiene_contract.sql
           test -f tests/sql/core_operational_rls_contract.sql
           grep -Fq 'pethinho_core_rls_contract_passed' tests/sql/core_operational_rls_contract.sql
+          test -f tests/sql/booking_time_order_contract.sql
+          grep -Fq 'pethinho_booking_time_order_contract_passed' tests/sql/booking_time_order_contract.sql
           test -f tests/sql/admin_operational_kpis_singleton_contract.sql
           grep -Fq 'admin_operational_kpis_singleton_contract_passed' tests/sql/admin_operational_kpis_singleton_contract.sql
           grep -Fq 'db.from("admin_operational_kpis").select("*").maybeSingle()' src/app/admin/page.tsx
