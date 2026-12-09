@@ -34,6 +34,9 @@ jobs:
       - name: Typecheck
         run: npm run lint
 
+      - name: Production build
+        run: npm run build
+
       - name: Verify security and admin contracts
         shell: bash
         run: |
