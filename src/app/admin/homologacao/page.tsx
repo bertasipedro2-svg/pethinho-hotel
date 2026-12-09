@@ -50,7 +50,7 @@ export default function AdminHomologacao(){
   const [message,setMessage]=useState("Verificando acesso...");
   const [loading,setLoading]=useState(true);
   const [refreshing,setRefreshing]=useState(false);
-  const [lastCheckedAt,setLastCheckedAt]=useState<string|null>(null);
+  const [lastCheckedAt,setLastCheckedAt]=useState<string|null>(null);\n  const [now,setNow]=useState(()=>Date.now());
 
   const loadData=useCallback(async()=>{
     const db=getSupabase();
@@ -91,7 +91,7 @@ export default function AdminHomologacao(){
 
   const currentIssues=useMemo(()=>integrityIssues.filter(issue=>!isHistorical(issue)),[integrityIssues]);
   const historicalIssues=useMemo(()=>integrityIssues.filter(isHistorical),[integrityIssues]);
-  const auditIsFresh=useMemo(()=>lastCheckedAt?Date.now()-new Date(lastCheckedAt).getTime()<5*60*1000:false,[lastCheckedAt]);
+  const auditIsFresh=useMemo(()=>lastCheckedAt?now-new Date(lastCheckedAt).getTime()<5*60*1000:false,[lastCheckedAt,now]);
 
   if(loading)return <main><h1>Homologação operacional</h1><p>Carregando...</p></main>;
   if(!gate)return <main><h1>Homologação operacional</h1><p>{message}</p></main>;
