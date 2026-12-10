@@ -15,6 +15,21 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  admin-homologation-gate-safety-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify homologation gate safety contract
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/admin_homologation_gate_safety_contract.sql
+          grep -Fq 'admin_homologation_gate_safety_contract_passed' tests/sql/admin_homologation_gate_safety_contract.sql
+          grep -Fq 'reservations_activation_allowed' tests/sql/admin_homologation_gate_safety_contract.sql
+          grep -Fq 'manual_release_required' tests/sql/admin_homologation_gate_safety_contract.sql
+          grep -Fq 'blocking_issue_count' tests/sql/admin_homologation_gate_safety_contract.sql
+
   admin-capacity-audit-panel-contract:
     runs-on: ubuntu-latest
     steps:
