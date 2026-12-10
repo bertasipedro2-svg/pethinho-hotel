@@ -53,6 +53,14 @@ jobs:
             echo 'Potential secret material detected in repository'
             exit 1
           fi
+      - name: Verify homologation visibility refresh dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/admin_homologation_visibility_refresh_dependency_contract.sql
+          grep -Fq 'admin_homologation_visibility_refresh_dependency_contract_passed' tests/sql/admin_homologation_visibility_refresh_dependency_contract.sql
+          grep -Fq '},[loadData,invalidateAudit]);' src/app/admin/homologacao/page.tsx
+
       - name: Verify homologation gate contract
         shell: bash
         run: |
