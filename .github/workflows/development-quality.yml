@@ -2418,3 +2418,17 @@ jobs:
           grep -Fq 'event==="SIGNED_OUT"||event==="USER_DELETED"' src/app/admin/homologacao/page.tsx
           grep -Fq 'loadRequestRef.current+=1;' src/app/admin/homologacao/page.tsx
           grep -Fq 'invalidateAudit();' src/app/admin/homologacao/page.tsx
+
+  admin-homologation-auth-revalidation-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify auth session revalidates homologation audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/admin_homologation_auth_revalidation_contract.sql
+          grep -Fq 'admin_homologation_auth_revalidation_contract_passed' tests/sql/admin_homologation_auth_revalidation_contract.sql
+          grep -Fq 'event==="SIGNED_IN"||event==="TOKEN_REFRESHED"' src/app/admin/homologacao/page.tsx
+          grep -Fq 'Não foi possível revalidar a auditoria após a alteração da sessão.' src/app/admin/homologacao/page.tsx
