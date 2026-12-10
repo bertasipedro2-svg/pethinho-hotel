@@ -120,3 +120,7 @@ jobs:
           grep -Fq 'admin_homologation_initial_load_failure_state_clear_contract_passed' tests/sql/admin_homologation_initial_load_failure_state_clear_contract.sql
           grep -Fq 'A auditoria anterior foi invalidada.' src/app/admin/homologacao/page.tsx
           grep -Fq 'setNow(Date.now())' src/app/admin/homologacao/page.tsx
+          test -f tests/sql/admin_homologation_visibility_revalidation_contract.sql
+          grep -Fq 'admin_homologation_visibility_revalidation_contract_passed' tests/sql/admin_homologation_visibility_revalidation_contract.sql
+          grep -Fq 'refreshOnVisible' src/app/admin/homologacao/page.tsx
+          grep -Fq 'document.visibilityState==="visible"' src/app/admin/homologacao/page.tsx
