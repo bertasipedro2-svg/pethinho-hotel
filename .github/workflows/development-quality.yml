@@ -2316,3 +2316,14 @@ jobs:
           grep -Fq 'admin_operational_kpis_singleton_contract_passed' tests/sql/admin_operational_kpis_singleton_contract.sql
           grep -Fq 'db.from("admin_operational_kpis").select("*").maybeSingle()' src/app/admin/page.tsx
 
+  finance-settlement-order-integrity-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify finance settlement order integrity
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/finance_settlement_order_integrity_contract.sql
+          grep -Fq "finance_settlement_order_integrity_contract_passed" tests/sql/finance_settlement_order_integrity_contract.sql
