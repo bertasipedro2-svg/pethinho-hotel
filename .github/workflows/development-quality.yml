@@ -2373,3 +2373,19 @@ jobs:
           grep -Fq 'booking_overlap_guard_contract_passed' tests/sql/booking_overlap_guard_contract.sql
           grep -Fq 'bookings_active_accommodation_no_overlap' tests/sql/booking_overlap_guard_contract.sql
           grep -Fq 'bookings_no_overlapping_pet_stays' tests/sql/booking_overlap_guard_contract.sql
+
+
+  admin-homologation-refresh-failure-invalidation-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify refresh failure clears homologation state
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/admin_homologation_refresh_failure_invalidation_contract.sql
+          grep -Fq 'admin_homologation_refresh_failure_invalidation_contract_passed' tests/sql/admin_homologation_refresh_failure_invalidation_contract.sql
+          grep -Fq 'const invalidateAudit=useCallback(()=>{setGate(null);setIntegrityIssues([]);setLastCheckedAt(null);setNow(Date.now());},[]);' src/app/admin/homologacao/page.tsx
+          grep -Fq 'catch(()=>{invalidateAudit();setMessage("Não foi possível atualizar a auditoria ao retornar para a aba. A auditoria anterior foi invalidada.");})' src/app/admin/homologacao/page.tsx
+          grep -Fq 'catch{invalidateAudit();setMessage("Não foi possível atualizar a auditoria agora. A auditoria anterior foi invalidada.");}' src/app/admin/homologacao/page.tsx
