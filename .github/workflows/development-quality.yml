@@ -2432,3 +2432,18 @@ jobs:
           grep -Fq 'admin_homologation_auth_revalidation_contract_passed' tests/sql/admin_homologation_auth_revalidation_contract.sql
           grep -Fq 'event==="SIGNED_IN"||event==="TOKEN_REFRESHED"' src/app/admin/homologacao/page.tsx
           grep -Fq 'Não foi possível revalidar a auditoria após a alteração da sessão.' src/app/admin/homologacao/page.tsx
+
+
+  admin-homologation-auth-listener-cleanup-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify auth listener cleanup invalidates pending loads
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/admin_homologation_auth_listener_cleanup_contract.sql
+          grep -Fq 'admin_homologation_auth_listener_cleanup_contract_passed' tests/sql/admin_homologation_auth_listener_cleanup_contract.sql
+          grep -Fq 'return()=>{data.subscription.unsubscribe();loadRequestRef.current+=1;};' src/app/admin/homologacao/page.tsx
+          grep -Fq '},[invalidateAudit,loadData]);' src/app/admin/homologacao/page.tsx
