@@ -53,6 +53,7 @@ export default function AdminHomologacao(){
   const [lastCheckedAt,setLastCheckedAt]=useState<string|null>(null);
   const [now,setNow]=useState(()=>Date.now());
   const loadRequestRef=useRef(0);
+  const invalidateAudit=useCallback(()=>{setGate(null);setIntegrityIssues([]);setLastCheckedAt(null);setNow(Date.now());},[]);
 
   const loadData=useCallback(async()=>{
     const requestId=++loadRequestRef.current;
@@ -76,7 +77,7 @@ export default function AdminHomologacao(){
     const checkedAt = new Date().toISOString();
     setLastCheckedAt(checkedAt);
     setNow(Date.parse(checkedAt));
-  },[]);
+  },[invalidateAudit]);
 
   useEffect(()=>{
     const refreshClock=()=>setNow(Date.now());
