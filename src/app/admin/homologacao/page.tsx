@@ -80,6 +80,18 @@ export default function AdminHomologacao(){
   },[invalidateAudit]);
 
   useEffect(()=>{
+    const db=getSupabase();
+    const {data}=db.auth.onAuthStateChange((event)=>{
+      if(event==="SIGNED_OUT"||event==="USER_DELETED"){
+        loadRequestRef.current+=1;
+        invalidateAudit();
+        setMessage("Sessão encerrada. Faça login novamente para acessar a homologação.");
+      }
+    });
+    return()=>{data.subscription.unsubscribe();};
+  },[invalidateAudit]);
+
+  useEffect(()=>{
     const refreshClock=()=>setNow(Date.now());
     const refreshOnVisible=()=>{refreshClock();if(document.visibilityState==="visible"){void loadData().catch(()=>{invalidateAudit();setMessage("Não foi possível atualizar a auditoria ao retornar para a aba. A auditoria anterior foi invalidada.");});}};
     const timer=window.setInterval(refreshClock,30_000);
