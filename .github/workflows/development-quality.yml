@@ -2389,3 +2389,16 @@ jobs:
           grep -Fq 'const invalidateAudit=useCallback(()=>{setGate(null);setIntegrityIssues([]);setLastCheckedAt(null);setNow(Date.now());},[]);' src/app/admin/homologacao/page.tsx
           grep -Fq 'catch(()=>{invalidateAudit();setMessage("Não foi possível atualizar a auditoria ao retornar para a aba. A auditoria anterior foi invalidada.");})' src/app/admin/homologacao/page.tsx
           grep -Fq 'catch{invalidateAudit();setMessage("Não foi possível atualizar a auditoria agora. A auditoria anterior foi invalidada.");}' src/app/admin/homologacao/page.tsx
+
+  admin-homologation-unmount-inflight-invalidation-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify unmount invalidates in-flight homologation requests
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/admin_homologation_unmount_inflight_invalidation_contract.sql
+          grep -Fq "admin_homologation_unmount_inflight_invalidation_contract_passed" tests/sql/admin_homologation_unmount_inflight_invalidation_contract.sql
+          grep -Fq "return()=>{active=false;loadRequestRef.current+=1;};" src/app/admin/homologacao/page.tsx
