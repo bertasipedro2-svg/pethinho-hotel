@@ -2358,3 +2358,18 @@ jobs:
           grep -Fq "useRef" src/app/admin/homologacao/page.tsx
           grep -Fq "loadRequestRef.current" src/app/admin/homologacao/page.tsx
           grep -Fq "if(requestId!==loadRequestRef.current)return;" src/app/admin/homologacao/page.tsx
+
+
+  booking-overlap-guard-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify booking overlap guard contract is tracked
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/booking_overlap_guard_contract.sql
+          grep -Fq 'booking_overlap_guard_contract_passed' tests/sql/booking_overlap_guard_contract.sql
+          grep -Fq 'bookings_active_accommodation_no_overlap' tests/sql/booking_overlap_guard_contract.sql
+          grep -Fq 'bookings_no_overlapping_pet_stays' tests/sql/booking_overlap_guard_contract.sql
