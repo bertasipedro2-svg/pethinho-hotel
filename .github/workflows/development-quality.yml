@@ -2342,3 +2342,19 @@ jobs:
           grep -Fq 'deduplicate redundant booking and finance constraints' supabase/migrations/20261210013000_deduplicate_redundant_booking_interval_constraints.sql
           test -f tests/sql/booking_constraint_dedup_contract.sql
           grep -Fq 'booking_constraint_dedup_contract_passed' tests/sql/booking_constraint_dedup_contract.sql
+
+
+  admin-homologation-stale-response-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify stale response protection
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/admin_homologation_stale_response_contract.sql
+          grep -Fq "admin_homologation_stale_response_contract_passed" tests/sql/admin_homologation_stale_response_contract.sql
+          grep -Fq "useRef" src/app/admin/homologacao/page.tsx
+          grep -Fq "loadRequestRef.current" src/app/admin/homologacao/page.tsx
+          grep -Fq "if(requestId!==loadRequestRef.current)return;" src/app/admin/homologacao/page.tsx
