@@ -87,6 +87,12 @@ export default function AdminHomologacao(){
         invalidateAudit();
         setMessage("Sessão encerrada. Faça login novamente para acessar a homologação.");
       }
+      if(event==="SIGNED_IN"||event==="TOKEN_REFRESHED"){
+        void loadData().catch(()=>{
+          invalidateAudit();
+          setMessage("Não foi possível revalidar a auditoria após a alteração da sessão.");
+        });
+      }
     });
     return()=>{data.subscription.unsubscribe();};
   },[invalidateAudit]);
