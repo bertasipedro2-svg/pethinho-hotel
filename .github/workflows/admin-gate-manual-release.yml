@@ -1,0 +1,27 @@
+name: PETHINHO admin gate manual release contract
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [development]
+  pull_request:
+    branches: [development]
+
+permissions:
+  contents: read
+
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify manual release contract
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/admin_homologation_gate_manual_release_contract.sql
+          grep -Fq 'admin_homologation_gate_manual_release_contract_passed' tests/sql/admin_homologation_gate_manual_release_contract.sql
+          grep -Fq 'reservations_activation_allowed' tests/sql/admin_homologation_gate_manual_release_contract.sql
+          grep -Fq 'manual_release_required' tests/sql/admin_homologation_gate_manual_release_contract.sql
+          grep -Fq 'blocking_issue_count' tests/sql/admin_homologation_gate_manual_release_contract.sql
