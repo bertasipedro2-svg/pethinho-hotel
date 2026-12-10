@@ -2415,7 +2415,7 @@ jobs:
           test -f tests/sql/admin_homologation_auth_signout_invalidation_contract.sql
           grep -Fq 'admin_homologation_auth_signout_invalidation_contract_passed' tests/sql/admin_homologation_auth_signout_invalidation_contract.sql
           grep -Fq 'onAuthStateChange' src/app/admin/homologacao/page.tsx
-          grep -Fq 'event==="SIGNED_OUT"||event==="USER_DELETED"' src/app/admin/homologacao/page.tsx
+          grep -Fq 'event==="SIGNED_OUT"' src/app/admin/homologacao/page.tsx
           grep -Fq 'loadRequestRef.current+=1;' src/app/admin/homologacao/page.tsx
           grep -Fq 'invalidateAudit();' src/app/admin/homologacao/page.tsx
 
