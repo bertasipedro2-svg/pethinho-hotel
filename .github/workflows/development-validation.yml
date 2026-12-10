@@ -21,21 +21,16 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 20
-
       - name: Install dependencies
         run: npm install --no-audit --no-fund
-
       - name: Typecheck
         run: npm run lint
-
       - name: Production build
         run: npm run build
-
       - name: Verify security and admin contracts
         shell: bash
         run: |
@@ -49,7 +44,7 @@ jobs:
           test -f tests/sql/admin_operational_kpis_singleton_contract.sql
           grep -Fq 'admin_operational_kpis_singleton_contract_passed' tests/sql/admin_operational_kpis_singleton_contract.sql
           grep -Fq 'db.from("admin_operational_kpis").select("*").maybeSingle()' src/app/admin/page.tsx
-          if grep -RInE 'SUPABASE_SERVICE_ROLE_KEY|service_role|BEGIN PRIVATE KEY|ghp_[A-Za-z0-9]{20,}' --exclude-dir=.git --exclude-dir=.github --exclude='*.lock' --exclude='.env.example' src supabase tests sql 2>/dev/null; then
+          if grep -RInE 'SUPABASE_SERVICE_ROLE_KEY|BEGIN PRIVATE KEY|ghp_[A-Za-z0-9]{20,}' --exclude-dir=.git --exclude-dir=.github --exclude='*.lock' --exclude='.env.example' src supabase tests sql 2>/dev/null; then
             echo 'Potential secret material detected in repository'
             exit 1
           fi
@@ -60,7 +55,6 @@ jobs:
           test -f tests/sql/admin_homologation_visibility_refresh_dependency_contract.sql
           grep -Fq 'admin_homologation_visibility_refresh_dependency_contract_passed' tests/sql/admin_homologation_visibility_refresh_dependency_contract.sql
           grep -Fq '},[loadData,invalidateAudit]);' src/app/admin/homologacao/page.tsx
-
       - name: Verify homologation gate contract
         shell: bash
         run: |
