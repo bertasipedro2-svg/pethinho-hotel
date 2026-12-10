@@ -2327,3 +2327,18 @@ jobs:
           set -euo pipefail
           test -f tests/sql/finance_settlement_order_integrity_contract.sql
           grep -Fq "finance_settlement_order_integrity_contract_passed" tests/sql/finance_settlement_order_integrity_contract.sql
+
+
+  booking-constraint-dedup-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify canonical booking and finance constraints
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f supabase/migrations/20261210013000_deduplicate_redundant_booking_interval_constraints.sql
+          grep -Fq 'deduplicate redundant booking and finance constraints' supabase/migrations/20261210013000_deduplicate_redundant_booking_interval_constraints.sql
+          test -f tests/sql/booking_constraint_dedup_contract.sql
+          grep -Fq 'booking_constraint_dedup_contract_passed' tests/sql/booking_constraint_dedup_contract.sql
