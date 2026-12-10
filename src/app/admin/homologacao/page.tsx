@@ -63,7 +63,7 @@ export default function AdminHomologacao(){
     if(!role||![ "admin","staff" ].includes(role.role)){setGate(null);setIntegrityIssues([]);setLastCheckedAt(null);setMessage("Acesso restrito à equipe autorizada.");return;}
     const [{data:gateData,error:gateError},{data:issueData,error:issueError}]=await Promise.all([
       db.from("admin_homologation_gate").select("*").maybeSingle(),
-      db.from("admin_booking_integrity_issues").select("*").limit(20),
+      db.from("admin_booking_integrity_issues").select("*").order("starts_at",{ascending:true}),
     ]);
     if(gateError)throw gateError;
     if(issueError)throw issueError;
@@ -115,7 +115,7 @@ export default function AdminHomologacao(){
     <p><strong>Reservas reais:</strong> {gate.reservations_activation_allowed?"permitidas":"bloqueadas"}</p>
     <p><strong>Liberação manual obrigatória:</strong> {gate.manual_release_required?"sim":"não"}</p>
     <p><strong>Motivo do bloqueio:</strong> {gate.reservations_lock_reason}</p>
-    <p>{lastCheckedAt?"Última verificação: "+new Date(lastCheckedAt).toLocaleString("pt-BR"):""}</p>
+    <p>{lastCheckedAt?<><span>Última verificação: </span><time dateTime={lastCheckedAt}>{new Date(lastCheckedAt).toLocaleString("pt-BR")}</time></>:""}</p>
     <p aria-live="polite"><strong>Auditoria válida para decisão:</strong> {auditIsFresh?"sim":"não — atualize antes de qualquer decisão manual"}</p>
     {!auditIsFresh&&<p role="alert">A auditoria tem mais de 5 minutos ou ainda não foi concluída. Reservas reais continuam bloqueadas até uma nova verificação.</p>}
     <button type="button" onClick={refresh} disabled={refreshing} aria-busy={refreshing}>{refreshing?"Atualizando...":"Atualizar auditoria"}</button>
