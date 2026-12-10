@@ -1,0 +1,27 @@
+name: PETHINHO booking active service runtime guard
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [development]
+  pull_request:
+    branches: [development]
+
+permissions:
+  contents: read
+
+jobs:
+  booking-active-service-runtime-guard:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify booking active-service guard contract
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/booking_active_service_runtime_guard_contract.sql
+          grep -Fq 'booking_active_service_runtime_guard_contract_passed' tests/sql/booking_active_service_runtime_guard_contract.sql
+          grep -Fq 'services' tests/sql/booking_active_service_runtime_guard_contract.sql
+          grep -Fq 'bookings' tests/sql/booking_active_service_runtime_guard_contract.sql
+          grep -Fq 'admin_homologation_gate' tests/sql/booking_active_service_runtime_guard_contract.sql
