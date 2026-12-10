@@ -132,3 +132,5 @@ jobs:
           grep -Fq 'admin_homologation_visibility_revalidation_contract_passed' tests/sql/admin_homologation_visibility_revalidation_contract.sql
           grep -Fq 'refreshOnVisible' src/app/admin/homologacao/page.tsx
           grep -Fq 'document.visibilityState==="visible"' src/app/admin/homologacao/page.tsx
+          test -f tests/sql/admin_homologation_manual_release_consistency_contract.sql
+          grep -Fq 'admin_homologation_manual_release_consistency_contract_passed' tests/sql/admin_homologation_manual_release_consistency_contract.sql
