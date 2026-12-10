@@ -94,8 +94,8 @@ export default function AdminHomologacao(){
         });
       }
     });
-    return()=>{data.subscription.unsubscribe();};
-  },[invalidateAudit]);
+    return()=>{data.subscription.unsubscribe();loadRequestRef.current+=1;};
+  },[invalidateAudit,loadData]);
 
   useEffect(()=>{
     const refreshClock=()=>setNow(Date.now());
