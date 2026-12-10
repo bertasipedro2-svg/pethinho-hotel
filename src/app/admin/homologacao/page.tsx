@@ -100,7 +100,7 @@ export default function AdminHomologacao(){
       window.clearInterval(timer);
       document.removeEventListener("visibilitychange",refreshOnVisible);
     };
-  },[]);
+  },[loadData,invalidateAudit]);
 
   useEffect(()=>{
     let active=true;
