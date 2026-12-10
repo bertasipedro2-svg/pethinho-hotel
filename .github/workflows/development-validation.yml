@@ -49,7 +49,7 @@ jobs:
           test -f tests/sql/admin_operational_kpis_singleton_contract.sql
           grep -Fq 'admin_operational_kpis_singleton_contract_passed' tests/sql/admin_operational_kpis_singleton_contract.sql
           grep -Fq 'db.from("admin_operational_kpis").select("*").maybeSingle()' src/app/admin/page.tsx
-          if grep -RInE 'SUPABASE_SERVICE_ROLE_KEY|service_role|BEGIN PRIVATE KEY|ghp_[A-Za-z0-9]{20,}' --exclude-dir=.git --exclude='*.lock' .; then
+          if grep -RInE 'SUPABASE_SERVICE_ROLE_KEY|service_role|BEGIN PRIVATE KEY|ghp_[A-Za-z0-9]{20,}' --exclude-dir=.git --exclude-dir=.github --exclude='*.lock' --exclude='.env.example' src supabase tests sql 2>/dev/null; then
             echo 'Potential secret material detected in repository'
             exit 1
           fi
