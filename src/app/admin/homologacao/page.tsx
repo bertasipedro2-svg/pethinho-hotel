@@ -80,11 +80,12 @@ export default function AdminHomologacao(){
 
   useEffect(()=>{
     const refreshClock=()=>setNow(Date.now());
+    const refreshOnVisible=()=>{refreshClock();if(document.visibilityState==="visible"){void loadData().catch(()=>{setLastCheckedAt(null);setNow(Date.now());setMessage("Não foi possível atualizar a auditoria ao retornar para a aba. A auditoria anterior foi invalidada.");});}};
     const timer=window.setInterval(refreshClock,30_000);
-    document.addEventListener("visibilitychange",refreshClock);
+    document.addEventListener("visibilitychange",refreshOnVisible);
     return()=>{
       window.clearInterval(timer);
-      document.removeEventListener("visibilitychange",refreshClock);
+      document.removeEventListener("visibilitychange",refreshOnVisible);
     };
   },[]);
 
