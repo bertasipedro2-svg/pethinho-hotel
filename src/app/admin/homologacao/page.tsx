@@ -81,7 +81,7 @@ export default function AdminHomologacao(){
 
   useEffect(()=>{
     const refreshClock=()=>setNow(Date.now());
-    const refreshOnVisible=()=>{refreshClock();if(document.visibilityState==="visible"){void loadData().catch(()=>{setLastCheckedAt(null);setNow(Date.now());setMessage("Não foi possível atualizar a auditoria ao retornar para a aba. A auditoria anterior foi invalidada.");});}};
+    const refreshOnVisible=()=>{refreshClock();if(document.visibilityState==="visible"){void loadData().catch(()=>{invalidateAudit();setMessage("Não foi possível atualizar a auditoria ao retornar para a aba. A auditoria anterior foi invalidada.");});}};
     const timer=window.setInterval(refreshClock,30_000);
     document.addEventListener("visibilitychange",refreshOnVisible);
     return()=>{
@@ -103,7 +103,7 @@ export default function AdminHomologacao(){
   const refresh=async()=>{
     setRefreshing(true);
     try{await loadData();}
-    catch{setLastCheckedAt(null);setNow(Date.now());setMessage("Não foi possível atualizar a auditoria agora. A auditoria anterior foi invalidada.");}
+    catch{invalidateAudit();setMessage("Não foi possível atualizar a auditoria agora. A auditoria anterior foi invalidada.");}
     finally{setRefreshing(false);}
   };
 
