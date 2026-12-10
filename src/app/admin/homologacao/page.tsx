@@ -82,7 +82,7 @@ export default function AdminHomologacao(){
   useEffect(()=>{
     const db=getSupabase();
     const {data}=db.auth.onAuthStateChange((event)=>{
-      if(event==="SIGNED_OUT"||event==="USER_DELETED"){
+      if(event==="SIGNED_OUT"){
         loadRequestRef.current+=1;
         invalidateAudit();
         setMessage("Sessão encerrada. Faça login novamente para acessar a homologação.");
