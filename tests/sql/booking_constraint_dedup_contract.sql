@@ -27,6 +27,6 @@ select case when
   (select count(*) from expected e left join present p using(conname,rel) where p.conname is null)=0
   and (select canonical_booking from duplicate_invariants)=1
   and (select canonical_finance from duplicate_invariants)=1
-  and (select duplicate_booking_interval_defs)=1
-  and (select duplicate_finance_settlement_defs)=1
+  and (select duplicate_booking_interval_defs from duplicate_invariants)=1
+  and (select duplicate_finance_settlement_defs from duplicate_invariants)=1
 then 'booking_constraint_dedup_contract_passed' else 'booking_constraint_dedup_contract_failed' end as result;
