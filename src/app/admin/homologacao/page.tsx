@@ -1,6 +1,6 @@
 "use client";
 
-import {useCallback,useEffect,useMemo,useState} from "react";
+import {useCallback,useEffect,useMemo,useRef,useState} from "react";
 import {getSupabase} from "@/lib/supabase";
 
 type IntegrityIssue={
@@ -52,8 +52,10 @@ export default function AdminHomologacao(){
   const [refreshing,setRefreshing]=useState(false);
   const [lastCheckedAt,setLastCheckedAt]=useState<string|null>(null);
   const [now,setNow]=useState(()=>Date.now());
+  const loadRequestRef=useRef(0);
 
   const loadData=useCallback(async()=>{
+    const requestId=++loadRequestRef.current;
     const db=getSupabase();
     const {data:{user},error:authError}=await db.auth.getUser();
     if(authError)throw authError;
@@ -67,6 +69,7 @@ export default function AdminHomologacao(){
     ]);
     if(gateError)throw gateError;
     if(issueError)throw issueError;
+    if(requestId!==loadRequestRef.current)return;
     setGate((gateData||null) as Gate|null);
     setIntegrityIssues((issueData||[]) as IntegrityIssue[]);
     setMessage("");
@@ -98,7 +101,7 @@ export default function AdminHomologacao(){
   const refresh=async()=>{
     setRefreshing(true);
     try{await loadData();}
-    catch{setLastCheckedAt(null);setNow(Date.now());setMessage("Não foi possível atualizar a auditoria agora. A auditoria anterior foi invalidada.");}
+    catch{if(requestId===loadRequestRef.current){setLastCheckedAt(null);setNow(Date.now());setMessage("Não foi possível atualizar a auditoria agora. A auditoria anterior foi invalidada.");}}
     finally{setRefreshing(false);}
   };
 
