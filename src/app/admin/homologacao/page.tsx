@@ -15,6 +15,9 @@ type IntegrityIssue={
   issue_code:string;
 };
 
+
+type Service={id:string;name:string;active:boolean;price_cents:number|null;duration_minutes:number|null};
+
 type Gate={
   readiness_issue_count:number;
   integrity_issue_count:number;
@@ -47,6 +50,7 @@ function isHistorical(issue:IntegrityIssue){
 export default function AdminHomologacao(){
   const [gate,setGate]=useState<Gate|null>(null);
   const [integrityIssues,setIntegrityIssues]=useState<IntegrityIssue[]>([]);
+  const [services,setServices]=useState<Service[]>([]);
   const [message,setMessage]=useState("Verificando acesso...");
   const [loading,setLoading]=useState(true);
   const [refreshing,setRefreshing]=useState(false);
@@ -64,15 +68,18 @@ export default function AdminHomologacao(){
     const {data:role,error:roleError}=await db.from("staff_roles").select("role").eq("user_id",user.id).maybeSingle();
     if(roleError)throw roleError;
     if(!role||![ "admin","staff" ].includes(role.role)){setGate(null);setIntegrityIssues([]);setLastCheckedAt(null);setMessage("Acesso restrito à equipe autorizada.");return;}
-    const [{data:gateData,error:gateError},{data:issueData,error:issueError}]=await Promise.all([
+    const [{data:gateData,error:gateError},{data:issueData,error:issueError},{data:serviceData,error:serviceError}]=await Promise.all([
       db.from("admin_homologation_gate").select("*").maybeSingle(),
       db.from("admin_booking_integrity_issues").select("*").order("starts_at",{ascending:true}),
+      db.from("services").select("id,name,active,price_cents,duration_minutes").order("name",{ascending:true}),
     ]);
     if(gateError)throw gateError;
     if(issueError)throw issueError;
+    if(serviceError)throw serviceError;
     if(requestId!==loadRequestRef.current)return;
     setGate((gateData||null) as Gate|null);
     setIntegrityIssues((issueData||[]) as IntegrityIssue[]);
+    setServices((serviceData||[]) as Service[]);
     setMessage("");
     const checkedAt = new Date().toISOString();
     setLastCheckedAt(checkedAt);
@@ -128,6 +135,12 @@ export default function AdminHomologacao(){
   const currentIssues=useMemo(()=>integrityIssues.filter(issue=>!isHistorical(issue)),[integrityIssues]);
   const historicalIssues=useMemo(()=>integrityIssues.filter(isHistorical),[integrityIssues]);
   const auditIsFresh=useMemo(()=>lastCheckedAt?now-new Date(lastCheckedAt).getTime()<5*60*1000:false,[lastCheckedAt,now]);
+  const catalogIssues=useMemo(()=>{
+    const invalid=services.filter(s=>s.active&&(s.price_cents===null||s.price_cents<0||s.duration_minutes===null||s.duration_minutes<=0||!s.name.trim()));
+    const groups=new Map<string,Service[]>();
+    for(const service of services){const key=service.name.trim().toLocaleLowerCase("pt-BR");const list=groups.get(key)||[];list.push(service);groups.set(key,list);}
+    return {invalid,duplicates:[...groups.values()].filter(list=>list.length>1)};
+  },[services]);
 
   if(loading)return <main><h1>Homologação operacional</h1><p>Carregando...</p></main>;
   if(!gate)return <main><h1>Homologação operacional</h1><p>{message}</p></main>;
@@ -155,6 +168,12 @@ export default function AdminHomologacao(){
       <li>Calendário: {gate.calendar_issue_count}</li>
       <li>Financeiro: {gate.finance_issue_count}</li>
     </ul>
+    {(catalogIssues.invalid.length>0||catalogIssues.duplicates.length>0)&&<section>
+      <h2>Catálogo de serviços</h2>
+      <p role="alert">O catálogo ainda não está pronto para reservas reais. Corrija os itens abaixo no cadastro administrativo.</p>
+      {catalogIssues.invalid.length>0&&<ul>{catalogIssues.invalid.map(service=><li key={service.id}><strong>{service.name||"Sem nome"}</strong>: {service.price_cents===null||service.price_cents<0?"preço inválido; ":""}{service.duration_minutes===null||service.duration_minutes<=0?"duração inválida; ":""}{service.active?"ativo":"inativo"}.</li>)}</ul>}
+      {catalogIssues.duplicates.length>0&&<ul>{catalogIssues.duplicates.map(group=><li key={group[0].id}>Nome duplicado: {group.map(service=>service.name).join(" / ")}.</li>)}</ul>}
+    </section>}
     {currentIssues.length===0&&<p role="status"><strong>Nenhum bloqueio atual de reservas.</strong> A operação segue sem inconsistências detectadas, mas a liberação manual continua obrigatória.</p>}
     {currentIssues.length>0&&<section>
       <h2>Bloqueios atuais de reservas</h2>
