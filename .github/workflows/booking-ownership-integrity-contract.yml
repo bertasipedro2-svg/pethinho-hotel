@@ -1,0 +1,12 @@
+name: Booking ownership integrity contract
+on:
+  push:
+    branches: [development]
+  workflow_dispatch:
+jobs:
+  ownership-integrity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify contract is present
+        run: test -s tests/sql/booking_ownership_integrity_contract.sql
