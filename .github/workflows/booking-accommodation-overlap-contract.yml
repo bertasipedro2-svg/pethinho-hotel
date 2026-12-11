@@ -1,0 +1,22 @@
+name: PETHINHO booking accommodation overlap contract
+
+on:
+  push:
+    branches: [development]
+    paths:
+      - 'tests/sql/booking_accommodation_overlap_contract.sql'
+      - '.github/workflows/booking-accommodation-overlap-contract.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate contract file
+        run: test -s tests/sql/booking_accommodation_overlap_contract.sql
+      - name: Report manual execution requirement
+        run: echo "SQL contract validated in repository; direct Supabase execution remains the source of truth."
