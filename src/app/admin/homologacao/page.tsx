@@ -142,7 +142,7 @@ export default function AdminHomologacao(){
     const duplicates=[...groups.values()].filter(list=>list.length>1);
     return {invalid,duplicates,issueCount:invalid.length+duplicates.length};
   },[services]);
-  const effectiveReservationsAllowed=Boolean(gate.reservations_activation_allowed&&catalogIssues.issueCount===0&&auditIsFresh);
+  const effectiveReservationsAllowed=Boolean(gate?.reservations_activation_allowed&&catalogIssues.issueCount===0&&auditIsFresh);
 
   if(loading)return <main><h1>Homologação operacional</h1><p>Carregando...</p></main>;
   if(!gate)return <main><h1>Homologação operacional</h1><p>{message}</p></main>;
