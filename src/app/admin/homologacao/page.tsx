@@ -18,6 +18,14 @@ type IntegrityIssue={
 
 type Service={id:string;name:string;active:boolean;price_cents:number|null;duration_minutes:number|null};
 
+type BookingWriteReadiness={
+  rls_enabled:boolean;
+  authenticated_insert_policies:number;
+  authenticated_update_policies:number;
+  authenticated_delete_policies:number;
+  anon_write_policies:number;
+};
+
 type Gate={
   readiness_issue_count:number;
   integrity_issue_count:number;
@@ -51,13 +59,14 @@ export default function AdminHomologacao(){
   const [gate,setGate]=useState<Gate|null>(null);
   const [integrityIssues,setIntegrityIssues]=useState<IntegrityIssue[]>([]);
   const [services,setServices]=useState<Service[]>([]);
+  const [bookingWriteReadiness,setBookingWriteReadiness]=useState<BookingWriteReadiness|null>(null);
   const [message,setMessage]=useState("Verificando acesso...");
   const [loading,setLoading]=useState(true);
   const [refreshing,setRefreshing]=useState(false);
   const [lastCheckedAt,setLastCheckedAt]=useState<string|null>(null);
   const [now,setNow]=useState(()=>Date.now());
   const loadRequestRef=useRef(0);
-  const invalidateAudit=useCallback(()=>{setGate(null);setIntegrityIssues([]);setLastCheckedAt(null);setNow(Date.now());},[]);
+  const invalidateAudit=useCallback(()=>{setGate(null);setIntegrityIssues([]);setServices([]);setBookingWriteReadiness(null);setLastCheckedAt(null);setNow(Date.now());},[]);
 
   const loadData=useCallback(async()=>{
     const requestId=++loadRequestRef.current;
@@ -68,18 +77,21 @@ export default function AdminHomologacao(){
     const {data:role,error:roleError}=await db.from("staff_roles").select("role").eq("user_id",user.id).maybeSingle();
     if(roleError)throw roleError;
     if(!role||![ "admin","staff" ].includes(role.role)){setGate(null);setIntegrityIssues([]);setLastCheckedAt(null);setMessage("Acesso restrito à equipe autorizada.");return;}
-    const [{data:gateData,error:gateError},{data:issueData,error:issueError},{data:serviceData,error:serviceError}]=await Promise.all([
+    const [{data:gateData,error:gateError},{data:issueData,error:issueError},{data:serviceData,error:serviceError},{data:writeData,error:writeError}]=await Promise.all([
       db.from("admin_homologation_gate").select("*").maybeSingle(),
       db.from("admin_booking_integrity_issues").select("*").order("starts_at",{ascending:true}),
       db.from("services").select("id,name,active,price_cents,duration_minutes").order("name",{ascending:true}),
+      db.from("admin_booking_write_readiness").select("*").maybeSingle(),
     ]);
     if(gateError)throw gateError;
     if(issueError)throw issueError;
     if(serviceError)throw serviceError;
+    if(writeError)throw writeError;
     if(requestId!==loadRequestRef.current)return;
     setGate((gateData||null) as Gate|null);
     setIntegrityIssues((issueData||[]) as IntegrityIssue[]);
     setServices((serviceData||[]) as Service[]);
+    setBookingWriteReadiness((writeData||null) as BookingWriteReadiness|null);
     setMessage("");
     const checkedAt = new Date().toISOString();
     setLastCheckedAt(checkedAt);
@@ -152,6 +164,7 @@ export default function AdminHomologacao(){
     <p>{gate.operational_gate_passed?"Gate operacional sem inconsistências detectadas.":"Gate operacional bloqueado até a correção das pendências."}</p>
     <p><strong>Reservas reais:</strong> {effectiveReservationsAllowed?"permitidas":"bloqueadas"}</p>
     {catalogIssues.issueCount>0&&<p role="alert"><strong>Catálogo bloqueante:</strong> {catalogIssues.issueCount} pendência(s) impedem qualquer liberação manual até a correção.</p>}
+    {bookingWriteReadiness&&<p role="alert"><strong>Escrita de reservas:</strong> {bookingWriteReadiness.anon_write_policies===0&&bookingWriteReadiness.authenticated_insert_policies===0&&bookingWriteReadiness.authenticated_update_policies===0?"bloqueada por padrão até homologação do fluxo autenticado":"requer revisão das policies antes da liberação"}.</p>}
     {!auditIsFresh&&<p role="alert"><strong>Auditoria expirada:</strong> atualize a verificação antes de qualquer decisão administrativa.</p>}
     <p><strong>Liberação manual obrigatória:</strong> {gate.manual_release_required?"sim":"não"}</p>
     <p><strong>Motivo do bloqueio:</strong> {gate.reservations_lock_reason}</p>
@@ -165,6 +178,8 @@ export default function AdminHomologacao(){
       <li>Capacidade ativa: {gate.active_capacity}</li>
       <li>Serviços ativos: {gate.active_services}</li>
       <li>Pendências do catálogo: {catalogIssues.issueCount}</li>
+      <li>Policies de escrita autenticada: INSERT {bookingWriteReadiness?.authenticated_insert_policies??0} / UPDATE {bookingWriteReadiness?.authenticated_update_policies??0}</li>
+      <li>Policies de escrita anon: {bookingWriteReadiness?.anon_write_policies??0}</li>
       <li>Prontidão: {gate.readiness_issue_count}</li>
       <li>Integridade de reservas atuais: {gate.integrity_issue_count}</li>
       <li>Inconsistências históricas: {gate.historical_issue_count}</li>
