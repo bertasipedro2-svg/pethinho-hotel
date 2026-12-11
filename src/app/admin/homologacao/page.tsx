@@ -139,8 +139,10 @@ export default function AdminHomologacao(){
     const invalid=services.filter(s=>s.active&&(s.price_cents===null||s.price_cents<0||s.duration_minutes===null||s.duration_minutes<=0||!s.name.trim()));
     const groups=new Map<string,Service[]>();
     for(const service of services){const key=service.name.trim().toLocaleLowerCase("pt-BR");const list=groups.get(key)||[];list.push(service);groups.set(key,list);}
-    return {invalid,duplicates:[...groups.values()].filter(list=>list.length>1)};
+    const duplicates=[...groups.values()].filter(list=>list.length>1);
+    return {invalid,duplicates,issueCount:invalid.length+duplicates.length};
   },[services]);
+  const effectiveReservationsAllowed=Boolean(gate.reservations_activation_allowed&&catalogIssues.issueCount===0&&auditIsFresh);
 
   if(loading)return <main><h1>Homologação operacional</h1><p>Carregando...</p></main>;
   if(!gate)return <main><h1>Homologação operacional</h1><p>{message}</p></main>;
@@ -148,7 +150,9 @@ export default function AdminHomologacao(){
   return <main>
     <h1>Homologação operacional</h1>
     <p>{gate.operational_gate_passed?"Gate operacional sem inconsistências detectadas.":"Gate operacional bloqueado até a correção das pendências."}</p>
-    <p><strong>Reservas reais:</strong> {gate.reservations_activation_allowed?"permitidas":"bloqueadas"}</p>
+    <p><strong>Reservas reais:</strong> {effectiveReservationsAllowed?"permitidas":"bloqueadas"}</p>
+    {catalogIssues.issueCount>0&&<p role="alert"><strong>Catálogo bloqueante:</strong> {catalogIssues.issueCount} pendência(s) impedem qualquer liberação manual até a correção.</p>}
+    {!auditIsFresh&&<p role="alert"><strong>Auditoria expirada:</strong> atualize a verificação antes de qualquer decisão administrativa.</p>}
     <p><strong>Liberação manual obrigatória:</strong> {gate.manual_release_required?"sim":"não"}</p>
     <p><strong>Motivo do bloqueio:</strong> {gate.reservations_lock_reason}</p>
     <p>{lastCheckedAt?<><span>Última verificação: </span><time dateTime={lastCheckedAt}>{new Date(lastCheckedAt).toLocaleString("pt-BR")}</time></>:""}</p>
@@ -160,6 +164,7 @@ export default function AdminHomologacao(){
       <li>Acomodações ativas: {gate.active_accommodations}</li>
       <li>Capacidade ativa: {gate.active_capacity}</li>
       <li>Serviços ativos: {gate.active_services}</li>
+      <li>Pendências do catálogo: {catalogIssues.issueCount}</li>
       <li>Prontidão: {gate.readiness_issue_count}</li>
       <li>Integridade de reservas atuais: {gate.integrity_issue_count}</li>
       <li>Inconsistências históricas: {gate.historical_issue_count}</li>
