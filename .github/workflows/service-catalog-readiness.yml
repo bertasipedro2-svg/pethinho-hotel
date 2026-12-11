@@ -1,0 +1,30 @@
+name: PETHINHO service catalog readiness
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [development]
+  pull_request:
+    branches: [development]
+
+permissions:
+  contents: read
+
+jobs:
+  contract-presence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify readiness contract is present
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/service_catalog_readiness_contract.sql
+          grep -Fq 'service_catalog_readiness_contract_passed' tests/sql/service_catalog_readiness_contract.sql
+          grep -Fq 'service_catalog_not_ready' tests/sql/service_catalog_readiness_contract.sql
+          if grep -RInE 'SUPABASE_SERVICE_ROLE_KEY|BEGIN PRIVATE KEY|ghp_[A-Za-z0-9]{20,}' --exclude-dir=.git --exclude-dir=.github --exclude='*.lock' --exclude='.env.example' tests sql supabase 2>/dev/null; then
+            echo 'Potential secret material detected in repository'
+            exit 1
+          fi
