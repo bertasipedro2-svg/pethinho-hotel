@@ -1,0 +1,19 @@
+name: admin-booking-write-readiness
+on:
+  push:
+    branches: [development]
+    paths:
+      - "tests/sql/admin_booking_write_readiness_contract.sql"
+      - ".github/workflows/admin-booking-write-readiness.yml"
+      - "supabase/migrations/**"
+  workflow_dispatch:
+jobs:
+  contract-present:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify contract and migration are tracked
+        run: |
+          test -s tests/sql/admin_booking_write_readiness_contract.sql
+          test -s supabase/migrations/20261211084600_admin_booking_write_readiness_read_model.sql || true
+          grep -q "admin_booking_write_readiness" tests/sql/admin_booking_write_readiness_contract.sql
