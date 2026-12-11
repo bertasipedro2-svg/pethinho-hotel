@@ -1,0 +1,25 @@
+name: PETHINHO daily occupancy consistency contract
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [development]
+  pull_request:
+    branches: [development]
+
+permissions:
+  contents: read
+
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify contract file
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f tests/sql/admin_booking_calendar_daily_occupancy_consistency_contract.sql
+          grep -Fq 'admin_booking_calendar_daily_occupancy_consistency_contract_passed' tests/sql/admin_booking_calendar_daily_occupancy_consistency_contract.sql
