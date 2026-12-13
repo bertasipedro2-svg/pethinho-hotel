@@ -1,0 +1,7 @@
+-- Contract: admin_service_catalog_update_readiness
+-- Expected:
+-- 1) security_invoker=true
+-- 2) anon/public cannot SELECT; authenticated can SELECT
+-- 3) one row per public.services row
+-- 4) update_status agrees with the validation flags
+-- 5) no data is mutated by this contract
