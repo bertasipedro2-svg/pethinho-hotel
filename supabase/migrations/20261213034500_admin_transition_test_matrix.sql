@@ -22,5 +22,5 @@ select
 from public.bookings b
 order by test_case, booking_id;
 
-revoke all on public.admin_transition_test_matrix from public, anon;
+revoke all on public.admin_transition_test_matrix from public, anon, authenticated;
 grant select on public.admin_transition_test_matrix to authenticated;
