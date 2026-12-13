@@ -1,0 +1,7 @@
+-- Contract checks for public.admin_update_service_catalog_item
+-- Expected:
+-- 1. anon cannot execute.
+-- 2. non-staff authenticated callers receive staff_required.
+-- 3. duration <= 0 is rejected.
+-- 4. activating a service with invalid duration is rejected.
+-- 5. valid staff update returns exactly one service row.
