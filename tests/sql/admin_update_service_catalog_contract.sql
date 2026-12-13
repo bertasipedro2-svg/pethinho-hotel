@@ -1,0 +1,6 @@
+-- Contract: admin_update_service_catalog
+-- Expected:
+-- 1) function is SECURITY INVOKER with search_path=public
+-- 2) anon/public cannot execute; authenticated can execute
+-- 3) active=true requires non-null valid price and duration
+-- 4) no rows are changed by this contract
